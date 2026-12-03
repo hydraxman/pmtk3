@@ -3,26 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173d38">
-  <meta name="description" content="按章节探索 PMTK3 概率机器学习实验：真实计算图、独立可视化复现，以及简明中文数学说明。">
+  <meta name="theme-color" content="#143832">
+  <meta name="description" content="按章节浏览 PMTK3 概率机器学习实验：Octave 实际运行结果、独立 TypeScript 复现与简明公式笔记。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
-  <title>PMTK · 概率学习图谱</title>
-  <script type="module" crossorigin src="./assets/index-BEOBwREg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BI-jd87U.css">
+  <title>PMTK3 · 概率机器学习实验图谱</title>
+  <script type="module" crossorigin src="./assets/index-DSi9N_HW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BMIMzQAP.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header class="topbar">
-    <a href="#/" class="brand" aria-label="PMTK 概率学习图谱首页"><span class="brand-icon">p<span>(x)</span></span><span>PMTK<span class="brand-dot">.</span><small>概率学习图谱</small></span></a>
-    <nav aria-label="主导航"><a href="#/">探索</a><a href="#/chapter/2">章节</a><a href="#/about">关于图谱</a><a href="https://github.com/hydraxman/pmtk3" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+    <a href="#/" class="brand" aria-label="PMTK3 概率机器学习实验图谱首页">
+      <span class="brand-icon" aria-hidden="true">p<span>(x)</span></span>
+      <span class="brand-text"><strong>PMTK3</strong><small>概率机器学习实验图谱</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#/">首页</a>
+      <a href="#/chapter/2">章节</a>
+      <a href="#/about">说明</a>
+      <a class="nav-external" href="https://github.com/hydraxman/pmtk3" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
   </header>
   <div class="layout">
-    <aside class="sidebar"><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav">章节目录 <span>☰</span></button>
-      <div id="chapter-nav"><p class="eyebrow">THE LEARNING MAP</p><a class="all-link" href="#/">全部实验 <span id="total-badge">…</span></a><nav id="chapters" aria-label="书籍章节"></nav>
-      <a href="#/chapter/unmapped" class="unmapped-link">其他 · 未确认章节归属 ↗</a><p class="sidebar-note">依据原项目发布目录归类。<br>数学速记为独立编写的导读。</p></div>
+    <aside class="sidebar">
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav"><span>章节目录</span><span class="menu-icon" aria-hidden="true">☰</span></button>
+      <div id="chapter-nav">
+        <p class="sidebar-heading">章节目录</p>
+        <a class="all-link" href="#/"><span>全部实验</span><span id="total-badge">…</span></a>
+        <nav id="chapters" aria-label="书籍章节"></nav>
+        <a href="#/chapter/unmapped" class="unmapped-link"><span>未归类实验</span><span class="unmapped-arrow" aria-hidden="true">→</span></a>
+        <p class="sidebar-note">章节划分对应 PMTK3 原项目发布目录，中文导读为独立整理。</p>
+      </div>
     </aside>
-    <main id="main" tabindex="-1"><p class="loading" role="status">正在展开学习图谱…</p></main>
+    <main id="main" tabindex="-1"><p class="loading" role="status">正在加载实验目录…</p></main>
   </div>
-  <footer class="footer"><span>PMTK · 看见概率，理解学习。</span><p>基于 Kevin Murphy 与 Matt Dunham 等作者的 PMTK3。本站说明为独立学习笔记，不是书籍正文或逐页复刻。</p><a href="#/about">来源、复现范围与许可 ↗</a></footer>
+  <footer class="footer">
+    <span class="footer-brand">PMTK3 实验图谱</span>
+    <p>基于 Kevin Murphy、Matt Dunham 等作者的 PMTK3 代码库。本站导读为独立整理的学习笔记，非教材正文。</p>
+    <a href="#/about">来源与许可 ↗</a>
+  </footer>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="大图预览" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-header">
+        <div class="lightbox-meta"><span id="lb-index"></span><strong id="lb-title"></strong></div>
+        <div class="lightbox-actions">
+          <a id="lb-raw" class="button light sm" href="#" target="_blank" rel="noreferrer">新标签打开 ↗</a>
+          <button id="lb-close" class="button light sm" type="button" aria-label="关闭预览">关闭 ✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <button id="lb-prev" class="lb-nav" type="button" aria-label="上一张">‹</button>
+        <div id="lb-media" class="lightbox-media"></div>
+        <button id="lb-next" class="lb-nav" type="button" aria-label="下一张">›</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
