@@ -40,8 +40,12 @@ function chapterKeys(ids: string[]) {
   });
 }
 function usefulDescription(description: string) {
-  if (!description || /[={}];?|^%|^[A-Za-z]\s*=|C:\\|\/Users\//.test(description)) return '';
-  return description.replace(/\s+/g, ' ').slice(0, 350);
+  const cleaned = description.replace(/\s+/g, ' ').trim();
+  if (!cleaned || /[={}];?|^%|^[A-Za-z]\s*=|C:\\|\/Users\//.test(cleaned)) return '';
+  if (/no descriptive source comment found/i.test(cleaned)) return '';
+  if (/^[A-Za-z0-9_.-]+\.m$/i.test(cleaned)) return '';
+  if (cleaned.length < 24 && /\b(from|by|in|of|for)$/i.test(cleaned)) return '';
+  return cleaned.slice(0, 350);
 }
 for (const entry of inventory.entries) {
   if (!entry.source) throw new Error(`Unresolved source mapping: ${entry.id}`);

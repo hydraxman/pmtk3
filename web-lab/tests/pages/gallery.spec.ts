@@ -17,7 +17,7 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   page.on('pageerror', error => errors.push(error.message));
   page.on('response', response => { if (response.status() >= 400) failed.push(response.url()); });
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: /把抽象的概率/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /PMTK3 实验与图示/ })).toBeVisible();
   await expect(page.locator('#chapters a')).toHaveCount(25);
   await expect(page.locator('.demo-card')).toHaveCount(24);
   const catalog = await (await page.request.get('./catalog.json')).json() as PublicCatalog;
@@ -38,7 +38,7 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await page.getByRole('searchbox').fill('linregPolyVsRegDemo');
   await expect(page.locator('.demo-card')).toHaveCount(1);
   await page.locator('#chapters a[href="#/chapter/12"]').click();
-  await expect(page.getByRole('heading', { name: '潜在线性模型。', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '潜在线性模型', exact: true })).toBeVisible();
   await expect(page.getByRole('math')).toContainText('Uᵣ');
   await expect(page.locator('.demo-card')).toHaveCount(14);
   await page.getByRole('searchbox', { name: '搜索实验' }).fill('svdImageDemo');
@@ -48,6 +48,12 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await expect(page.locator('.figure-grid img').first()).toBeVisible();
   await expect.poll(() => page.locator('.figure-grid img').first().evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await screenshot(page, 'reproduction');
+  await page.getByRole('button', { name: '单列大图' }).click();
+  await expect(page.locator('#figures')).toHaveClass(/is-single/);
+  await page.locator('.figure-grid figure a').first().click();
+  await expect(page.locator('#lightbox')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lightbox')).toBeHidden();
   await page.reload();
   await expect(page.locator('.detail-hero code')).toHaveText('svdImageDemo');
   await page.goto('./#/demo/pcaDemo2d');
@@ -56,12 +62,12 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await expect(page.locator('.figure-grid img').first()).toBeVisible();
   const nonvisual = catalog.entries.find(entry => entry.kind === 'original' && entry.imageCount === 0)!;
   await page.goto(`./#/demo/${encodeURIComponent(nonvisual.id)}`);
-  await expect(page.getByRole('heading', { name: '这个案例没有生成图形' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '该实验无图形输出' })).toBeVisible();
   await expect(page.locator('.figure-grid img')).toHaveCount(0);
   await page.goto('./#/chapter/unmapped');
-  await expect(page.getByRole('heading', { name: /不强行归类/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '未归类实验', exact: true })).toBeVisible();
   await page.getByRole('searchbox').fill('does-not-exist-xyz');
-  await expect(page.getByRole('heading', { name: '暂时没有匹配的实验' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '没有找到匹配的实验' })).toBeVisible();
   expect(errors).toEqual([]); expect(failed).toEqual([]);
 });
 test('all public metadata and current images exist, and exported data contains no local runtime paths', async ({ request }) => {
@@ -100,15 +106,15 @@ test('all public metadata and current images exist, and exported data contains n
 test('mobile chapter navigation, reading and honest about page remain usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
-  await expect(page.getByRole('heading', { name: /把抽象的概率/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /PMTK3 实验与图示/ })).toBeVisible();
   await page.getByRole('button', { name: /章节目录/ }).click();
   await page.locator('#chapters a[href="#/chapter/17"]').click();
-  await expect(page.getByRole('heading', { name: '马尔可夫模型与 HMM。', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '马尔可夫模型与 HMM', exact: true })).toBeVisible();
   await expect(page.getByRole('math')).toContainText('αₜ');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await screenshot(page, 'mobile');
   await page.goto('./#/about');
-  await expect(page.getByRole('heading', { name: '数学说明是什么？' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '中文导读与公式说明' })).toBeVisible();
   await expect(page.locator('main')).toContainText('不复制或翻译书中段落');
   await expect(page.locator('main')).toContainText('9、20、22');
 });
