@@ -26,23 +26,27 @@ end
 
 
 % test unpermuting
-figure(1);figure(2); 
+figure(1);
+set(gcf, 'paperunits', 'inches', 'paperposition', [0 0 6.4 6.0], 'paperpositionmode', 'manual');
 for i=1:9
-  img =  mnist.test_images(:,:,i);
+  img = mnist.test_images(:,:,i);
   y = mnist.test_labels(i);
-  figure(1);
   subplot(3,3,i)
-  imagesc(img);colormap(gray); axis off
-  title(sprintf('true class = %d', y), 'fontsize', 55)
-  
+  imagesc(img); colormap(gray); axis image; axis off
+  title(sprintf('true class = %d', y), 'fontsize', 12)
+end
+printPmtkFigure('mnistTestShuffled');
+
+figure(2);
+set(gcf, 'paperunits', 'inches', 'paperposition', [0 0 6.4 6.0], 'paperpositionmode', 'manual');
+for i=1:9
+  img = mnist.test_images(:,:,i);
+  y = mnist.test_labels(i);
+  img2 = zeros(size(img(:)));
   img2(perm) = img(:);
   img2 = reshape(img2, [28 28]);
-  figure(2);
   subplot(3,3,i)
-  imagesc(img2); colormap(gray); axis off
-  title(sprintf('true class = %d', y), 'fontsize', 55)
-
+  imagesc(img2); colormap(gray); axis image; axis off
+  title(sprintf('true class = %d', y), 'fontsize', 12)
 end
-
-figure(1); printPmtkFigure('mnistTestShuffled'); 
-figure(2); printPmtkFigure('mnistTestUnshuffled'); 
+printPmtkFigure('mnistTestUnshuffled');
