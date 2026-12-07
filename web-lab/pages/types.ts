@@ -8,6 +8,9 @@ export interface PublicDemo {
 }
 export interface PublicDetail extends PublicDemo {
   images: PublicImage[];
+  sourceCode?: string;
+  sourceLines?: number;
+  sourceTruncated?: boolean;
   attempt?: { id: string; finishedAt: string; seconds?: number };
   reproduction?: { method: string; description: string; differences: string[];
     seed: number; metrics: Record<string, string | number>; checks: { name: string; passed: boolean; detail?: string }[] };

@@ -47,22 +47,42 @@ function usefulDescription(description: string) {
   if (cleaned.length < 24 && /\b(from|by|in|of|for)$/i.test(cleaned)) return '';
   return cleaned.slice(0, 350);
 }
+function sanitizePublicSource(raw: string): { code: string; lines: number; truncated: boolean } {
+  const normalized = raw.replace(/\r\n?/g, '\n');
+  const allLines = normalized.split('\n');
+  const maxLines = 240;
+  const maxChars = 12000;
+  let truncated = allLines.length > maxLines;
+  let slice = allLines.slice(0, maxLines).join('\n');
+  if (slice.length > maxChars) {
+    slice = slice.slice(0, maxChars);
+    truncated = true;
+  }
+  const safe = slice
+    .replace(/[A-Z]:[\\/]+Users[\\/][^\s'"`)\]]*/gi, '<local-path>')
+    .replace(/\.demo-runtime[^\s'"`)\]]*/gi, '<runtime>')
+    .replace(/api\/artifacts/gi, '<artifacts>');
+  return { code: safe.trimEnd(), lines: allLines.length, truncated };
+}
 for (const entry of inventory.entries) {
   if (!entry.source) throw new Error(`Unresolved source mapping: ${entry.id}`);
   const source = path.resolve(repo, entry.source);
   if (!source.startsWith(`${repo}${path.sep}`)) throw new Error('Source path escaped repository');
-  const sourceSha256 = digest(await readFile(source));
+  const sourceBytes = await readFile(source);
+  const sourceSha256 = digest(sourceBytes);
   if (entry.sha256 !== sourceSha256) throw new Error(`Refresh the source inventory before publishing: ${entry.id}`);
   const original = entry.result.status === 'success';
   if (original && entry.result.source_sha256 !== sourceSha256) throw new Error(`Stale original result: ${entry.id}`);
   const chapters = chapterKeys(entry.chapters), images: PublicImage[] = [], seen = new Set<string>();
   const file = `${digest(entry.id).slice(0, 24)}.json`;
+  const exportedSource = sanitizePublicSource(sourceBytes.toString('utf8'));
   const detail: PublicDetail = {
     id: entry.id, title: entry.name, description: usefulDescription(entry.description),
     source: entry.source, sourceSha256, chapters, guide: guideFor(entry.id, chapters),
     runnable: entry.runnable, status: entry.result.status,
     kind: original ? 'original' : hasReproduction(entry.id) ? 'reproduction' : !entry.runnable ? 'helper' : 'unavailable',
     imageCount: 0, detail: `data/${file}`, images,
+    sourceCode: exportedSource.code, sourceLines: exportedSource.lines, sourceTruncated: exportedSource.truncated,
   };
   if (original) {
     detail.attempt = { id: entry.result.attempt_id ?? '', finishedAt: entry.result.finished_at ?? '',
@@ -91,7 +111,7 @@ for (const entry of inventory.entries) {
     if (reviewedScatter) detail.thumbnail = reviewedScatter;
   }
   await writeFile(path.join(output, 'data', file), JSON.stringify(detail));
-  const { images: _images, reproduction: _reproduction, attempt: _attempt, ...summary } = detail;
+  const { images: _images, reproduction: _reproduction, attempt: _attempt, sourceCode: _sc, sourceLines: _sl, sourceTruncated: _st, ...summary } = detail;
   entries.push(summary);
 }
 if (reproductionCount !== reproductionIds.length) throw new Error('The full reviewed reproduction set was not published');
