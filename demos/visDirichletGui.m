@@ -54,20 +54,22 @@ D=delaunay(tris2d(:,1),tris2d(:,2));
 map=255*(map(1:counter)/max(map));
 
 MYFIG=figure;
+set(MYFIG, 'paperunits', 'inches', 'paperposition', [0 0 6.4 4.8], 'paperpositionmode', 'manual');
 hold on;
+SIMPLEXHANDLE = trisurf(D, tris(:,1), tris(:,2), tris(:,3), map, ...
+        'LineStyle', 'none', 'FaceColor', 'interp');
 campos([2 2 2]);
 camtarget([0 0 0]);
-axis off
+axis equal;
+axis off;
 minA = 0.1; maxA = 50; % modified by KPM
 %title('2d Dirichlet Distribution Visualization Tool');
-set(MYFIG, 'Visible', 'on', 'NumberTitle', 'off', 'Name', 'visDirichletGui - Jonathan Huang');
+set(MYFIG, 'NumberTitle', 'off', 'Name', 'visDirichletGui - Jonathan Huang');
 if isprop(MYFIG, 'DoubleBuffer')
     set(MYFIG, 'DoubleBuffer', 'on');
 else
     warning('PMTK:LegacyDoubleBuffer', 'The current graphics backend manages buffering without the legacy DoubleBuffer property.');
 end
-SIMPLEXHANDLE =trisurf(D,tris(:,1),tris(:,2),tris(:,3),'LineStyle','none', ...
-        'Cdata',map,'FaceColor','interp');
 %{
 alpha0=uicontrol('Style', 'text', 'String', 'alpha0', 'Unit', 'normalized', ...
 'Position', [0.54 .05*(3) 0.06 0.04], 'Tag', 'contrastlabel');
