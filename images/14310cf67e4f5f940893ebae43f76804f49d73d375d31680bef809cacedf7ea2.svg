@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Independent exact posterior comparison">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Independent exact posterior comparison</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.1806</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.3613</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2</text>
+<path d="M85,251H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="255" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.5419</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">3</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.7226</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">4</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.9032</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">5</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Enumeration</text>
+<rect x="58.75" y="495.3836964179762" width="52.5" height="4.616303582023818" rx="2" fill="#1f6b56"/>
+<rect x="233.75" y="491.51419487873136" width="52.5" height="8.48580512126864" rx="2" fill="#1f6b56"/>
+<rect x="408.75" y="431.85309764409305" width="52.5" height="68.14690235590695" rx="2" fill="#1f6b56"/>
+<rect x="583.75" y="85.00000000000432" width="52.5" height="414.9999999999957" rx="2" fill="#1f6b56"/>
+<rect x="758.75" y="494.69317297517927" width="52.5" height="5.306827024820734" rx="2" fill="#1f6b56"/>
+<rect x="933.75" y="495.27935403916695" width="52.5" height="4.720645960833053" rx="2" fill="#1f6b56"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Inclusion/exclusion</text>
+<rect x="111.25" y="495.3836964179762" width="52.5" height="4.616303582023818" rx="2" fill="#c2632b"/>
+<rect x="286.25" y="491.51419487873125" width="52.5" height="8.485805121268754" rx="2" fill="#c2632b"/>
+<rect x="461.25" y="431.85309764409254" width="52.5" height="68.14690235590746" rx="2" fill="#c2632b"/>
+<rect x="636.25" y="85" width="52.5" height="415" rx="2" fill="#c2632b"/>
+<rect x="811.25" y="494.69317297517927" width="52.5" height="5.306827024820734" rx="2" fill="#c2632b"/>
+<rect x="986.25" y="495.2793540391669" width="52.5" height="4.72064596083311" rx="2" fill="#c2632b"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Shared buffer label sections">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Shared buffer label sections</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.8</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.2</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">3.6</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">4.4</text>
+<path d="M85,250.99999999999997H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="254.99999999999997" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">5.4</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">6.6</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">7.2</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">8.8</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">9</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">11</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Train labels</text>
+<rect x="71.875" y="223.33333333333337" width="26.25" height="276.66666666666663" rx="2" fill="#1f6b56"/>
+<rect x="151.42045454545456" y="131.11111111111114" width="26.25" height="368.88888888888886" rx="2" fill="#1f6b56"/>
+<rect x="230.9659090909091" y="177.22222222222223" width="26.25" height="322.77777777777777" rx="2" fill="#1f6b56"/>
+<rect x="310.5113636363636" y="453.8888888888889" width="26.25" height="46.111111111111086" rx="2" fill="#1f6b56"/>
+<rect x="390.0568181818182" y="500" width="26.25" height="0" rx="2" fill="#1f6b56"/>
+<rect x="469.6022727272727" y="85" width="26.25" height="415" rx="2" fill="#1f6b56"/>
+<rect x="549.1477272727273" y="177.22222222222223" width="26.25" height="322.77777777777777" rx="2" fill="#1f6b56"/>
+<rect x="628.6931818181818" y="500" width="26.25" height="0" rx="2" fill="#1f6b56"/>
+<rect x="708.2386363636364" y="315.55555555555554" width="26.25" height="184.44444444444446" rx="2" fill="#1f6b56"/>
+<rect x="787.784090909091" y="177.22222222222223" width="26.25" height="322.77777777777777" rx="2" fill="#1f6b56"/>
+<rect x="867.3295454545454" y="269.44444444444446" width="26.25" height="230.55555555555554" rx="2" fill="#1f6b56"/>
+<rect x="946.875" y="85" width="26.25" height="415" rx="2" fill="#1f6b56"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Test labels</text>
+<rect x="111.25" y="453.8888888888889" width="52.5" height="46.111111111111086" rx="2" fill="#c2632b"/>
+<rect x="190.79545454545456" y="407.77777777777777" width="52.5" height="92.22222222222223" rx="2" fill="#c2632b"/>
+<rect x="270.3409090909091" y="361.6666666666667" width="52.5" height="138.33333333333331" rx="2" fill="#c2632b"/>
+<rect x="349.8863636363636" y="269.44444444444446" width="52.5" height="230.55555555555554" rx="2" fill="#c2632b"/>
+<rect x="429.4318181818182" y="407.77777777777777" width="52.5" height="92.22222222222223" rx="2" fill="#c2632b"/>
+<rect x="508.9772727272727" y="177.22222222222223" width="52.5" height="322.77777777777777" rx="2" fill="#c2632b"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

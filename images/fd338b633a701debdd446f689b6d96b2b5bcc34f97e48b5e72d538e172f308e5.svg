@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Correlation-distance average-linkage dendrogram">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Correlation-distance average-linkage dendrogram</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.2626</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">9.4</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.5253</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">18.8</text>
+<path d="M85,251H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="255" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.7879</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">28.2</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.051</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">37.6</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.313</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">47</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 1</text>
+<polyline points="345.6382978723404,500 345.6382978723404,498.57648146411475 364.25531914893617,498.57648146411475 364.25531914893617,500" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 2</text>
+<polyline points="438.7234042553191,500 438.7234042553191,498.295890783343 457.3404255319149,498.295890783343 457.3404255319149,500" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="47" r="4" fill="#2b5b8c"/>
+<text x="535" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 3</text>
+<polyline points="941.3829787234042,500 941.3829787234042,497.94387076021235 960,497.94387076021235 960,500" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="47" r="4" fill="#6c569e"/>
+<text x="753" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 4</text>
+<polyline points="513.1914893617021,500 513.1914893617021,497.92676503077126 531.8085106382978,497.92676503077126 531.8085106382978,500" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="65" r="4" fill="#b63e5c"/>
+<text x="99" y="69" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 5</text>
+<polyline points="550.4255319148936,500 550.4255319148936,497.5797249298008 569.0425531914893,497.5797249298008 569.0425531914893,500" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="65" r="4" fill="#5b7a38"/>
+<text x="317" y="69" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 6</text>
+<polyline points="755.2127659574468,500 755.2127659574468,497.48675341940077 773.8297872340426,497.48675341940077 773.8297872340426,500" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="65" r="4" fill="#1f6b56"/>
+<text x="535" y="69" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 7</text>
+<polyline points="475.9574468085106,500 475.9574468085106,497.3939988486454 494.5744680851064,497.3939988486454 494.5744680851064,500" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="65" r="4" fill="#c2632b"/>
+<text x="753" y="69" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 8</text>
+<polyline points="587.6595744680851,500 587.6595744680851,497.2133939322623 606.2765957446808,497.2133939322623 606.2765957446808,500" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="83" r="4" fill="#2b5b8c"/>
+<text x="99" y="87" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 9</text>
+<polyline points="448.031914893617,498.295890783343 448.031914893617,496.858482754913 485.2659574468085,496.858482754913 485.2659574468085,497.3939988486454" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="83" r="4" fill="#6c569e"/>
+<text x="317" y="87" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 10</text>
+<polyline points="327.02127659574467,500 327.02127659574467,496.7605076470242 354.9468085106383,496.7605076470242 354.9468085106383,498.57648146411475" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="83" r="4" fill="#b63e5c"/>
+<text x="535" y="87" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 11</text>
+<polyline points="792.4468085106382,500 792.4468085106382,496.7098037358244 811.063829787234,496.7098037358244 811.063829787234,500" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="83" r="4" fill="#5b7a38"/>
+<text x="753" y="87" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 12</text>
+<polyline points="829.6808510638298,500 829.6808510638298,496.38320975946726 848.2978723404256,496.38320975946726 848.2978723404256,500" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="101" r="4" fill="#1f6b56"/>
+<text x="99" y="105" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 13</text>
+<polyline points="271.17021276595744,500 271.17021276595744,496.3402939656914 289.7872340425532,496.3402939656914 289.7872340425532,500" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="101" r="4" fill="#c2632b"/>
+<text x="317" y="105" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 14</text>
+<polyline points="233.93617021276594,500 233.93617021276594,496.29818428282294 252.5531914893617,496.29818428282294 252.5531914893617,500" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="101" r="4" fill="#2b5b8c"/>
+<text x="535" y="105" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 15</text>
+<polyline points="764.5212765957447,497.48675341940077 764.5212765957447,496.2544837234342 801.7553191489362,496.2544837234342 801.7553191489362,496.7098037358244" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="101" r="4" fill="#6c569e"/>
+<text x="753" y="105" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 16</text>
+<polyline points="559.7340425531914,497.5797249298008 559.7340425531914,496.23918823335043 596.968085106383,496.23918823335043 596.968085106383,497.2133939322623" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="119" r="4" fill="#b63e5c"/>
+<text x="99" y="123" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 17</text>
+<polyline points="866.9148936170212,500 866.9148936170212,496.12644379732836 885.531914893617,496.12644379732836 885.531914893617,500" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="119" r="4" fill="#5b7a38"/>
+<text x="317" y="123" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 18</text>
+<polyline points="308.4042553191489,500 308.4042553191489,496.0394657097694 340.9840425531915,496.0394657097694 340.9840425531915,496.7605076470242" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="119" r="4" fill="#1f6b56"/>
+<text x="535" y="123" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 19</text>
+<polyline points="922.7659574468086,500 922.7659574468086,495.9916599476224 950.6914893617021,495.9916599476224 950.6914893617021,497.94387076021235" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="119" r="4" fill="#c2632b"/>
+<text x="753" y="123" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 20</text>
+<polyline points="643.5106382978723,500 643.5106382978723,495.6007566360164 662.127659574468,495.6007566360164 662.127659574468,500" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="137" r="4" fill="#2b5b8c"/>
+<text x="99" y="141" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 21</text>
+<polyline points="522.5,497.92676503077126 522.5,495.5647928688759 578.3510638297872,495.5647928688759 578.3510638297872,496.23918823335043" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="137" r="4" fill="#6c569e"/>
+<text x="317" y="141" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 22</text>
+<polyline points="838.9893617021277,496.38320975946726 838.9893617021277,495.5019203961495 876.2234042553192,495.5019203961495 876.2234042553192,496.12644379732836" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="137" r="4" fill="#b63e5c"/>
+<text x="535" y="141" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 23</text>
+<polyline points="466.6489361702128,496.858482754913 466.6489361702128,495.1995531700084 550.4255319148936,495.1995531700084 550.4255319148936,495.5647928688759" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="137" r="4" fill="#5b7a38"/>
+<text x="753" y="141" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 24</text>
+<polyline points="280.47872340425533,496.3402939656914 280.47872340425533,494.7499550263699 324.6941489361702,494.7499550263699 324.6941489361702,496.0394657097694" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="155" r="4" fill="#1f6b56"/>
+<text x="99" y="159" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 25</text>
+<polyline points="420.1063829787234,500 420.1063829787234,494.012003534755 508.5372340425532,494.012003534755 508.5372340425532,495.1995531700084" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="155" r="4" fill="#c2632b"/>
+<text x="317" y="159" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 26</text>
+<polyline points="783.1382978723404,496.2544837234342 783.1382978723404,493.96557971733506 857.6063829787234,493.96557971733506 857.6063829787234,495.5019203961495" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="155" r="4" fill="#2b5b8c"/>
+<text x="535" y="159" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 27</text>
+<polyline points="699.3617021276596,500 699.3617021276596,493.49809621157686 717.9787234042553,493.49809621157686 717.9787234042553,500" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="155" r="4" fill="#6c569e"/>
+<text x="753" y="159" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 28</text>
+<polyline points="904.1489361702128,500 904.1489361702128,493.48141507878637 936.7287234042553,493.48141507878637 936.7287234042553,495.9916599476224" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="173" r="4" fill="#b63e5c"/>
+<text x="99" y="177" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 29</text>
+<polyline points="178.08510638297872,500 178.08510638297872,492.4818854915861 196.70212765957444,492.4818854915861 196.70212765957444,500" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="173" r="4" fill="#5b7a38"/>
+<text x="317" y="177" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 30</text>
+<polyline points="243.24468085106383,496.29818428282294 243.24468085106383,492.16809980151965 302.5864361702128,492.16809980151965 302.5864361702128,494.7499550263699" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="173" r="4" fill="#1f6b56"/>
+<text x="535" y="177" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 31</text>
+<polyline points="820.372340425532,493.96557971733506 820.372340425532,491.7498385864712 920.438829787234,491.7498385864712 920.438829787234,493.48141507878637" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="173" r="4" fill="#c2632b"/>
+<text x="753" y="177" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 32</text>
+<polyline points="215.3191489361702,500 215.3191489361702,491.4983028903536 272.91555851063833,491.4983028903536 272.91555851063833,492.16809980151965" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="191" r="4" fill="#2b5b8c"/>
+<text x="99" y="195" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 33</text>
+<polyline points="401.48936170212767,500 401.48936170212767,491.17695967986816 464.3218085106383,491.17695967986816 464.3218085106383,494.012003534755" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="191" r="4" fill="#6c569e"/>
+<text x="317" y="195" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 34</text>
+<polyline points="624.8936170212766,500 624.8936170212766,490.85561940454977 652.8191489361702,490.85561940454977 652.8191489361702,495.6007566360164" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="191" r="4" fill="#b63e5c"/>
+<text x="535" y="195" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 35</text>
+<polyline points="736.595744680851,500 736.595744680851,490.48811281362424 870.405585106383,490.48811281362424 870.405585106383,491.7498385864712" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="191" r="4" fill="#5b7a38"/>
+<text x="753" y="195" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 36</text>
+<polyline points="187.3936170212766,492.4818854915861 187.3936170212766,489.73921914473823 244.11735372340425,489.73921914473823 244.11735372340425,491.4983028903536" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="209" r="4" fill="#1f6b56"/>
+<text x="99" y="213" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 37</text>
+<polyline points="432.905585106383,491.17695967986816 432.905585106383,489.6075884827555 638.8563829787234,489.6075884827555 638.8563829787234,490.85561940454977" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="209" r="4" fill="#c2632b"/>
+<text x="317" y="213" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 38</text>
+<polyline points="708.6702127659574,493.49809621157686 708.6702127659574,487.9106359629541 803.500664893617,487.9106359629541 803.500664893617,490.48811281362424" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="209" r="4" fill="#2b5b8c"/>
+<text x="535" y="213" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 39</text>
+<polyline points="159.46808510638297,500 159.46808510638297,487.58661042268443 215.75548537234044,487.58661042268443 215.75548537234044,489.73921914473823" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="209" r="4" fill="#6c569e"/>
+<text x="753" y="213" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 40</text>
+<polyline points="140.85106382978722,500 140.85106382978722,486.67871717464266 187.6117852393617,486.67871717464266 187.6117852393617,487.58661042268443" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="227" r="4" fill="#b63e5c"/>
+<text x="99" y="231" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 41</text>
+<polyline points="382.8723404255319,500 382.8723404255319,486.57032537615027 535.8809840425532,486.57032537615027 535.8809840425532,489.6075884827555" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="227" r="4" fill="#5b7a38"/>
+<text x="317" y="231" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 42</text>
+<polyline points="85,500 85,486.1854680072852 103.61702127659575,486.1854680072852 103.61702127659575,500" fill="none" stroke="#5b7a38" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="227" r="4" fill="#1f6b56"/>
+<text x="535" y="231" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 43</text>
+<polyline points="680.7446808510638,500 680.7446808510638,483.7068678314601 756.0854388297872,483.7068678314601 756.0854388297872,487.9106359629541" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="744" cy="227" r="4" fill="#c2632b"/>
+<text x="753" y="231" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 44</text>
+<polyline points="122.23404255319149,500 122.23404255319149,483.3646592825677 164.23142453457447,483.3646592825677 164.23142453457447,486.67871717464266" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90" cy="245" r="4" fill="#2b5b8c"/>
+<text x="99" y="249" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 45</text>
+<polyline points="94.30851063829788,486.1854680072852 94.30851063829788,481.6685616878875 143.23273354388297,481.6685616878875 143.23273354388297,483.3646592825677" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="245" r="4" fill="#6c569e"/>
+<text x="317" y="249" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 46</text>
+<polyline points="459.37666223404256,486.57032537615027 459.37666223404256,198.02148421917371 718.4150598404256,198.02148421917371 718.4150598404256,483.7068678314601" fill="none" stroke="#6c569e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="245" r="4" fill="#b63e5c"/>
+<text x="535" y="249" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Merge 47</text>
+<polyline points="118.77062209109042,481.6685616878875 118.77062209109042,85 588.895861037234,85 588.895861037234,198.02148421917371" fill="none" stroke="#b63e5c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Leaf position</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">1 − correlation</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

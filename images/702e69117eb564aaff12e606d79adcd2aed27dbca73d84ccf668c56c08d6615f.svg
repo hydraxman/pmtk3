@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Two independently computed MI routes">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Two independently computed MI routes</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.1385</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">7</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.277</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">14</text>
+<path d="M85,250.99999999999997H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="254.99999999999997" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.4154</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">21</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.5539</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">28</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.6924</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">35</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Joint-table KL</text>
+<polyline points="85,500 110,85 135,286.08980031808414 160,499.651262961802 185,500 210,498.46113498523135 235,85 260,500 285,286.08980031808414 310,499.651262961802 335,500 360,498.46113498523135 385,286.08980031808414 410,286.08980031808414 435,500 460,499.3223048909089 485,500 510,498.8181456841909 535,499.651262961802 560,499.651262961802 585,499.3223048909089 610,500 635,500 660,499.4865700714127 685,500 710,500 735,500 760,500 785,500 810,500 835,498.46113498523135 860,498.46113498523135 885,498.8181456841909 910,499.4865700714127 935,500 960,500" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">H(X)+H(Y)−H(X,Y), indicator </text>
+<polyline points="85,500 110,85.00000000000006 135,286.08980031808443 160,499.6512629618021 185,500 210,498.46113498523135 235,85.00000000000006 260,500 285,286.08980031808443 310,499.6512629618021 335,500 360,498.46113498523135 385,286.08980031808443 410,286.08980031808443 435,500 460,499.322304890909 485,500 510,498.81814568419094 535,499.6512629618021 560,499.6512629618021 585,499.322304890909 610,500 635,500 660,499.4865700714127 685,500 710,500 735,500 760,500 785,500 810,500 835,498.46113498523135 860,498.46113498523135 885,498.81814568419094 910,499.4865700714127 935,500 960,500" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Ordered pair index (including zero diagonal)</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">MI (nats)</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

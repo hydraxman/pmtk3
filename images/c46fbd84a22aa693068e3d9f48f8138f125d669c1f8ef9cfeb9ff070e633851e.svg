@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Decoded posterior">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Decoded posterior</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.2</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">5.2</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.4</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">10.4</text>
+<path d="M85,251H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="255" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.6</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">15.6</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.8</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">20.8</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">26</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Exact posterior</text>
+<rect x="73.33333333333333" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="106.98717948717949" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="140.64102564102566" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="174.2948717948718" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="207.94871794871796" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="241.60256410256412" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="275.2564102564102" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="308.9102564102564" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="342.56410256410254" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="376.2179487179487" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="409.87179487179486" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="443.525641025641" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="477.1794871794872" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="510.8333333333333" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="544.4871794871796" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="578.1410256410256" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="611.7948717948718" y="85" width="23.333333333333332" height="415" rx="2" fill="#1f6b56"/>
+<rect x="645.448717948718" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="679.1025641025641" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="712.7564102564103" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="746.4102564102565" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="780.0641025641027" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="813.7179487179487" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="847.3717948717949" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="881.0256410256411" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="914.6794871794873" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<rect x="948.3333333333334" y="500" width="23.333333333333332" height="0" rx="2" fill="#1f6b56"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Probability</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Related slopes: slopes at N=32">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Related slopes: slopes at N=32</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.27</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.531</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.8</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.791</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">3.6</text>
+<path d="M85,250.99999999999991H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="254.99999999999991" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.052</text>
+<text x="610.0000000000001" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">5.4</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.313</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">7.2</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.573</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">9</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Truth</text>
+<circle cx="85" cy="298.0369204769313" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="182.22222222222223" cy="276.27757777219114" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="279.44444444444446" cy="326.2408680161317" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="376.66666666666663" cy="303.92064144106126" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="473.88888888888886" cy="284.4447095829063" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="571.1111111111111" cy="228.44788042402388" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="668.3333333333333" cy="276.1339763083208" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="765.5555555555555" cy="324.9720775680989" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="862.7777777777777" cy="288.7946074209286" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="960" cy="372.02671497931584" r="3.4" fill="#1f6b56" opacity=".82"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Separate</text>
+<circle cx="85" cy="177.29741486669252" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="182.22222222222223" cy="163.59433371349638" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="279.44444444444446" cy="394.0906303459369" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="376.66666666666663" cy="275.9848291506624" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="473.88888888888886" cy="276.35838516582294" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="571.1111111111111" cy="85" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="668.3333333333333" cy="500" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="765.5555555555555" cy="371.55490936582373" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="862.7777777777777" cy="400.92845163135917" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="960" cy="285.91916785898354" r="3.4" fill="#c2632b" opacity=".82"/>
+<circle cx="526" cy="47" r="4" fill="#2b5b8c"/>
+<text x="535" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Pooled MAP</text>
+<circle cx="85" cy="240.8784638302505" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="182.22222222222223" cy="234.7018879105492" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="279.44444444444446" cy="338.5966149025283" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="376.66666666666663" cy="285.3611827041568" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="473.88888888888886" cy="285.5295606814967" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="571.1111111111111" cy="199.27599619958028" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="668.3333333333333" cy="386.33458382811153" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="765.5555555555555" cy="328.43878324534603" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="862.7777777777777" cy="341.6787189798955" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<circle cx="960" cy="289.8390221446436" r="3.4" fill="#2b5b8c" opacity=".82"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Task</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Slope</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

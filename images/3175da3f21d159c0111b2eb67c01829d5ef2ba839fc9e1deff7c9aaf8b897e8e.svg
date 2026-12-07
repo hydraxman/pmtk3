@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Original-style NRMSE = ||error_missing|| / ||truth_missing||">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Original-style NRMSE = ||error_missing|| / ||truth_missing||</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.2182</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.8</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.4363</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.6</text>
+<path d="M85,250.99999999999997H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="254.99999999999997" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.6545</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.4</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.8727</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">3.2</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.091</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">4</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">10% missing</text>
+<rect x="53.5" y="95.51413251967352" width="63" height="404.4858674803265" rx="2" fill="#1f6b56"/>
+<text x="85" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Row mean</text>
+<rect x="272.25" y="128.12087721195752" width="63" height="371.8791227880425" rx="2" fill="#1f6b56"/>
+<text x="303.75" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Column mean</text>
+<rect x="491" y="400.28857664221823" width="63" height="99.71142335778177" rx="2" fill="#1f6b56"/>
+<text x="522.5" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">kNN 1</text>
+<rect x="709.75" y="381.7282091499725" width="63" height="118.27179085002751" rx="2" fill="#1f6b56"/>
+<text x="741.25" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">kNN 5</text>
+<rect x="928.5" y="468.814116421909" width="63" height="31.185883578091023" rx="2" fill="#1f6b56"/>
+<text x="960" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Iterative rank-2 P</text>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">25% missing</text>
+<rect x="116.5" y="85" width="63" height="415" rx="2" fill="#c2632b"/>
+<text x="85" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Row mean</text>
+<rect x="335.25" y="117.49021055623092" width="63" height="382.5097894437691" rx="2" fill="#c2632b"/>
+<text x="303.75" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Column mean</text>
+<rect x="554" y="393.44309939572906" width="63" height="106.55690060427094" rx="2" fill="#c2632b"/>
+<text x="522.5" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">kNN 1</text>
+<rect x="772.75" y="367.1647971548276" width="63" height="132.83520284517238" rx="2" fill="#c2632b"/>
+<text x="741.25" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">kNN 5</text>
+<rect x="991.5" y="470.1555606124456" width="63" height="29.844439387554416" rx="2" fill="#c2632b"/>
+<text x="960" y="540" text-anchor="middle" font-size="11" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#48564e">Iterative rank-2 P</text>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37"></text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

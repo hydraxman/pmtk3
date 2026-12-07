@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="First three principal temporal bases">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">First three principal temporal bases</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.5614</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.3735</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.2</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.1856</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.4</text>
+<path d="M85,250.99999999999997H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="254.99999999999997" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.002233</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.6</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.1901</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.8</text>
+<path d="M85,84.99999999999989H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="88.99999999999989" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.378</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">PC 1</text>
+<polyline points="85,350.2190680893377 164.54545454545456,393.1828414491316 244.0909090909091,413.1881962756221 323.6363636363636,408.53155714714313 403.1818181818182,370.04060372125923 482.7272727272727,296.95977528681055 562.2727272727273,214.33602205062 641.8181818181818,141.50101175753468 721.3636363636364,98.69627483258876 800.909090909091,85 880.4545454545454,100.82325405484539 960,145.69951712882607" fill="none" stroke="#1f6b56" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="308" cy="47" r="4" fill="#c2632b"/>
+<text x="317" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">PC 2</text>
+<polyline points="85,500 164.54545454545456,422.78174464758916 244.0909090909091,311.50750384231674 323.6363636363636,200.06612571351593 403.1818181818182,112.67536016209692 482.7272727272727,88.02135343471173 562.2727272727273,107.89185225237316 641.8181818181818,176.14973238328758 721.3636363636364,259.297505815465 800.909090909091,331.8571811746762 880.4545454545454,361.46841547062655 960,335.92727990212165" fill="none" stroke="#c2632b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="526" cy="47" r="4" fill="#2b5b8c"/>
+<text x="535" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">PC 3</text>
+<polyline points="85,158.04986573632272 164.54545454545456,153.9311540506452 244.0909090909091,121.67281632611349 323.6363636363636,134.03306498488433 403.1818181818182,95.52726715793165 482.7272727272727,101.48296211609579 562.2727272727273,112.0834564913875 641.8181818181818,117.43625768676696 721.3636363636364,147.56599906875857 800.909090909091,151.0905942264464 880.4545454545454,136.5834825046611 960,88.73902853766731" fill="none" stroke="#2b5b8c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Synthetic time</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Unit-norm component</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

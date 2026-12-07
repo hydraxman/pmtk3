@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Laplace posterior mean relative risk (lognormal moment)">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Laplace posterior mean relative risk (lognormal moment)</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.1</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.1</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.14</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.14</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.38</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.38</text>
+<path d="M85,251H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="255" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.62</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.62</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.86</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.86</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.1</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.1</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Laplace posterior mean relat</text>
+<rect x="84.99999999999999" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(149.14736242095574 52% 51.03121886798321%)"/>
+<rect x="230.83333333333331" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(166.42973078779022 52% 48.6610654919602%)"/>
+<rect x="376.6666666666667" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(146.81174896529274 52% 51.35153157047414%)"/>
+<rect x="522.5" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(117.04788911573881 52% 52.56656765015846%)"/>
+<rect x="668.3333333333333" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(40 52% 42%)"/>
+<rect x="814.1666666666666" y="430.83333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(65.39501842078178 52% 45.4827453834215%)"/>
+<rect x="84.99999999999999" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(183.7551334372069 52% 46.28501027146877%)"/>
+<rect x="230.83333333333331" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(164.55688333406204 52% 48.91791314275721%)"/>
+<rect x="376.6666666666667" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(153.60794105316242 52% 50.41948236985201%)"/>
+<rect x="522.5" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(116.14893787948185 52% 52.44328290918608%)"/>
+<rect x="668.3333333333333" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(62.25779241655667 52% 45.0524972456992%)"/>
+<rect x="814.1666666666666" y="361.6666666666667" width="145.8333333333333" height="69.16666666666664" fill="hsl(82.05105808412847 52% 47.76700225153762%)"/>
+<rect x="84.99999999999999" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(215 52% 42%)"/>
+<rect x="230.83333333333331" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(195.53631039461953 52% 44.66930600302361%)"/>
+<rect x="376.6666666666667" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(174.66810073200926 52% 47.531231899610155%)"/>
+<rect x="522.5" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(136.53481952414916 52% 52.760939036688114%)"/>
+<rect x="668.3333333333333" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(88.3980893584627 52% 48.63745225487489%)"/>
+<rect x="814.1666666666666" y="292.50000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(101.10799160373327 52% 50.3805245627977%)"/>
+<rect x="84.99999999999999" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(210.05248194688167 52% 42.67851676157051%)"/>
+<rect x="230.83333333333331" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(202.2796652428174 52% 43.74450305241361%)"/>
+<rect x="376.6666666666667" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(177.18540218265872 52% 47.18600198637823%)"/>
+<rect x="522.5" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(161.56329705866884 52% 49.32846211766827%)"/>
+<rect x="668.3333333333333" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(134.2711701291371 52% 53.07138238228977%)"/>
+<rect x="814.1666666666666" y="223.33333333333337" width="145.8333333333333" height="69.16666666666664" fill="hsl(112.32758647567627 52% 51.91921185952132%)"/>
+<rect x="84.99999999999999" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(185.94898559305082 52% 45.984139118667315%)"/>
+<rect x="230.83333333333331" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(188.812074038926 52% 45.591486988947295%)"/>
+<rect x="376.6666666666667" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(167.4861518594584 52% 48.51618488784571%)"/>
+<rect x="522.5" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(151.19932315714712 52% 50.74980710987697%)"/>
+<rect x="668.3333333333333" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(113.32658621920365 52% 52.056217538633646%)"/>
+<rect x="814.1666666666666" y="154.16666666666674" width="145.8333333333333" height="69.16666666666664" fill="hsl(94.54266187300345 52% 49.480136485440475%)"/>
+<rect x="84.99999999999999" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(180.06004686452528 52% 46.79176500143653%)"/>
+<rect x="230.83333333333331" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(170.471018406221 52% 48.10683176143255%)"/>
+<rect x="376.6666666666667" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(141.83249685681403 52% 52.03440043106551%)"/>
+<rect x="522.5" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(131.14179621005133 52% 53.500553662621535%)"/>
+<rect x="668.3333333333333" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(99.27413676093948 52% 50.1290244700717%)"/>
+<rect x="814.1666666666666" y="85.00000000000006" width="145.8333333333333" height="69.16666666666664" fill="hsl(99.07527365403375 52% 50.10175181541034%)"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Synthetic east coordinate</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Synthetic north coordinate</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-05T08:03:24.014Z",
-  "sourceCommit": "21fb40a45abcd635c0847040771e91d299aec18c",
+  "generatedAt": "2026-12-07T01:59:37.811Z",
+  "sourceCommit": "faac2bd6f5e056ff43f9b84de000a6bd61580556",
   "sources": 570,
   "runnable": 563,
   "originalSuccesses": 511,
@@ -9,7 +9,7 @@
   "unmapped": 350,
   "uniqueImages": 2521,
   "chapterCount": 25,
-  "imageBytes": 62568467,
+  "imageBytes": 63225140,
   "provenance": "Actual source-matched successful Octave captures and newly computed TypeScript reproductions at seed 42. No historical screenshot substitution.",
   "chapterPolicy": "Official published-output directory associations only. Other topic links are explicitly editorial study suggestions.",
   "contents": "Original chapter summaries; no textbook text, private runtime paths, raw datasets, logs, credentials or executables."

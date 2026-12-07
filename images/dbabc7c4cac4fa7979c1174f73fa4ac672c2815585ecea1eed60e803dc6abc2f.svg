@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Valid cross-correlation: 6×8">
+<rect width="100%" height="100%" fill="#fcfbf8"/>
+<rect x="85" y="85" width="875" height="415" fill="#ffffff"/>
+<text x="85" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="600" fill="#182620">Valid cross-correlation: 6×8</text>
+<path d="M85,500H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="504" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-5.5</text>
+<text x="85" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.5</text>
+<path d="M85,417H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="421" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-4.3</text>
+<text x="260" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">1.1</text>
+<path d="M85,334H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="338" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-3.1</text>
+<text x="435" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">2.7</text>
+<path d="M85,251H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="255" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-1.9</text>
+<text x="610" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">4.3</text>
+<path d="M85,168H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="172" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">-0.7</text>
+<text x="785" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">5.9</text>
+<path d="M85,85H960" stroke="#e7eae2" stroke-width="1"/>
+<text x="75" y="89" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">0.5</text>
+<text x="960" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#5a6860">7.5</text>
+<path d="M85,85V500H960" fill="none" stroke="#8a968e" stroke-width="1.2"/>
+<circle cx="90" cy="47" r="4" fill="#1f6b56"/>
+<text x="99" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#2f3f37">Valid cross-correlation: 6×8</text>
+<rect x="85" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(139.45122189760377 52% 52.36097528261434%)"/>
+<rect x="194.375" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(86.05810676919856 52% 48.31654035691866%)"/>
+<rect x="303.75" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(92.73318661366014 52% 49.23197987844482%)"/>
+<rect x="413.125" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(100.70517888661612 52% 50.325281675878784%)"/>
+<rect x="522.5" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(99.38597969617709 52% 50.14436292976143%)"/>
+<rect x="631.875" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(87.67824349351262 52% 48.53873053625316%)"/>
+<rect x="741.25" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(146.61197960045826 52% 51.378928511937154%)"/>
+<rect x="850.625" y="85.00000000000004" width="109.375" height="69.16666666666666" fill="hsl(164.28694070098197 52% 48.954933846722476%)"/>
+<rect x="85" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(66.0264734425457 52% 45.56934492926341%)"/>
+<rect x="194.375" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(165.80274925832796 52% 48.74705153028645%)"/>
+<rect x="303.75" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(52.551493826641206 52% 43.72134772479651%)"/>
+<rect x="413.125" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(69.94281404024744 52% 46.10644306837679%)"/>
+<rect x="522.5" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(111.72250589245226 52% 51.836229379536306%)"/>
+<rect x="631.875" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(127.09117110939746 52% 53.94393203786022%)"/>
+<rect x="741.25" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(40 52% 42%)"/>
+<rect x="850.625" y="154.16666666666669" width="109.375" height="69.16666666666666" fill="hsl(160.6132124672127 52% 49.458759433067975%)"/>
+<rect x="85" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(105.83910563407524 52% 51.02936305838746%)"/>
+<rect x="194.375" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(124.44604649111103 52% 53.58117209020951%)"/>
+<rect x="303.75" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(111.39358196961656 52% 51.791119812975985%)"/>
+<rect x="413.125" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(171.49603533583732 52% 47.966258011085166%)"/>
+<rect x="522.5" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(65.13926357488316 52% 45.44767043312683%)"/>
+<rect x="631.875" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(155.79649977101644 52% 50.11933717426061%)"/>
+<rect x="741.25" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(76.71709827849187 52% 47.035487763907454%)"/>
+<rect x="850.625" y="223.33333333333331" width="109.375" height="69.16666666666666" fill="hsl(82.32989318520893 52% 47.80524249397151%)"/>
+<rect x="85" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(80.75049035163758 52% 47.58863867679601%)"/>
+<rect x="194.375" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(165.61365926998593 52% 48.77298387154479%)"/>
+<rect x="303.75" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(152.53390162652582 52% 50.56677920550503%)"/>
+<rect x="413.125" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(83.91084647002097 52% 48.022058944460014%)"/>
+<rect x="522.5" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(124.8733587708025 52% 53.63977491713863%)"/>
+<rect x="631.875" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(87.13415486000711 52% 48.46411266651526%)"/>
+<rect x="741.25" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(63.17950918407766 52% 45.17890411667351%)"/>
+<rect x="850.625" y="292.5" width="109.375" height="69.16666666666666" fill="hsl(118.07082757016067 52% 52.70685635247918%)"/>
+<rect x="85" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(127.46969040848397 52% 53.995843256020656%)"/>
+<rect x="194.375" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(85.85239071776388 52% 48.28832786986476%)"/>
+<rect x="303.75" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(52.73088865055749 52% 43.74595044350502%)"/>
+<rect x="413.125" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(215 52% 42%)"/>
+<rect x="522.5" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(87.55764002650395 52% 48.522190632206254%)"/>
+<rect x="631.875" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(89.79447549976688 52% 48.82895663996803%)"/>
+<rect x="741.25" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(61.254656600599645 52% 44.91492433379652%)"/>
+<rect x="850.625" y="361.6666666666667" width="109.375" height="69.16666666666666" fill="hsl(110.28022605270166 52% 51.63843100151337%)"/>
+<rect x="85" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(129.89584981637998 52% 53.671426310896464%)"/>
+<rect x="194.375" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(99.92387008887677 52% 50.218130755045955%)"/>
+<rect x="303.75" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(165.0815333448664 52% 48.84596114127547%)"/>
+<rect x="413.125" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(109.13882358293041 52% 51.48189580565903%)"/>
+<rect x="522.5" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(79.47216177675259 52% 47.41332504366893%)"/>
+<rect x="631.875" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(149.00793992504276 52% 51.050339667422705%)"/>
+<rect x="741.25" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(136.2288737792452 52% 52.80289731027494%)"/>
+<rect x="850.625" y="430.83333333333337" width="109.375" height="69.16666666666666" fill="hsl(111.65294477651783 52% 51.82668956935102%)"/>
+<text x="522.5" y="564" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Column</text>
+<text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#2f3f37">Negative row index</text>
+<text x="85" y="588" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#707d75">Fresh independent TypeScript computation; not an original MATLAB execution.</text></svg>
