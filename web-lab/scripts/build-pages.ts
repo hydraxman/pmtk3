@@ -87,7 +87,10 @@ for (const entry of inventory.entries) {
   if (original) {
     detail.attempt = { id: entry.result.attempt_id ?? '', finishedAt: entry.result.finished_at ?? '',
       seconds: entry.result.duration_seconds };
-    for (const name of entry.result.figures) {
+    // Prefer finalized exports over opportunistic mid-draw snapshots when finalized figures exist.
+    const finalized = entry.result.figures.filter(name => !name.includes('-drawnow-snapshot.png'));
+    const figureList = finalized.length ? finalized : entry.result.figures;
+    for (const name of figureList) {
       const sourceImage = await realpath(path.resolve(resultRoot, name));
       if (!sourceImage.startsWith(`${resultRoot}${path.sep}`)) throw new Error('Image escaped original results');
       const item = await image(await readFile(sourceImage), 'png', `${entry.name} · 实际输出`, 'original');

@@ -29,7 +29,7 @@ model = {modelA, modelB, modelC};
 %% Plot
 rangexy = [-0.9 1 0.1 2];
 figure;
-fs = 24;
+set(gcf, 'paperunits', 'inches', 'paperposition', [0 0 11.2 4.2], 'paperpositionmode', 'manual');
 for m = 1:numel(model);
    fn = @(x)exp(gaussInvWishartLogprob(model{m}, x(:, 1), x(:, 2)));
    %figure;
@@ -42,14 +42,13 @@ for m = 1:numel(model);
        '\mu_0'      , mu(m) , ...
        'k_0'   , k(m)  , ...
        '\nu_0'      , v(m)  , ...
-       '\sigma^2_0' , S(m)  ) , 'fontsize', 20); 
+       '\sigma^2_0' , S(m)  ) , 'fontsize', 11); 
    
-   xlabel('\mu', 'fontsize', 30);
-   ylabel(sprintf('%s', '\sigma^2'), 'fontsize', 30);
-   set(gca, 'fontsize', 24);
+   xlabel('\mu', 'fontsize', 12);
+   ylabel(sprintf('%s', '\sigma^2'), 'fontsize', 12);
+   set(gca, 'fontsize', 10);
+   set(gca, 'Color', 'w');
    %printPmtkFigure(sprintf('NIX%d', m));
 end
-set(gca, 'fontsize', 24);
-set(gca,'Color','w'); % turn off gray background
 set(gcf,'Color','w');
 printPmtkFigure(sprintf('NIXdemoBone'));

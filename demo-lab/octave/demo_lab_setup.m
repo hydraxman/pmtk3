@@ -176,6 +176,9 @@ if strcmp(metadata.graphics_toolkit, 'qt')
     % A default for NEW/reset figures, not conversion of existing objects.
     set(0, 'defaultfigure__graphics_toolkit__', 'qt');
 end
+set(0, 'defaultfigurepaperunits', 'inches');
+set(0, 'defaultfigurepaperposition', [0 0 6.4 4.8]);
+set(0, 'defaultfigurepaperpositionmode', 'manual');
 metadata.default_figure_toolkit = get(0, 'defaultfigure__graphics_toolkit__');
 setappdata(0, 'demo_lab_toolkit', metadata.graphics_toolkit);
 setappdata(0, 'demo_lab_capture_index', 0);

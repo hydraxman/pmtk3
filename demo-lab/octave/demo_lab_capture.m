@@ -4,6 +4,9 @@ mlock;
 if ~ishghandle(handle) || (isappdata(0, 'demo_lab_capture_busy') && getappdata(0, 'demo_lab_capture_busy'))
     return;
 end
+if strcmpi(get(handle, 'tag'), 'waitbar')
+    return;
+end
 closing = any(strcmp(reason, {'close', 'delete'}));
 if closing && isappdata(handle, 'demo_lab_close_captured')
     return;

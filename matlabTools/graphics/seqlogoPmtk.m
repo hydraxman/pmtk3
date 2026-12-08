@@ -42,43 +42,42 @@ W = max(conservationWeights(p, ssCorr), 0);
 [Wsorted, perm] = sort(W, 1);
 %%
 fig      = figure('color', 'white');
-mainax   = axes();
-%% Use bar to calculate vertices
-barWidth = 0.95; 
-h = bar(Wsorted', barWidth    , 'stacked' , ...
-                  'edgecolor' , 'none'    , ...
-                  'facecolor' , 'none'    );
-%%              
-set(mainax, 'ylim', [0, 2]); % log2(4)
-rows    = get(h, 'children');
+mainax   = axes('parent', fig);
+hold(mainax, 'on');
 L       = load('seqlogoLetters.mat');
 letters = {L.A, L.C, L.G, L.T};
 thresh  = 0.005;    % letters with heights less than this are not printed
-for i=1:numel(rows) % rows(1) is the lowest row in the figure
-    row = rows{i};
-    X   = get(row, 'xdata');
-    Y   = get(row, 'ydata'); 
-    for j=1:numel(letters)
-        pos = find(perm(i, :) == j);
-        for k=1:numel(pos)
-            letterpos = imagePosition(mainax, X(:, pos(k)), Y(:, pos(k)));
-            height = letterpos(4); 
-            if height < thresh
-                continue;
-            end
-            % store each letter image in its own axes
-            ax = axes('parent', fig, 'position', letterpos);
-            image(letters{j});
-            axis(ax, 'off');
+nPos    = size(W, 2);
+halfW   = 0.44;
+h       = [];
+for pIdx = 1:nPos
+    yBase = 0;
+    for i = 1:size(Wsorted, 1)
+        dh = Wsorted(i, pIdx);
+        if dh < thresh
+            yBase = yBase + dh;
+            continue;
         end
+        j = perm(i, pIdx);
+        img = letters{j};
+        % Draw letter directly in data coordinates so Octave and MATLAB match cleanly.
+        ih = image('parent', mainax, ...
+                   'xdata', [pIdx - halfW, pIdx + halfW], ...
+                   'ydata', [yBase + dh, yBase], ...
+                   'cdata', img);
+        h(end+1) = ih; %#ok<AGROW>
+        yBase = yBase + dh;
     end
 end
-set(mainax, 'ytick'      , 0:2           , ...
-            'xtick'      , 1:size(W, 2)  , ...
-            'fontweight' , 'bold'        , ...
-            'box'        , 'off'         , ...
-            'ticklength' , [0 0]         , ...
-            'linewidth'  , 2             );             
+set(mainax, 'ydir'       , 'normal'          , ...
+            'xlim'       , [0.4, nPos + 0.6] , ...
+            'ylim'       , [0, 2]            , ...
+            'ytick'      , 0:2               , ...
+            'xtick'      , 1:nPos            , ...
+            'fontweight' , 'bold'            , ...
+            'box'        , 'off'             , ...
+            'ticklength' , [0 0]             , ...
+            'linewidth'  , 2                 );
 xlabel(mainax, 'Sequence Position', 'fontweight', 'bold');
 ylabel(mainax, 'Bits', 'fontweight', 'bold');
 set(fig, 'currentaxes', mainax); % so that gca returns right axes
