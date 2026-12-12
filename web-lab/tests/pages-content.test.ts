@@ -17,7 +17,7 @@ test('curriculum stages, bridge chapters, symbols, labs, and learning tracks cov
   assert.equal(stageChapters.length, 28);
   assert.equal(new Set(stageChapters).size, 28);
   assert.deepEqual(Object.keys(bridgeChapters).sort((a, b) => Number(a) - Number(b)), ['9', '20', '22']);
-  assert.equal(Object.keys(chapterInteractiveLab).length, 10);
+  assert.equal(Object.keys(chapterInteractiveLab).length, 12);
   for (const guide of chapterGuides) {
     const meta = chapterCurriculum[guide.key];
     assert.ok(meta, `missing curriculum for chapter ${guide.key}`);

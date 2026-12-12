@@ -43,7 +43,7 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await expect(page.locator('.demo-card')).toHaveCount(1);
   await page.locator('#chapters a[href="#/chapter/12"]').click();
   await expect(page.getByRole('heading', { name: '潜在线性模型', exact: true })).toBeVisible();
-  await expect(page.getByRole('math')).toContainText('Uᵣ');
+  await expect(page.locator('.formula-box [role="math"]')).toContainText('Uᵣ');
   await expect(page.locator('.ilab-card')).toBeVisible();
   await expect(page.locator('.featured-card')).toHaveCount(2);
   await expect(page.locator('.demo-card')).toHaveCount(14);
@@ -78,13 +78,17 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await expect(page.getByRole('heading', { name: '该实验无图形输出' })).toBeVisible();
   await expect(page.locator('.figure-grid img')).toHaveCount(0);
   await page.goto('./#/chapter/28');
+  await expect(page.locator('.ilab-card[data-ilab="deeplearning"]')).toBeVisible();
   await expect(page.locator('.related-section .related-card')).toHaveCount(6);
   await expect(page.locator('.chapter-pager')).toBeVisible();
+  await page.goto('./#/symbols');
+  await expect(page.getByRole('heading', { name: '数学符号与读法指南' })).toBeVisible();
+  await expect(page.locator('.sym-card').first()).toBeVisible();
   await page.goto('./#/roadmap');
   await expect(page.getByRole('heading', { name: '概率机器学习学习路径' })).toBeVisible();
   await expect(page.locator('.cmp-table')).toHaveCount(3);
   await page.goto('./#/lab');
-  await expect(page.locator('.ilab-card')).toHaveCount(10);
+  await expect(page.locator('.ilab-card')).toHaveCount(12);
   await page.goto('./#/chapter/unmapped');
   await expect(page.getByRole('heading', { name: '未归类实验', exact: true })).toBeVisible();
   await page.getByRole('searchbox').fill('does-not-exist-xyz');
@@ -131,7 +135,7 @@ test('mobile chapter navigation, reading and honest about page remain usable', a
   await page.getByRole('button', { name: /章节目录/ }).click();
   await page.locator('#chapters a[href="#/chapter/17"]').click();
   await expect(page.getByRole('heading', { name: '马尔可夫模型与 HMM', exact: true })).toBeVisible();
-  await expect(page.getByRole('math')).toContainText('αₜ');
+  await expect(page.locator('.formula-box [role="math"]')).toContainText('αₜ');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await screenshot(page, 'mobile');
   await page.goto('./#/about');

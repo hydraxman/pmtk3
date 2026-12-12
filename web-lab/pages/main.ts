@@ -6,6 +6,7 @@ import {
 } from './curriculum';
 import { interactiveLabs, mountInteractiveBoxes, renderInteractiveBox } from './interactive';
 import { bindRoadmapEvents, renderChapterFlowMini, renderRoadmapWidget } from './roadmap-svg';
+import { mountSymbolsPage, renderSymbolsPage } from './symbols';
 import type { PublicCatalog, PublicDemo, PublicDetail, PublicImage } from './types';
 
 const main = document.querySelector<HTMLElement>('#main')!;
@@ -324,7 +325,10 @@ function guideMarkup(guide: ChapterGuide, context: 'chapter' | 'detail' | 'recom
       ${meta ? `<div class="guide-pitfall"><strong>常见误区与边界：</strong>${escape(meta.pitfall)}</div>` : ''}
     </div>
     <div class="formula-box">
-      <span class="formula-label">代表公式${symbols ? ' · 悬停高亮符号释义' : ''}</span>
+      <div class="formula-box-head">
+        <span class="formula-label">代表公式${symbols ? ' · 悬停高亮符号释义' : ''}</span>
+        <a class="formula-sym-link" href="#/symbols">不认识符号？查读法 ↗</a>
+      </div>
       <div class="formula" role="math" aria-label="${escape(guide.formula)}">${formulaMarkup}</div>
       ${symbolChips}
     </div>
@@ -792,6 +796,7 @@ async function route() {
     if (kind === 'demo') { current = ''; updateActive(''); await renderDetail(id, token); }
     else if (kind === 'roadmap') { current = ''; updateActive('#/roadmap'); renderRoadmapPage(); }
     else if (kind === 'lab') { current = ''; updateActive('#/lab'); renderLabPage(); }
+    else if (kind === 'symbols') { current = ''; updateActive('#/symbols'); document.title = '数学符号与读法指南 · PMTK3 实验图谱'; main.innerHTML = renderSymbolsPage(); mountSymbolsPage(main); }
     else if (kind === 'about') { current = ''; updateActive('#/about'); renderAbout(); }
     else {
       if (kind && kind !== 'chapter') throw new Error('没有找到这个页面。');

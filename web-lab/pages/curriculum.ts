@@ -76,19 +76,21 @@ export const bridgeChapters: Record<string, BridgeChapter> = {
   },
 };
 
-export type InteractiveLabId = 'beta' | 'gaussian' | 'regression' | 'logistic' | 'sprinkler' | 'em' | 'pca' | 'gp' | 'hmm' | 'mcmc';
+export type InteractiveLabId = 'beta' | 'gaussian' | 'regression' | 'logistic' | 'sprinkler' | 'em' | 'pca' | 'kernel3d' | 'gp' | 'hmm' | 'mcmc' | 'deeplearning';
 
 export const chapterInteractiveLab: Record<string, { id: InteractiveLabId; label: string }> = {
   '3': { id: 'beta', label: '动手调参：Beta–二项共轭更新' },
-  '4': { id: 'gaussian', label: '动手切片：二维高斯条件分布' },
+  '4': { id: 'gaussian', label: '3D 旋转切片：二维高斯条件分布' },
   '7': { id: 'regression', label: '动手调参：多项式与岭回归 λ' },
   '8': { id: 'logistic', label: '动手调参：逻辑回归边界与 L2 置信度' },
   '10': { id: 'sprinkler', label: '动手推理：Sprinkler 贝叶斯网络' },
   '11': { id: 'em', label: '动手步进：高斯混合 EM 迭代' },
   '12': { id: 'pca', label: '动手旋转：2D PCA 主成分降维' },
+  '14': { id: 'kernel3d', label: '3D 升维切分：核技巧如何解开同心环' },
   '15': { id: 'gp', label: '点击加点：高斯过程后验与函数采样' },
   '17': { id: 'hmm', label: '动手解码：HMM 平滑与 Viterbi' },
   '24': { id: 'mcmc', label: '动手诊断：MCMC 步长与混合速度' },
+  '28': { id: 'deeplearning', label: '3D 神经网络训练台：多层表示与反向传播' },
 };
 
 export const learningStages: LearningStage[] = [

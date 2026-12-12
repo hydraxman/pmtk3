@@ -1,5 +1,6 @@
 import { betaBernoulli, emDemo, hmmDemo, normal, pcaDemo, regressionDemo, seededRandom, sprinkler, type Evidence } from '../shared/numerics';
 import type { InteractiveLabId } from './curriculum';
+import { bindDragRotate3D, editorialRamp, probRamp, renderScatter3DSvg, renderSurface3DSvg, type Point3D } from './plot3d';
 
 export interface InteractiveLabMeta {
   id: InteractiveLabId;
@@ -7,19 +8,47 @@ export interface InteractiveLabMeta {
   title: string;
   subtitle: string;
   prompt: string;
+  formulaHtml: string;
+  is3D?: boolean;
 }
 
 export const interactiveLabs: InteractiveLabMeta[] = [
-  { id: 'beta', chapter: '3', title: 'Beta–二项共轭更新', subtitle: '拖动先验与抛硬币观测次数，看后验密度如何收缩', prompt: '试试把先验 α, β 调大，再增加观测次数，观察先验与数据之间的拉力。' },
-  { id: 'gaussian', chapter: '4', title: '二维高斯条件切片', subtitle: '调节相关系数 ρ 并点击左图移动观测切线 x₂，实时看条件分布均值偏移与方差收缩', prompt: '把相关性 ρ 调到 0.85，再上下拖动切线 x₂，对比右侧虚线边缘分布与实线条件分布的宽度变化。' },
-  { id: 'regression', chapter: '7', title: '多项式拟合与岭回归 λ', subtitle: '调整多项式次数与 L2 正则化强度，观察过拟合被压平的过程', prompt: '先调高次数到 6、λ=0 看震荡过拟合，再缓慢增大 λ 观察曲线如何回归平滑。' },
-  { id: 'logistic', chapter: '8', title: '逻辑回归决策边界与 L2 置信度', subtitle: '实时牛顿迭代求解二维逻辑回归，观察正则化 λ 如何柔化过自信概率等高线', prompt: '把 L2 正则化 λ 从 0.02 拖到 6，看 0.5 边界附近 p=0.1 与 p=0.9 等高线的间距如何拉宽。' },
-  { id: 'sprinkler', chapter: '10', title: 'Sprinkler 贝叶斯网络推理', subtitle: '点击节点设定观测证据，亲眼观察 V 结构中的“解释消除”效应', prompt: '先设「草地湿润 = 是」看下雨概率上升，再设「洒水器开 = 是」观察下雨概率回落。' },
-  { id: 'em', chapter: '11', title: '高斯混合模型 EM 逐轮步进', subtitle: '按轮次推进 E 步与 M 步，观察双峰密度贴合与对数似然单调上升', prompt: '从第 0 轮拖到第 30 轮，或缩小“均值间距”观察两分量交叠时的软分配行为。' },
-  { id: 'pca', chapter: '12', title: '二维 PCA 主成分旋转与降维', subtitle: '改变点云倾角与次轴展宽，观察第一主轴、方差占比与一维投影重建', prompt: '增大“次轴展宽”直到接近主轴，观察 PC1 解释方差比例下降至 50% 附近。' },
-  { id: 'gp', chapter: '15', title: '高斯过程后验与函数采样', subtitle: '直接点击画布添加/移除观测点，调节核长度尺度 ℓ 与观测噪声 σ_n', prompt: '点击空白处新增数据点观察置信带瞬间收缩；将 ℓ 调小看函数变曲折且空白区迅速回落先验。' },
-  { id: 'hmm', chapter: '17', title: 'HMM 前向-后向平滑 vs Viterbi', subtitle: '修改状态持续概率与 0/1 观测序列，对比逐时刻后验概率与最优路径', prompt: '试试在观测序列中间夹入单个噪声翻转（如 0001000），观察高持续概率下模型如何平滑纠错。' },
-  { id: 'mcmc', chapter: '24', title: 'Metropolis–Hastings 步长诊断', subtitle: '在双峰混合分布上对比过小、适中与过大提议步长的轨迹、接受率与自相关', prompt: '切换下方 3 个步长预设，观察“步长过小困在单峰”与“步长过大频繁拒绝停滞”的两种病态。' },
+  { id: 'beta', chapter: '3', title: 'Beta–二项共轭更新', subtitle: '拖动先验与抛硬币观测次数，看后验密度如何收缩',
+    prompt: '试试把先验 α, β 调大，再增加观测次数，观察先验与数据之间的拉力。',
+    formulaHtml: '<span class="m-fn">p</span>(<var>&theta;</var> | <var>D</var>) = <span class="m-fn">Beta</span>(<var>&theta;</var>; <var>&alpha;</var> + <var>N</var><sub>1</sub>, <var>&beta;</var> + <var>N</var><sub>0</sub>)' },
+  { id: 'gaussian', chapter: '4', title: '二维高斯 3D 密度曲面与条件切片', subtitle: '鼠标拖拽旋转 3D 钟形曲面，调节相关系数 ρ 与观测切面 x₂，看垂直切面如何切出更窄的一维条件高斯',
+    prompt: '先拖拽 3D 山峰换角度看红色切面，再把 ρ 调到 0.85 并拖动切面 x₂，对比右侧虚线边缘分布与实线条件分布。',
+    formulaHtml: '<var>&mu;</var><sub>1|2</sub> = <var>&rho;</var><span class="m-frac sm"><span class="m-num"><var>&sigma;</var><sub>1</sub></span><span class="m-den"><var>&sigma;</var><sub>2</sub></span></span><var>x</var><sub>2</sub><span class="m-sep">,</span><var>&sigma;</var><sub>1|2</sub> = <var>&sigma;</var><sub>1</sub>&radic;(1 &minus; <var>&rho;</var><sup>2</sup>)', is3D: true },
+  { id: 'regression', chapter: '7', title: '多项式拟合与岭回归 λ', subtitle: '调整多项式次数与 L2 正则化强度，观察过拟合被压平的过程',
+    prompt: '先调高次数到 6、λ=0 看震荡过拟合，再缓慢增大 λ 观察曲线如何回归平滑。',
+    formulaHtml: '<var>w&#770;</var> = (<var>X</var><sup>T</sup><var>X</var> + <var>&lambda;I</var>)<sup>&minus;1</sup><var>X</var><sup>T</sup><var>y</var>' },
+  { id: 'logistic', chapter: '8', title: '逻辑回归决策边界与 L2 置信度', subtitle: '实时牛顿迭代求解二维逻辑回归，观察正则化 λ 如何柔化过自信概率等高线',
+    prompt: '把 L2 正则化 λ 从 0.02 拖到 6，看 0.5 边界附近 p=0.1 与 p=0.9 等高线的间距如何拉宽。',
+    formulaHtml: '<span class="m-fn">p</span>(<var>y</var>=1 | <var>x</var>) = <span class="m-frac sm"><span class="m-num">1</span><span class="m-den">1 + <span class="m-fn">exp</span>(&minus;<var>w</var><sup>T</sup><var>x</var>)</span></span>' },
+  { id: 'sprinkler', chapter: '10', title: 'Sprinkler 贝叶斯网络推理', subtitle: '点击节点设定观测证据，亲眼观察 V 结构中的“解释消除”效应',
+    prompt: '先设「草地湿润 = 是」看下雨概率上升，再设「洒水器开 = 是」观察下雨概率回落。',
+    formulaHtml: '<span class="m-fn">p</span>(<var>C, S, R, W</var>) = <span class="m-fn">p</span>(<var>C</var>)<span class="m-fn">p</span>(<var>S</var>|<var>C</var>)<span class="m-fn">p</span>(<var>R</var>|<var>C</var>)<span class="m-fn">p</span>(<var>W</var>|<var>S, R</var>)' },
+  { id: 'em', chapter: '11', title: '高斯混合模型 EM 逐轮步进', subtitle: '按轮次推进 E 步与 M 步，观察双峰密度贴合与对数似然单调上升',
+    prompt: '从第 0 轮拖到第 30 轮，或缩小“均值间距”观察两分量交叠时的软分配行为。',
+    formulaHtml: '<var>r</var><sub><var>ik</var></sub> &propto; <var>&pi;</var><sub><var>k</var></sub> <span class="m-fn">N</span>(<var>x</var><sub><var>i</var></sub>; <var>&mu;</var><sub><var>k</var></sub>, <var>&sigma;</var><sub><var>k</var></sub><sup>2</sup>)<span class="m-sep">,</span><var>&mu;</var><sub><var>k</var></sub> &larr; <span class="m-frac sm"><span class="m-num">&sum; <var>r</var><sub><var>ik</var></sub><var>x</var><sub><var>i</var></sub></span><span class="m-den">&sum; <var>r</var><sub><var>ik</var></sub></span></span>' },
+  { id: 'pca', chapter: '12', title: '二维 PCA 主成分旋转与降维', subtitle: '改变点云倾角与次轴展宽，观察第一主轴、方差占比与一维投影重建',
+    prompt: '增大“次轴展宽”直到接近主轴，观察 PC1 解释方差比例下降至 50% 附近。',
+    formulaHtml: '<var>S</var><var>v</var><sub><var>k</var></sub> = <var>&lambda;</var><sub><var>k</var></sub><var>v</var><sub><var>k</var></sub><span class="m-sep">,</span><var>x&#770;</var> = <var>&mu;</var> + (<var>x</var> &minus; <var>&mu;</var>)<sup>T</sup><var>v</var><sub>1</sub><var>v</var><sub>1</sub>' },
+  { id: 'kernel3d', chapter: '14', title: '核技巧 2D → 3D 升维切分', subtitle: '拖动“升维进度”把二维线性不可分的同心环抬升到三维 RBF 特征空间，拖拽旋转看平坦超平面一刀切开',
+    prompt: '点击「播放升维动画 ▶」或把升维进度从 0% 拖到 100%，再用鼠标拖拽旋转 3D 视角观察水平切面如何完美分离两类样本。',
+    formulaHtml: '<span class="m-fn">&phi;</span>(<var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>) = <span class="m-br">(</span><var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>, <span class="m-fn">exp</span>(&minus;<span class="m-frac sm"><span class="m-num"><var>x</var><sub>1</sub><sup>2</sup> + <var>x</var><sub>2</sub><sup>2</sup></span><span class="m-den">2<var>&ell;</var><sup>2</sup></span></span>)<span class="m-br">)</span>', is3D: true },
+  { id: 'gp', chapter: '15', title: '高斯过程后验与函数采样', subtitle: '直接点击画布添加/移除观测点，调节核长度尺度 ℓ 与观测噪声 σ_n',
+    prompt: '点击空白处新增数据点观察置信带瞬间收缩；将 ℓ 调小看函数变曲折且空白区迅速回落先验。',
+    formulaHtml: '<var>&mu;</var><sub>*</sub> = <var>K</var><sub>*<var>X</var></sub>(<var>K</var><sub><var>XX</var></sub> + <var>&sigma;</var><sub><var>n</var></sub><sup>2</sup><var>I</var>)<sup>&minus;1</sup><var>y</var>' },
+  { id: 'hmm', chapter: '17', title: 'HMM 前向-后向平滑 vs Viterbi', subtitle: '修改状态持续概率与 0/1 观测序列，对比逐时刻后验概率与最优路径',
+    prompt: '试试在观测序列中间夹入单个噪声翻转（如 0001000），观察高持续概率下模型如何平滑纠错。',
+    formulaHtml: '<var>&gamma;</var><sub><var>t</var></sub>(<var>j</var>) &propto; <var>&alpha;</var><sub><var>t</var></sub>(<var>j</var>) <var>&beta;</var><sub><var>t</var></sub>(<var>j</var>)' },
+  { id: 'mcmc', chapter: '24', title: 'Metropolis–Hastings 步长诊断', subtitle: '在双峰混合分布上对比过小、适中与过大提议步长的轨迹、接受率与自相关',
+    prompt: '切换下方 3 个步长预设，观察“步长过小困在单峰”与“步长过大频繁拒绝停滞”的两种病态。',
+    formulaHtml: '<var>a</var>(<var>x</var> &rarr; <var>x</var>&prime;) = <span class="m-fn">min</span><span class="m-br">[</span>1, <span class="m-frac sm"><span class="m-num"><var>&pi;</var>(<var>x</var>&prime;)</span><span class="m-den"><var>&pi;</var>(<var>x</var>)</span></span><span class="m-br">]</span>' },
+  { id: 'deeplearning', chapter: '28', title: '多层神经网络 3D 实时训练台', subtitle: '浏览器内真实反向传播训练 MLP，切换 3D 概率曲面（可拖拽旋转）与 2D 决策边界 + 网络权重拓扑图',
+    prompt: '点击「开始训练 ▶」观察 3D 决策曲面如何从平面逐步拱起包裹同心圆或双螺旋；可切换激活函数与隐层数对比拟合能力。',
+    formulaHtml: '<var>h</var><sup>(<var>l</var>)</sup> = <span class="m-fn">&phi;</span>(<var>W</var><sup>(<var>l</var>)</sup><var>h</var><sup>(<var>l</var>&minus;1)</sup> + <var>b</var><sup>(<var>l</var>)</sup>)<span class="m-sep">,</span><var>L</var> = &minus;<span class="m-frac sm"><span class="m-num">1</span><span class="m-den"><var>N</var></span></span>&sum;[<var>y</var> <span class="m-fn">log</span> <var>p</var> + (1&minus;<var>y</var>) <span class="m-fn">log</span>(1&minus;<var>p</var>)]', is3D: true },
 ];
 
 const fmt = (v: number, digits = 3) => Number.isFinite(v) ? v.toFixed(digits) : '—';
@@ -510,14 +539,22 @@ function renderHmm(root: HTMLElement) {
 }
 
 function renderGaussian(root: HTMLElement) {
-  const state = { rho: 0.78, s1: 1.2, s2: 1.1, x2: 1.2 };
+  const state = { rho: 0.78, s1: 1.2, s2: 1.1, x2: 1.2, view: '3d' as '3d' | '2d' };
+  const cam = { yaw: -0.62, pitch: 0.48 };
+
   root.innerHTML = `<div class="ilab-grid">
     <div class="ilab-controls">
+      <div class="ilab-ev-row"><span>视图模式</span>
+        <div class="ilab-seg" role="group" aria-label="高斯视图切换">
+          <button type="button" data-gview="3d" class="active">3D 曲面</button>
+          <button type="button" data-gview="2d">2D 等高线</button>
+        </div>
+      </div>
       ${sliderHtml('rho', '相关系数 ρ', -0.92, 0.92, 0.04, state.rho)}
       ${sliderHtml('s1', 'x₁ 标准差 σ₁', 0.5, 2.0, 0.1, state.s1)}
       ${sliderHtml('s2', 'x₂ 标准差 σ₂', 0.5, 2.0, 0.1, state.s2)}
       ${sliderHtml('x2', '观测切片 x₂', -2.8, 2.8, 0.1, state.x2)}
-      <p class="ilab-footnote">也可直接在左图点击设置观测高度 x₂ · 右图对比边缘 p(x₁) 与条件 p(x₁ | x₂)</p>
+      <p class="ilab-footnote">3D 模式下可<strong>鼠标拖拽旋转</strong>钟形曲面，直观观察红色切面切出的条件高斯</p>
     </div>
     <div class="ilab-stage"><div class="ilab-plot"></div><div class="ilab-metrics"></div></div>
   </div>`;
@@ -533,80 +570,107 @@ function renderGaussian(root: HTMLElement) {
     const condStd = s1 * Math.sqrt(Math.max(1e-6, 1 - rho * rho));
     const varReduction = (1 - condStd * condStd / (s1 * s1)) * 100;
 
-    // Left panel: 2D ellipses on [-4, 4]^2
-    const W = 640, H = 310;
-    const L1 = 42, R1 = 314, T1 = 34, B1 = 266;
-    const cx = (L1 + R1) / 2, cy = (T1 + B1) / 2, sc = (R1 - L1) / 8;
-    const sx = (v: number) => cx + v * sc;
-    const sy = (v: number) => cy - v * sc;
-
-    // Covariance Cholesky: L = [[s1, 0], [rho*s2, s2*sqrt(1-rho^2)]]
-    const l21 = rho * s2;
-    const l22 = s2 * Math.sqrt(Math.max(1e-6, 1 - rho * rho));
-    const ellipses = [1, 2, 2.8].map((rad, idx) => {
-      const pts: string[] = [];
-      for (let i = 0; i <= 72; i++) {
-        const a = (i / 72) * Math.PI * 2;
-        const u = rad * Math.cos(a), v = rad * Math.sin(a);
-        const ex = s1 * u;
-        const ey = l21 * u + l22 * v;
-        pts.push(`${sx(ex).toFixed(1)},${sy(ey).toFixed(1)}`);
-      }
-      const fill = idx === 0 ? 'rgba(31,107,86,0.14)' : idx === 1 ? 'rgba(31,107,86,0.06)' : 'none';
-      return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="#1f6b56" stroke-width="${idx === 0 ? 1.8 : 1.1}" opacity="${idx === 2 ? 0.45 : 0.85}"/>`;
-    }).join('');
-
-    const sliceY = sy(x2);
-    const bandL = sx(Math.max(-3.9, condMean - condStd));
-    const bandR = sx(Math.min(3.9, condMean + condStd));
+    const W = 640, H = 316;
+    const L1 = 22, R1 = 330, T1 = 32, B1 = 274;
+    const L2 = 376, R2 = 620, T2 = 34, B2 = 272;
 
     // Right panel: 1D marginal vs conditional density p(x1)
-    const L2 = 368, R2 = 618, T2 = 34, B2 = 266;
-    const xs = Array.from({ length: 141 }, (_, i) => -4 + (8 * i) / 140);
-    const pdf = (x: number, m: number, sd: number) =>
+    const xs1d = Array.from({ length: 141 }, (_, i) => -4 + (8 * i) / 140);
+    const pdf1 = (x: number, m: number, sd: number) =>
       Math.exp(-0.5 * ((x - m) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
-    const margY = xs.map(v => pdf(v, 0, s1));
-    const condY = xs.map(v => pdf(v, condMean, condStd));
+    const margY = xs1d.map(v => pdf1(v, 0, s1));
+    const condY = xs1d.map(v => pdf1(v, condMean, condStd));
     const ymax = Math.max(0.4, ...margY, ...condY) * 1.15;
     const rx = (v: number) => L2 + ((v + 4) / 8) * (R2 - L2);
     const ry = (v: number) => B2 - (v / ymax) * (B2 - T2);
-
-    const margPts = xs.map((v, i) => `${rx(v).toFixed(1)},${ry(margY[i]).toFixed(1)}`).join(' ');
-    const condPts = xs.map((v, i) => `${rx(v).toFixed(1)},${ry(condY[i]).toFixed(1)}`).join(' ');
+    const margPts = xs1d.map((v, i) => `${rx(v).toFixed(1)},${ry(margY[i]).toFixed(1)}`).join(' ');
+    const condPts = xs1d.map((v, i) => `${rx(v).toFixed(1)},${ry(condY[i]).toFixed(1)}`).join(' ');
     const condArea = `${rx(-4).toFixed(1)},${B2} ${condPts} ${rx(4).toFixed(1)},${B2}`;
 
-    plotEl.innerHTML = svgFrame(W, H, `
-      <rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" fill="#ffffff" stroke="#d8ded4" class="gauss-hit" style="cursor:ns-resize"/>
-      <g pointer-events="none">
-        <line x1="${L1}" y1="${cy}" x2="${R1}" y2="${cy}" stroke="#ecefe8"/>
-        <line x1="${cx}" y1="${T1}" x2="${cx}" y2="${B1}" stroke="#ecefe8"/>
-        ${ellipses}
-        <line x1="${L1}" y1="${sliceY.toFixed(1)}" x2="${R1}" y2="${sliceY.toFixed(1)}" stroke="#c2632b" stroke-width="1.6" stroke-dasharray="5 3"/>
-        <line x1="${bandL.toFixed(1)}" y1="${sliceY.toFixed(1)}" x2="${bandR.toFixed(1)}" y2="${sliceY.toFixed(1)}" stroke="#c2632b" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="${sx(condMean).toFixed(1)}" cy="${sliceY.toFixed(1)}" r="4.5" fill="#182620"/>
-      </g>
-      <text x="${L1 + 6}" y="20" class="ilab-legend" fill="#182620">二维联合分布等高椭圆（点击改 x₂）</text>
-      <text x="${(L1 + R1) / 2}" y="${H - 10}" text-anchor="middle" class="ilab-axis">x₁</text>
-      <text x="16" y="${cy}" text-anchor="middle" class="ilab-axis">x₂</text>
-
+    const rightPanel = `
       <path d="M${L2},${T2} V${B2} H${R2}" fill="none" stroke="#9aa69e" stroke-width="1"/>
       <polygon points="${condArea}" fill="rgba(194,99,43,0.16)"/>
       <polyline points="${margPts}" fill="none" stroke="#7c8b83" stroke-width="1.8" stroke-dasharray="5 4"/>
       <polyline points="${condPts}" fill="none" stroke="#c2632b" stroke-width="2.4"/>
       <line x1="${rx(condMean).toFixed(1)}" y1="${T2}" x2="${rx(condMean).toFixed(1)}" y2="${B2}" stroke="#182620" stroke-width="1.2" stroke-dasharray="2 3"/>
       <text x="${L2 + 4}" y="20" class="ilab-legend"><tspan fill="#7c8b83">--- 边缘 p(x₁)</tspan><tspan dx="12" fill="#c2632b">━━ 条件 p(x₁|x₂)</tspan></text>
-      <text x="${(L2 + R2) / 2}" y="${H - 10}" text-anchor="middle" class="ilab-axis">x₁ 切片密度（x₂ = ${x2.toFixed(1)}）</text>`, '二维高斯等高椭圆与条件分布切片图');
+      <text x="${(L2 + R2) / 2}" y="${H - 10}" text-anchor="middle" class="ilab-axis">归一化切片密度（x₂ = ${x2.toFixed(1)}）</text>`;
 
-    plotEl.querySelector('.gauss-hit')?.addEventListener('click', event => {
-      const svg = plotEl.querySelector('svg')!;
-      const rect = svg.getBoundingClientRect();
-      const my = ((event as MouseEvent).clientY - rect.top) * (H / rect.height);
-      const val = Math.max(-2.8, Math.min(2.8, Math.round(((cy - my) / sc) * 10) / 10));
-      state.x2 = val;
-      x2Input.value = String(val);
-      x2Out.textContent = val.toFixed(1);
-      update();
-    });
+    let leftPanel = '';
+    if (state.view === '3d') {
+      const N = 19;
+      const gridCoords = Array.from({ length: N }, (_, i) => -3.6 + (7.2 * i) / (N - 1));
+      const invDet = 1 / Math.max(1e-6, 1 - rho * rho);
+      const peak = 1 / (2 * Math.PI * s1 * s2 * Math.sqrt(Math.max(1e-6, 1 - rho * rho)));
+      const jointPdf = (u: number, v: number) => {
+        const a = u / s1, b = v / s2;
+        return peak * Math.exp(-0.5 * invDet * (a * a - 2 * rho * a * b + b * b));
+      };
+      const zGrid = gridCoords.map(yv => gridCoords.map(xv => jointPdf(xv, yv)));
+      const sliceNorm = Math.max(-1, Math.min(1, x2 / 3.6));
+      const zCurve = Array.from({ length: 41 }, (_, i) => {
+        const xv = -3.6 + (7.2 * i) / 40;
+        return { xNorm: xv / 3.6, zNorm: jointPdf(xv, x2) / peak };
+      });
+      const mesh = renderSurface3DSvg({
+        xs: gridCoords, ys: gridCoords, zGrid, zMin: 0, zMax: peak,
+        camera: { yaw: cam.yaw, pitch: cam.pitch, cx: (L1 + R1) / 2, cy: 174, scale: 96 },
+        xLabel: 'x₁', yLabel: 'x₂', zLabel: 'p(x₁,x₂)',
+        colorFn: editorialRamp,
+        sliceY: { yNorm: sliceNorm, zCurve },
+      });
+      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" rx="6" fill="#ffffff" stroke="#d8ded4" class="gauss-drag" style="cursor:grab"/>
+        ${mesh}
+        <text x="${L1 + 8}" y="20" class="ilab-legend" fill="#182620">3D 联合高斯曲面 + 切片（拖拽旋转）</text>`;
+    } else {
+      const cx = (L1 + R1) / 2, cy = (T1 + B1) / 2, sc = (R1 - L1) / 8;
+      const sx = (v: number) => cx + v * sc;
+      const sy = (v: number) => cy - v * sc;
+      const l21 = rho * s2;
+      const l22 = s2 * Math.sqrt(Math.max(1e-6, 1 - rho * rho));
+      const ellipses = [1, 2, 2.8].map((rad, idx) => {
+        const pts: string[] = [];
+        for (let i = 0; i <= 72; i++) {
+          const a = (i / 72) * Math.PI * 2;
+          const u = rad * Math.cos(a), v = rad * Math.sin(a);
+          pts.push(`${sx(s1 * u).toFixed(1)},${sy(l21 * u + l22 * v).toFixed(1)}`);
+        }
+        const fill = idx === 0 ? 'rgba(31,107,86,0.14)' : idx === 1 ? 'rgba(31,107,86,0.06)' : 'none';
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="#1f6b56" stroke-width="${idx === 0 ? 1.8 : 1.1}" opacity="${idx === 2 ? 0.45 : 0.85}"/>`;
+      }).join('');
+      const sliceY = sy(x2);
+      const bandL = sx(Math.max(-3.9, condMean - condStd));
+      const bandR = sx(Math.min(3.9, condMean + condStd));
+      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" fill="#ffffff" stroke="#d8ded4" class="gauss-hit" style="cursor:ns-resize"/>
+        <g pointer-events="none">
+          <line x1="${L1}" y1="${cy}" x2="${R1}" y2="${cy}" stroke="#ecefe8"/>
+          <line x1="${cx}" y1="${T1}" x2="${cx}" y2="${B1}" stroke="#ecefe8"/>
+          ${ellipses}
+          <line x1="${L1}" y1="${sliceY.toFixed(1)}" x2="${R1}" y2="${sliceY.toFixed(1)}" stroke="#c2632b" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <line x1="${bandL.toFixed(1)}" y1="${sliceY.toFixed(1)}" x2="${bandR.toFixed(1)}" y2="${sliceY.toFixed(1)}" stroke="#c2632b" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="${sx(condMean).toFixed(1)}" cy="${sliceY.toFixed(1)}" r="4.5" fill="#182620"/>
+        </g>
+        <text x="${L1 + 6}" y="20" class="ilab-legend" fill="#182620">2D 等高椭圆（点击改 x₂）</text>
+        <text x="${(L1 + R1) / 2}" y="${H - 10}" text-anchor="middle" class="ilab-axis">x₁</text>`;
+    }
+
+    plotEl.innerHTML = svgFrame(W, H, `${leftPanel}${rightPanel}`, '二维高斯三维密度曲面与条件分布切片图');
+
+    if (state.view === '3d') {
+      bindDragRotate3D(plotEl.querySelector('.gauss-drag'), cam, update);
+    } else {
+      const cy = (T1 + B1) / 2, sc = (R1 - L1) / 8;
+      plotEl.querySelector('.gauss-hit')?.addEventListener('click', event => {
+        const svg = plotEl.querySelector('svg')!;
+        const rect = svg.getBoundingClientRect();
+        const my = ((event as MouseEvent).clientY - rect.top) * (H / rect.height);
+        const val = Math.max(-2.8, Math.min(2.8, Math.round(((cy - my) / sc) * 10) / 10));
+        state.x2 = val;
+        x2Input.value = String(val);
+        x2Out.textContent = val.toFixed(1);
+        update();
+      });
+    }
 
     metricsEl.innerHTML = statsHtml([
       ['条件均值 μ₁|₂', fmt(condMean, 3)],
@@ -615,9 +679,16 @@ function renderGaussian(root: HTMLElement) {
     ]);
   };
 
+  root.querySelectorAll<HTMLButtonElement>('button[data-gview]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.gview === '2d' ? '2d' : '3d';
+      root.querySelectorAll<HTMLButtonElement>('button[data-gview]').forEach(o => o.classList.toggle('active', o === btn));
+      update();
+    });
+  });
   root.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach(inp => {
     inp.addEventListener('input', () => {
-      const k = inp.dataset.ctrl as keyof typeof state;
+      const k = inp.dataset.ctrl as 'rho' | 's1' | 's2' | 'x2';
       state[k] = Number(inp.value);
       root.querySelector(`output[data-for="${k}"]`)!.textContent = inp.value;
       update();
@@ -1045,17 +1116,544 @@ function renderMcmc(root: HTMLElement) {
   update();
 }
 
+function renderKernel3D(root: HTMLElement) {
+  const state = { lift: 1.0, ell: 0.58, planeZ: 0.48 };
+  const cam = { yaw: -0.68, pitch: 0.42 };
+  let animTimer: number | undefined;
+
+  const rng = seededRandom(42);
+  const rawPts: { x: number; y: number; cls: 0 | 1 }[] = [];
+  for (let i = 0; i < 42; i++) {
+    const a = rng() * Math.PI * 2;
+    const r = 0.24 + 0.14 * normal(rng);
+    rawPts.push({ x: Math.max(-0.95, Math.min(0.95, r * Math.cos(a))), y: Math.max(-0.95, Math.min(0.95, r * Math.sin(a))), cls: 1 });
+  }
+  for (let i = 0; i < 54; i++) {
+    const a = rng() * Math.PI * 2;
+    const r = 0.78 + 0.10 * normal(rng);
+    rawPts.push({ x: Math.max(-0.98, Math.min(0.98, r * Math.cos(a))), y: Math.max(-0.98, Math.min(0.98, r * Math.sin(a))), cls: 0 });
+  }
+
+  root.innerHTML = `<div class="ilab-grid">
+    <div class="ilab-controls">
+      ${sliderHtml('lift', '升维进度 (2D → 3D)', 0, 1, 0.02, state.lift)}
+      ${sliderHtml('ell', 'RBF 核尺度 ℓ', 0.28, 1.3, 0.02, state.ell)}
+      ${sliderHtml('planeZ', '线性切面高度 z₀', 0.1, 0.9, 0.02, state.planeZ)}
+      <div class="ilab-btn-row">
+        <button type="button" class="button primary sm" data-action="animate">播放升维动画 ▶</button>
+        <button type="button" class="button light sm" data-action="side">侧视切面</button>
+      </div>
+      <p class="ilab-footnote">鼠标拖拽右侧画布可自由旋转 3D 视角 · 当升维进度为 0 时所有点压扁在二维平面，线性不可分</p>
+    </div>
+    <div class="ilab-stage"><div class="ilab-plot"></div><div class="ilab-metrics"></div></div>
+  </div>`;
+
+  const plotEl = root.querySelector('.ilab-plot')!;
+  const metricsEl = root.querySelector('.ilab-metrics')!;
+  const liftInput = root.querySelector<HTMLInputElement>('input[data-ctrl="lift"]')!;
+  const liftOut = root.querySelector<HTMLElement>('output[data-for="lift"]')!;
+  const animBtn = root.querySelector<HTMLButtonElement>('button[data-action="animate"]')!;
+
+  const update = () => {
+    const W = 640, H = 330;
+    const pts3d: Point3D[] = rawPts.map(p => {
+      const r2 = p.x * p.x + p.y * p.y;
+      const phi = Math.exp(-r2 / (2 * state.ell * state.ell));
+      return {
+        x: p.x,
+        y: p.y,
+        z: state.lift * phi,
+        color: p.cls === 1 ? '#1f6b56' : '#c2632b',
+        radius: 4.4,
+      };
+    });
+
+    let correct = 0;
+    for (let i = 0; i < rawPts.length; i++) {
+      const pred = pts3d[i].z >= state.planeZ ? 1 : 0;
+      if (pred === rawPts[i].cls) correct++;
+    }
+    const acc = (correct / rawPts.length) * 100;
+
+    // 2D mini preview on left + 3D lifted space on right
+    const L1 = 24, R1 = 216, T1 = 48, B1 = 240;
+    const cx2 = (L1 + R1) / 2, cy2 = (T1 + B1) / 2, sc2 = (R1 - L1) / 2.2;
+    const rCut = state.planeZ > 0 && state.planeZ < 1 ? Math.sqrt(-2 * state.ell * state.ell * Math.log(state.planeZ)) : 0;
+    const dots2d = rawPts.map(p =>
+      `<circle cx="${(cx2 + p.x * sc2).toFixed(1)}" cy="${(cy2 - p.y * sc2).toFixed(1)}" r="3.2" fill="${p.cls ? '#1f6b56' : '#c2632b'}" opacity="0.85"/>`
+    ).join('');
+    const circle2d = rCut > 0 && rCut < 1.15
+      ? `<circle cx="${cx2}" cy="${cy2}" r="${(rCut * sc2).toFixed(1)}" fill="none" stroke="#182620" stroke-width="1.8" stroke-dasharray="4 3"/>`
+      : '';
+
+    const scene3d = renderScatter3DSvg(pts3d, { yaw: cam.yaw, pitch: cam.pitch, cx: 438, cy: 192, scale: 118 }, {
+      planeZ: state.lift > 0.08 ? state.planeZ : undefined,
+      showDropLines: state.lift > 0.12,
+      xLabel: 'x₁', yLabel: 'x₂', zLabel: 'φ(x)',
+    });
+
+    plotEl.innerHTML = svgFrame(W, H, `
+      <rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" rx="6" fill="#ffffff" stroke="#d8ded4"/>
+      <g pointer-events="none">
+        ${dots2d}${circle2d}
+      </g>
+      <text x="${(L1 + R1) / 2}" y="30" text-anchor="middle" class="ilab-legend" fill="#182620">原始 2D 输入空间</text>
+      <text x="${(L1 + R1) / 2}" y="${B1 + 22}" text-anchor="middle" class="ilab-axis">虚线圆 = 3D 平面投回 2D 边界</text>
+
+      <rect x="242" y="28" width="382" height="284" rx="8" fill="#ffffff" stroke="#d8ded4" class="k3d-drag" style="cursor:grab"/>
+      ${scene3d}
+      <text x="256" y="48" class="ilab-legend"><tspan fill="#1f6b56">● 内环 y=1</tspan><tspan dx="12" fill="#c2632b">● 外环 y=0</tspan><tspan dx="12" fill="#48574f">（拖拽旋转 3D）</tspan></text>`, '核技巧2D到3D升维线性可分交互演示');
+
+    bindDragRotate3D(plotEl.querySelector('.k3d-drag'), cam, update);
+
+    metricsEl.innerHTML = statsHtml([
+      ['3D 超平面分类准确率', state.lift < 0.08 ? '线性不可分（2D 平面）' : `${acc.toFixed(1)}%`],
+      ['映射维度提升', `ℝ² → ℝ³（进度 ${Math.round(state.lift * 100)}%）`],
+      ['投回 2D 圆半径 r', rCut > 0 ? fmt(rCut, 3) : '—'],
+    ]);
+  };
+
+  root.querySelectorAll<HTMLInputElement>('input[type="range"]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const k = inp.dataset.ctrl as keyof typeof state;
+      state[k] = Number(inp.value);
+      root.querySelector(`output[data-for="${k}"]`)!.textContent = inp.value;
+      update();
+    });
+  });
+  root.querySelector<HTMLButtonElement>('button[data-action="side"]')!.addEventListener('click', () => {
+    cam.yaw = -0.35; cam.pitch = 0.16;
+    update();
+  });
+  animBtn.addEventListener('click', () => {
+    if (animTimer !== undefined) {
+      clearInterval(animTimer); animTimer = undefined; animBtn.textContent = '播放升维动画 ▶'; return;
+    }
+    state.lift = 0;
+    animBtn.textContent = '暂停 ⏸';
+    animTimer = window.setInterval(() => {
+      if (!document.body.contains(root)) { clearInterval(animTimer); return; }
+      state.lift = Math.min(1, +(state.lift + 0.04).toFixed(2));
+      liftInput.value = String(state.lift);
+      liftOut.textContent = String(state.lift);
+      update();
+      if (state.lift >= 1) { clearInterval(animTimer); animTimer = undefined; animBtn.textContent = '播放升维动画 ▶'; }
+    }, 55);
+  });
+  update();
+}
+
+// Genuine client-side MLP with analytical backpropagation for Chapter 28 Deep Learning playground.
+type ActName = 'tanh' | 'relu' | 'sigmoid';
+type DatasetName = 'circle' | 'xor' | 'spiral';
+
+interface MlpLayer {
+  inDim: number;
+  outDim: number;
+  W: number[][];
+  b: number[];
+  vW: number[][];
+  vb: number[];
+}
+
+function makeDataset(kind: DatasetName): { x1: number; x2: number; y: number }[] {
+  const rng = seededRandom(kind === 'circle' ? 11 : kind === 'xor' ? 23 : 37);
+  const pts: { x1: number; x2: number; y: number }[] = [];
+  if (kind === 'circle') {
+    for (let i = 0; i < 45; i++) {
+      const a = rng() * Math.PI * 2, r = 0.34 + 0.14 * normal(rng);
+      pts.push({ x1: r * Math.cos(a), x2: r * Math.sin(a), y: 1 });
+    }
+    for (let i = 0; i < 55; i++) {
+      const a = rng() * Math.PI * 2, r = 0.92 + 0.12 * normal(rng);
+      pts.push({ x1: r * Math.cos(a), x2: r * Math.sin(a), y: 0 });
+    }
+  } else if (kind === 'xor') {
+    for (let i = 0; i < 96; i++) {
+      const q = i % 4;
+      const sx = q === 0 || q === 3 ? 0.65 : -0.65;
+      const sy = q === 0 || q === 1 ? 0.65 : -0.65;
+      pts.push({ x1: sx + 0.24 * normal(rng), x2: sy + 0.24 * normal(rng), y: (sx * sy > 0) ? 1 : 0 });
+    }
+  } else {
+    for (let c = 0; c < 2; c++) {
+      for (let i = 0; i < 48; i++) {
+        const t = (i / 48) * 1.15 + 0.12;
+        const angle = (i / 48) * Math.PI * 2.2 + c * Math.PI;
+        pts.push({
+          x1: t * Math.cos(angle) + 0.08 * normal(rng),
+          x2: t * Math.sin(angle) + 0.08 * normal(rng),
+          y: c,
+        });
+      }
+    }
+  }
+  return pts;
+}
+
+function createMlp(dims: number[], seed: number): MlpLayer[] {
+  const rng = seededRandom(seed);
+  const layers: MlpLayer[] = [];
+  for (let l = 0; l < dims.length - 1; l++) {
+    const inDim = dims[l], outDim = dims[l + 1];
+    const scale = Math.sqrt(2 / (inDim + outDim));
+    const W = Array.from({ length: outDim }, () => Array.from({ length: inDim }, () => normal(rng) * scale * 1.25));
+    const b = Array.from({ length: outDim }, () => 0);
+    const vW = Array.from({ length: outDim }, () => Array(inDim).fill(0) as number[]);
+    const vb = Array(outDim).fill(0) as number[];
+    layers.push({ inDim, outDim, W, b, vW, vb });
+  }
+  return layers;
+}
+
+function actFn(z: number, act: ActName): number {
+  if (act === 'relu') return z > 0 ? z : 0.04 * z; // leaky ReLU avoids dead units in tiny MLPs
+  if (act === 'sigmoid') return 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z))));
+  return Math.tanh(z);
+}
+function actDeriv(z: number, a: number, act: ActName): number {
+  if (act === 'relu') return z > 0 ? 1 : 0.04;
+  if (act === 'sigmoid') return a * (1 - a);
+  return 1 - a * a;
+}
+
+function forwardMlp(layers: MlpLayer[], x: number[], act: ActName) {
+  const acts: number[][] = [x];
+  const zs: number[][] = [];
+  let cur = x;
+  for (let l = 0; l < layers.length; l++) {
+    const L = layers[l], isLast = l === layers.length - 1;
+    const z = Array(L.outDim).fill(0) as number[];
+    const a = Array(L.outDim).fill(0) as number[];
+    for (let i = 0; i < L.outDim; i++) {
+      let s = L.b[i];
+      for (let j = 0; j < L.inDim; j++) s += L.W[i][j] * cur[j];
+      z[i] = s;
+      a[i] = isLast ? 1 / (1 + Math.exp(-Math.max(-24, Math.min(24, s)))) : actFn(s, act);
+    }
+    zs.push(z); acts.push(a); cur = a;
+  }
+  return { acts, zs, prob: cur[0] };
+}
+
+function trainMlpEpochs(layers: MlpLayer[], data: { x1: number; x2: number; y: number }[], act: ActName, lr: number, epochs: number) {
+  const n = data.length, reg = 0.0008, mu = 0.85;
+  let lastLoss = 0, lastAcc = 0;
+  for (let ep = 0; ep < epochs; ep++) {
+    const gW = layers.map(L => Array.from({ length: L.outDim }, () => Array(L.inDim).fill(0) as number[]));
+    const gb = layers.map(L => Array(L.outDim).fill(0) as number[]);
+    let loss = 0, correct = 0;
+    for (const pt of data) {
+      const { acts, zs, prob } = forwardMlp(layers, [pt.x1, pt.x2], act);
+      const p = Math.max(1e-7, Math.min(1 - 1e-7, prob));
+      loss -= pt.y ? Math.log(p) : Math.log(1 - p);
+      if ((p >= 0.5 ? 1 : 0) === pt.y) correct++;
+
+      let delta = [p - pt.y];
+      for (let l = layers.length - 1; l >= 0; l--) {
+        const L = layers[l], prev = acts[l];
+        for (let i = 0; i < L.outDim; i++) {
+          gb[l][i] += delta[i];
+          for (let j = 0; j < L.inDim; j++) gW[l][i][j] += delta[i] * prev[j];
+        }
+        if (l > 0) {
+          const prevDelta = Array(L.inDim).fill(0) as number[];
+          for (let j = 0; j < L.inDim; j++) {
+            let s = 0;
+            for (let i = 0; i < L.outDim; i++) s += L.W[i][j] * delta[i];
+            prevDelta[j] = s * actDeriv(zs[l - 1][j], acts[l][j], act);
+          }
+          delta = prevDelta;
+        }
+      }
+    }
+    for (let l = 0; l < layers.length; l++) {
+      const L = layers[l];
+      for (let i = 0; i < L.outDim; i++) {
+        L.vb[i] = mu * L.vb[i] - lr * (gb[l][i] / n);
+        L.b[i] += L.vb[i];
+        for (let j = 0; j < L.inDim; j++) {
+          L.vW[i][j] = mu * L.vW[i][j] - lr * (gW[l][i][j] / n + reg * L.W[i][j]);
+          L.W[i][j] += L.vW[i][j];
+        }
+      }
+    }
+    lastLoss = loss / n;
+    lastAcc = correct / n;
+  }
+  return { loss: lastLoss, acc: lastAcc };
+}
+
+function renderDeepLearning(root: HTMLElement) {
+  const state = {
+    dataset: 'circle' as DatasetName,
+    arch: '2x6' as '1x6' | '2x6' | '2x8',
+    act: 'tanh' as ActName,
+    lr: 0.16,
+    view: '3d' as '3d' | '2d',
+    epoch: 0,
+    seed: 7,
+  };
+  const cam = { yaw: -0.66, pitch: 0.50 };
+  let timer: number | undefined;
+  let data = makeDataset(state.dataset);
+  const archDims = (a: typeof state.arch) => a === '1x6' ? [2, 6, 1] : a === '2x6' ? [2, 6, 6, 1] : [2, 8, 8, 1];
+  let layers = createMlp(archDims(state.arch), state.seed);
+  let lossHist: number[] = [];
+  let acc = 0.5, loss = 0.693;
+
+  // Pre-train 45 epochs so the initial 3D surface already shows a crisp learned hill on first paint
+  const warmStart = () => {
+    data = makeDataset(state.dataset);
+    layers = createMlp(archDims(state.arch), state.seed);
+    lossHist = [];
+    state.epoch = 0;
+    for (let k = 0; k < 9; k++) {
+      const r = trainMlpEpochs(layers, data, state.act, state.lr, 5);
+      state.epoch += 5; loss = r.loss; acc = r.acc; lossHist.push(loss);
+    }
+  };
+  warmStart();
+
+  root.innerHTML = `<div class="ilab-grid">
+    <div class="ilab-controls">
+      <div class="ilab-ev-row"><span>视图</span>
+        <div class="ilab-seg" role="group" aria-label="神经网络视图切换">
+          <button type="button" data-dlview="3d" class="active">3D 概率曲面</button>
+          <button type="button" data-dlview="2d">2D 边界+拓扑</button>
+        </div>
+      </div>
+      <div class="ilab-ev-row"><span>数据</span>
+        <div class="ilab-seg" role="group" aria-label="选择数据集">
+          <button type="button" data-dldata="circle" class="active">同心圆</button>
+          <button type="button" data-dldata="xor">异或</button>
+          <button type="button" data-dldata="spiral">双螺旋</button>
+        </div>
+      </div>
+      <div class="ilab-ev-row"><span>结构</span>
+        <div class="ilab-seg" role="group" aria-label="选择网络结构">
+          <button type="button" data-dlarch="1x6">1×6</button>
+          <button type="button" data-dlarch="2x6" class="active">2×6</button>
+          <button type="button" data-dlarch="2x8">2×8</button>
+        </div>
+      </div>
+      <div class="ilab-ev-row"><span>激活</span>
+        <div class="ilab-seg" role="group" aria-label="选择激活函数">
+          <button type="button" data-dlact="tanh" class="active">tanh</button>
+          <button type="button" data-dlact="relu">ReLU</button>
+          <button type="button" data-dlact="sigmoid">σ</button>
+        </div>
+      </div>
+      ${sliderHtml('lr', '学习率 η', 0.02, 0.45, 0.02, state.lr)}
+      <div class="ilab-btn-row">
+        <button type="button" class="button primary sm" data-action="play">训练 ▶</button>
+        <button type="button" class="button light sm" data-action="step">+20 轮</button>
+        <button type="button" class="button light sm" data-action="reset">重置</button>
+      </div>
+      <p class="ilab-footnote">纯前端反向传播（动量 SGD）· 3D 模式下拖拽旋转看隐层组合出的概率曲面</p>
+    </div>
+    <div class="ilab-stage"><div class="ilab-plot"></div><div class="ilab-metrics"></div></div>
+  </div>`;
+
+  const plotEl = root.querySelector('.ilab-plot')!;
+  const metricsEl = root.querySelector('.ilab-metrics')!;
+  const playBtn = root.querySelector<HTMLButtonElement>('button[data-action="play"]')!;
+
+  const stopPlay = () => {
+    if (timer !== undefined) { clearInterval(timer); timer = undefined; playBtn.textContent = '训练 ▶'; }
+  };
+
+  const renderLossSpark = (x0: number, y0: number, w: number, h: number) => {
+    if (lossHist.length < 2) return '';
+    const padT = 20, padB = 8, padX = 8;
+    const maxL = Math.max(0.75, ...lossHist);
+    const pts = lossHist.map((v, i) => {
+      const px = x0 + padX + (i / (lossHist.length - 1)) * (w - padX * 2);
+      const py = y0 + h - padB - (Math.min(maxL, v) / maxL) * (h - padT - padB);
+      return `${px.toFixed(1)},${py.toFixed(1)}`;
+    }).join(' ');
+    return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="4" fill="#faf9f5" stroke="#dfe4da"/>
+      <polyline points="${pts}" fill="none" stroke="#1f6b56" stroke-width="2"/>
+      <text x="${x0 + 8}" y="${y0 + 14}" class="ilab-tick">交叉熵 Loss ${loss.toFixed(3)}</text>`;
+  };
+
+  const renderNetworkGraph = (x0: number, y0: number, w: number, h: number) => {
+    const dims = [2, ...layers.map(l => l.outDim)];
+    const cols = dims.length;
+    const colX = dims.map((_, c) => x0 + 24 + (c / (cols - 1)) * (w - 48));
+    const nodePos = dims.map((cnt, c) =>
+      Array.from({ length: cnt }, (_, i) => ({
+        x: colX[c],
+        y: y0 + 22 + ((i + 0.5) / cnt) * (h - 36),
+      }))
+    );
+    const edges: string[] = [];
+    for (let l = 0; l < layers.length; l++) {
+      const L = layers[l];
+      for (let i = 0; i < L.outDim; i++) {
+        for (let j = 0; j < L.inDim; j++) {
+          const wt = L.W[i][j];
+          const mag = Math.min(1, Math.abs(wt) / 2.6);
+          if (mag < 0.06) continue;
+          const color = wt >= 0 ? '#1f6b56' : '#c2632b';
+          edges.push(`<line x1="${nodePos[l][j].x.toFixed(1)}" y1="${nodePos[l][j].y.toFixed(1)}" x2="${nodePos[l + 1][i].x.toFixed(1)}" y2="${nodePos[l + 1][i].y.toFixed(1)}" stroke="${color}" stroke-width="${(0.6 + mag * 2.2).toFixed(2)}" opacity="${(0.2 + mag * 0.7).toFixed(2)}"/>`);
+        }
+      }
+    }
+    const nodes = nodePos.flatMap((col, c) => col.map((pt, i) => {
+      const lbl = c === 0 ? (i === 0 ? 'x₁' : 'x₂') : c === cols - 1 ? 'p' : '';
+      return `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${c === 0 || c === cols - 1 ? 8 : 5.5}" fill="#ffffff" stroke="#182620" stroke-width="1.4"/>
+        ${lbl ? `<text x="${pt.x.toFixed(1)}" y="${(pt.y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#182620">${lbl}</text>` : ''}`;
+    })).join('');
+    return `<g pointer-events="none">
+      <rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#ffffff" stroke="#d8ded4"/>
+      <text x="${x0 + 10}" y="${y0 + 15}" class="ilab-tick">网络权重拓扑（绿正 / 橙负）</text>
+      ${edges.join('')}${nodes}
+    </g>`;
+  };
+
+  const update = () => {
+    const W = 640, H = 336;
+    const paramCount = layers.reduce((s, L) => s + L.inDim * L.outDim + L.outDim, 0);
+
+    if (state.view === '3d') {
+      const N = 19;
+      const gridCoords = Array.from({ length: N }, (_, i) => -1.45 + (2.9 * i) / (N - 1));
+      const zGrid = gridCoords.map(yv => gridCoords.map(xv => forwardMlp(layers, [xv, yv], state.act).prob));
+      const mesh = renderSurface3DSvg({
+        xs: gridCoords, ys: gridCoords, zGrid, zMin: 0, zMax: 1,
+        camera: { yaw: cam.yaw, pitch: cam.pitch, cx: 214, cy: 190, scale: 112 },
+        xLabel: 'x₁', yLabel: 'x₂', zLabel: 'p(y=1|x)',
+        colorFn: probRamp,
+      });
+
+      plotEl.innerHTML = svgFrame(W, H, `
+        <rect x="16" y="28" width="396" height="292" rx="8" fill="#ffffff" stroke="#d8ded4" class="dl3d-drag" style="cursor:grab"/>
+        ${mesh}
+        <text x="26" y="18" class="ilab-legend" fill="#182620">3D 输出概率曲面 p(y=1 | x₁, x₂)（拖拽旋转）</text>
+        ${renderNetworkGraph(424, 28, 202, 198)}
+        ${renderLossSpark(424, 238, 202, 82)}`, '深度学习多层神经网络3D输出概率曲面与网络权重图');
+
+      bindDragRotate3D(plotEl.querySelector('.dl3d-drag'), cam, update);
+    } else {
+      // 2D decision heatmap on left + network topology & loss on right
+      const L1 = 24, R1 = 368, T1 = 30, B1 = 310;
+      const cols = 26, rows = 22;
+      const cw = (R1 - L1) / cols, ch = (B1 - T1) / rows;
+      const cells: string[] = [];
+      for (let r = 0; r < rows; r++) {
+        const yv = 1.45 - ((r + 0.5) / rows) * 2.9;
+        for (let c = 0; c < cols; c++) {
+          const xv = -1.45 + ((c + 0.5) / cols) * 2.9;
+          const p = forwardMlp(layers, [xv, yv], state.act).prob;
+          cells.push(`<rect x="${(L1 + c * cw).toFixed(1)}" y="${(T1 + r * ch).toFixed(1)}" width="${(cw + 0.5).toFixed(1)}" height="${(ch + 0.5).toFixed(1)}" fill="${probRamp(p)}"/>`);
+        }
+      }
+      const sx = (v: number) => L1 + ((v + 1.45) / 2.9) * (R1 - L1);
+      const sy = (v: number) => B1 - ((v + 1.45) / 2.9) * (B1 - T1);
+      const dots = data.map(pt => `<circle cx="${sx(pt.x1).toFixed(1)}" cy="${sy(pt.x2).toFixed(1)}" r="3.6" fill="${pt.y ? '#143832' : '#c2632b'}" stroke="#ffffff" stroke-width="1.1"/>`).join('');
+
+      plotEl.innerHTML = svgFrame(W, H, `
+        ${cells.join('')}
+        <rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" fill="none" stroke="#9aa69e" stroke-width="1"/>
+        ${dots}
+        <text x="${L1}" y="18" class="ilab-legend"><tspan fill="#143832">● y=1</tspan><tspan dx="12" fill="#c2632b">● y=0</tspan><tspan dx="12" fill="#49574f">2D 决策热力图</tspan></text>
+        ${renderNetworkGraph(386, 30, 238, 190)}
+        ${renderLossSpark(386, 230, 238, 80)}`, '深度学习2D决策边界与网络权重拓扑图');
+    }
+
+    metricsEl.innerHTML = statsHtml([
+      ['训练轮数 / 参数量', `Epoch ${state.epoch} · ${paramCount} 参数`],
+      ['交叉熵损失 Loss', fmt(loss, 4)],
+      ['分类准确率', `${(acc * 100).toFixed(1)}%`],
+    ]);
+  };
+
+  root.querySelectorAll<HTMLButtonElement>('button[data-dlview]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.dlview === '2d' ? '2d' : '3d';
+      root.querySelectorAll<HTMLButtonElement>('button[data-dlview]').forEach(o => o.classList.toggle('active', o === btn));
+      update();
+    });
+  });
+  root.querySelectorAll<HTMLButtonElement>('button[data-dldata]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlay();
+      state.dataset = btn.dataset.dldata as DatasetName;
+      root.querySelectorAll<HTMLButtonElement>('button[data-dldata]').forEach(o => o.classList.toggle('active', o === btn));
+      warmStart(); update();
+    });
+  });
+  root.querySelectorAll<HTMLButtonElement>('button[data-dlarch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlay();
+      state.arch = btn.dataset.dlarch as typeof state.arch;
+      root.querySelectorAll<HTMLButtonElement>('button[data-dlarch]').forEach(o => o.classList.toggle('active', o === btn));
+      warmStart(); update();
+    });
+  });
+  root.querySelectorAll<HTMLButtonElement>('button[data-dlact]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlay();
+      state.act = btn.dataset.dlact as ActName;
+      root.querySelectorAll<HTMLButtonElement>('button[data-dlact]').forEach(o => o.classList.toggle('active', o === btn));
+      warmStart(); update();
+    });
+  });
+  root.querySelector<HTMLInputElement>('input[data-ctrl="lr"]')!.addEventListener('input', e => {
+    state.lr = Number((e.target as HTMLInputElement).value);
+    root.querySelector('output[data-for="lr"]')!.textContent = String(state.lr);
+  });
+  root.querySelector<HTMLButtonElement>('button[data-action="step"]')!.addEventListener('click', () => {
+    for (let k = 0; k < 4; k++) {
+      const r = trainMlpEpochs(layers, data, state.act, state.lr, 5);
+      state.epoch += 5; loss = r.loss; acc = r.acc; lossHist.push(loss);
+      if (lossHist.length > 80) lossHist.shift();
+    }
+    update();
+  });
+  root.querySelector<HTMLButtonElement>('button[data-action="reset"]')!.addEventListener('click', () => {
+    stopPlay();
+    state.seed += 5;
+    data = makeDataset(state.dataset);
+    layers = createMlp(archDims(state.arch), state.seed);
+    lossHist = [];
+    state.epoch = 0;
+    const r = trainMlpEpochs(layers, data, state.act, state.lr, 1);
+    state.epoch = 1; loss = r.loss; acc = r.acc; lossHist.push(loss);
+    update();
+  });
+  playBtn.addEventListener('click', () => {
+    if (timer !== undefined) { stopPlay(); return; }
+    playBtn.textContent = '暂停 ⏸';
+    timer = window.setInterval(() => {
+      if (!document.body.contains(root)) { stopPlay(); return; }
+      const r = trainMlpEpochs(layers, data, state.act, state.lr, 8);
+      state.epoch += 8; loss = r.loss; acc = r.acc; lossHist.push(loss);
+      if (lossHist.length > 80) lossHist.shift();
+      update();
+      if (state.epoch >= 600) stopPlay();
+    }, 95);
+  });
+  update();
+}
+
 export function renderInteractiveBox(id: InteractiveLabId): string {
   const meta = interactiveLabs.find(item => item.id === id);
   if (!meta) return '';
   return `<section class="ilab-card" data-ilab="${meta.id}">
     <div class="ilab-header">
       <div>
-        <p class="section-tag">交互式直觉实验 · 浏览器实时计算</p>
+        <p class="section-tag">交互式直觉实验${meta.is3D ? ' · 3D 维度提升' : ''} · 浏览器实时计算</p>
         <h3>${esc(meta.title)}</h3>
         <p class="ilab-sub">${esc(meta.subtitle)}</p>
       </div>
-      <span class="ilab-badge">Ch ${meta.chapter} · 实时调参</span>
+      <span class="ilab-badge${meta.is3D ? ' is-3d' : ''}">Ch ${meta.chapter} · ${meta.is3D ? '3D 实时交互' : '实时调参'}</span>
+    </div>
+    <div class="ilab-formula-bar">
+      <span class="ilab-formula-tag">代表公式</span>
+      <div class="formula ilab-formula" role="math">${meta.formulaHtml}</div>
+      <a class="ilab-sym-link" href="#/symbols">符号读法 ↗</a>
     </div>
     <p class="ilab-prompt"><strong>实验任务：</strong>${esc(meta.prompt)}</p>
     <div class="ilab-mount"></div>
@@ -1074,8 +1672,10 @@ export function mountInteractiveBoxes(root: HTMLElement) {
     else if (id === 'sprinkler') renderSprinkler(mount);
     else if (id === 'em') renderEm(mount);
     else if (id === 'pca') renderPca(mount);
+    else if (id === 'kernel3d') renderKernel3D(mount);
     else if (id === 'gp') renderGp(mount);
     else if (id === 'hmm') renderHmm(mount);
     else if (id === 'mcmc') renderMcmc(mount);
+    else if (id === 'deeplearning') renderDeepLearning(mount);
   });
 }
