@@ -84,6 +84,18 @@ test('static project-site paths, chapter guide, search, gallery and image proven
   await page.goto('./#/symbols');
   await expect(page.getByRole('heading', { name: '数学符号与读法指南' })).toBeVisible();
   await expect(page.locator('.sym-card').first()).toBeVisible();
+  await page.goto('./#/highschool');
+  await expect(page.getByRole('heading', { name: '从高中函数到概率学习' })).toBeVisible();
+  await expect(page.locator('.hs-tab')).toHaveCount(8);
+  await page.locator('#hs-prev').click();
+  await expect(page.locator('#hs-step-badge')).toContainText('/');
+  await page.locator('#hs-toggle-ch').click();
+  await expect(page.locator('#hs-board svg')).toBeVisible();
+  await page.goto('./#/seminars');
+  await expect(page.getByRole('heading', { name: '研究生交互式深度精讲' })).toBeVisible();
+  await expect(page.locator('.seminar-card')).toHaveCount(6);
+  await page.locator('.seminar-card').first().locator('.sem-continue').first().click();
+  await expect(page.locator('.seminar-card').first().locator('.sem-step.is-open')).toHaveCount(2);
   await page.goto('./#/roadmap');
   await expect(page.getByRole('heading', { name: '概率机器学习学习路径' })).toBeVisible();
   await expect(page.locator('.cmp-table')).toHaveCount(3);

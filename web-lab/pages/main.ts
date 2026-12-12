@@ -1,9 +1,12 @@
 import './style.css';
+import { isBackdropEnabled, setBackdropEnabled, SpectralTilesBackdrop } from './backdrop';
 import type { ChapterGuide } from './content';
 import {
   bridgeChapters, chapterCurriculum, chapterInteractiveLab, chapterSymbols,
   extraFormulaHtml, featuredByChapter, featuredById, learningStages, methodComparisons,
 } from './curriculum';
+import { mountHighSchoolPage, renderHighSchoolPage } from './highschool';
+import { graduateSeminars, mountSeminarWidgets, renderSeminarsPage, renderSeminarWidget, seminarForChapter } from './guided-lessons';
 import { interactiveLabs, mountInteractiveBoxes, renderInteractiveBox } from './interactive';
 import { bindRoadmapEvents, renderChapterFlowMini, renderRoadmapWidget } from './roadmap-svg';
 import { mountSymbolsPage, renderSymbolsPage } from './symbols';
@@ -378,6 +381,8 @@ function hero(key: string) {
     const stage = meta ? learningStages.find(s => s.id === meta.stage) : undefined;
     const isDone = progress.completed.has(key);
     const lab = chapterInteractiveLab[key];
+    const seminar = graduateSeminars.find(s => s.primaryChapter === key);
+    const relatedSem = !seminar ? seminarForChapter(key) : undefined;
     return `<header class="chapter-hero">
       <div class="chapter-hero-top">
         <p class="section-tag">${stage ? `${escape(stage.shortTitle)} · ` : ''}第 ${String(guide.number).padStart(2, '0')} 章 · ${escape(guide.english)}</p>
@@ -385,10 +390,11 @@ function hero(key: string) {
       </div>
       <h1>${escape(guide.title)}</h1>
       <p class="lead">${escape(guide.subtitle)}</p>
-      <div class="hero-meta"><span>${guide.count} 个官方目录案例</span>${lab ? `<span>·</span><a href="#chapter-ilab">含浏览器交互调参 ⚡</a>` : ''}</div>
+      <div class="hero-meta"><span>${guide.count} 个官方目录案例</span>${lab ? `<span>·</span><a href="#chapter-ilab">含浏览器交互调参 ⚡</a>` : ''}${seminar ? `<span>·</span><a href="#chapter-seminar">含研究生步进精讲 ✦</a>` : relatedSem ? `<span>·</span><a href="#/seminars">相关精讲：${escape(relatedSem.title)} →</a>` : ''}</div>
     </header>
     ${renderChapterFlowMini(key)}
     ${guideMarkup(guide, 'chapter')}
+    ${seminar ? `<div id="chapter-seminar">${renderSeminarWidget(seminar, false)}</div>` : ''}
     ${lab ? `<div id="chapter-ilab">${renderInteractiveBox(lab.id)}</div>` : ''}
     ${featuredSectionMarkup(key)}`;
   }
@@ -397,7 +403,7 @@ function hero(key: string) {
   const resumeCh = progress.lastChapter && catalog.chapters.some(c => c.key === progress.lastChapter) ? progress.lastChapter : '';
   return `<section class="hero"><div class="hero-copy"><p class="section-tag">MLAPP · PMTK3 可视化教学图谱</p><h1>概率机器学习<br><span>PMTK3 实验与图示</span></h1>
     <p class="lead">围绕《Machine Learning: A Probabilistic Perspective》全书 28 章体系，整理 ${catalog.stats.runnable} 个实跑实验（${catalog.stats.originalSuccesses} 原版 Octave + ${catalog.stats.reproductions} 独立复现）、${interactiveLabs.length} 个实时调参模型与源码对照视图。</p>
-    <div class="hero-actions"><a class="button primary" href="#/roadmap">查看学习路径 →</a><a class="button light" href="#/lab">动手交互实验 ⚡</a><a class="button light" href="#experiments" id="explore">浏览全部实验</a></div>
+    <div class="hero-actions"><a class="button primary" href="#/seminars">研究生交互精讲 →</a><a class="button light" href="#/highschool">高中数学先修课</a><a class="button light" href="#/lab">交互实验 ⚡</a></div>
     ${resumeCh ? `<a class="resume-pill" href="${chapterUrl(resumeCh)}"><span>继续上次学习</span><strong>第 ${resumeCh} 章 · ${escape(chapterLabel(resumeCh))} →</strong></a>` : ''}
     <dl class="stats-inline" aria-label="图谱统计">
       <div><dt>实跑实验</dt><dd><strong>${catalog.stats.runnable}</strong><span>图码对照</span></dd></div>
@@ -510,6 +516,7 @@ function renderCatalog() {
   });
   bindRoadmapEvents(main, catalog);
   bindSymbolHighlights(main);
+  mountSeminarWidgets(main);
   mountInteractiveBoxes(main);
   renderCards();
 }
@@ -794,6 +801,15 @@ async function route() {
   try {
     const id = encoded ? decodeURIComponent(encoded) : '';
     if (kind === 'demo') { current = ''; updateActive(''); await renderDetail(id, token); }
+    else if (kind === 'highschool') { current = ''; updateActive('#/highschool'); document.title = '高中数学代码步进先修课 · PMTK3 实验图谱'; main.innerHTML = renderHighSchoolPage(); mountHighSchoolPage(main, id || undefined); }
+    else if (kind === 'seminars') {
+      current = ''; updateActive('#/seminars'); document.title = '研究生交互式深度精讲 · PMTK3 实验图谱';
+      main.innerHTML = renderSeminarsPage();
+      mountSeminarWidgets(main);
+      main.querySelectorAll<HTMLButtonElement>('[data-jump-sem]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(`sem-${btn.dataset.jumpSem}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      });
+    }
     else if (kind === 'roadmap') { current = ''; updateActive('#/roadmap'); renderRoadmapPage(); }
     else if (kind === 'lab') { current = ''; updateActive('#/lab'); renderLabPage(); }
     else if (kind === 'symbols') { current = ''; updateActive('#/symbols'); document.title = '数学符号与读法指南 · PMTK3 实验图谱'; main.innerHTML = renderSymbolsPage(); mountSymbolsPage(main); }
@@ -837,6 +853,27 @@ document.addEventListener('keydown', event => {
     if (input) { event.preventDefault(); input.focus(); }
   }
 });
+const bgCanvas = document.querySelector<HTMLCanvasElement>('#spectral-bg');
+const fxBtn = document.querySelector<HTMLButtonElement>('#fx-toggle');
+if (bgCanvas) {
+  const backdrop = new SpectralTilesBackdrop(bgCanvas);
+  const syncBtn = (on: boolean) => {
+    if (!fxBtn) return;
+    fxBtn.setAttribute('aria-pressed', String(on));
+    fxBtn.classList.toggle('is-off', !on);
+    fxBtn.textContent = on ? '✦ 动效' : '✧ 静态';
+  };
+  let enabled = isBackdropEnabled();
+  syncBtn(enabled);
+  fxBtn?.addEventListener('click', () => {
+    enabled = !enabled;
+    setBackdropEnabled(enabled);
+    syncBtn(enabled);
+    if (enabled) backdrop.start();
+    else backdrop.stop();
+  });
+}
+
 void start().catch((error: unknown) => {
   main.innerHTML = `<div class="empty" role="alert"><h1>目录加载失败</h1><p>${escape(error instanceof Error ? error.message : '请稍后重试')}</p><button class="button primary" id="reload">重新加载</button></div>`;
   document.querySelector('#reload')!.addEventListener('click', () => location.reload());
