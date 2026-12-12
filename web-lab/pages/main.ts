@@ -26,14 +26,15 @@ const pageSize = 24;
 
 // Local-only reading progress (no network requests).
 const STORAGE_KEY = 'pmtk3-atlas-progress-v1';
-const progress = { visited: new Set<string>(), completed: new Set<string>() };
+const progress = { visited: new Set<string>(), completed: new Set<string>(), lastChapter: '' };
 function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
-    const parsed = JSON.parse(raw) as { visited?: string[]; completed?: string[] };
+    const parsed = JSON.parse(raw) as { visited?: string[]; completed?: string[]; lastChapter?: string };
     parsed.visited?.forEach(k => progress.visited.add(String(k)));
     parsed.completed?.forEach(k => progress.completed.add(String(k)));
+    if (parsed.lastChapter) progress.lastChapter = String(parsed.lastChapter);
   } catch { /* ignore storage unavailable */ }
 }
 function saveProgress() {
@@ -41,6 +42,7 @@ function saveProgress() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       visited: [...progress.visited],
       completed: [...progress.completed],
+      lastChapter: progress.lastChapter,
     }));
   } catch { /* ignore storage unavailable */ }
 }
@@ -149,7 +151,7 @@ function renderSourcePanel(detail: PublicDetail, sourceUrl: string) {
   const lines = detail.sourceCode.split('\n');
   const rows = lines.map((line, idx) => {
     const { html, isPlot } = highlightMatlabLine(line);
-    return `<div class="code-line${isPlot ? ' is-plot-line' : ''}" data-plot="${isPlot ? '1' : '0'}"><span class="ln">${idx + 1}</span><span class="lc">${html}</span></div>`;
+    return `<div class="code-line${isPlot ? ' is-plot-line' : ''}" data-line="${idx + 1}" data-plot="${isPlot ? '1' : '0'}"><span class="ln">${idx + 1}</span><span class="lc">${html}</span></div>`;
   }).join('');
   const plotCount = lines.filter(l => !l.trim().startsWith('%') && ML_PLOT_CALLS.test(l)).length;
   return `<aside class="code-panel" aria-label="关键源代码对照">
@@ -169,12 +171,41 @@ function renderSourcePanel(detail: PublicDetail, sourceUrl: string) {
   </aside>`;
 }
 
+function figureCodeAnchors(sourceCode: string | undefined): number[] {
+  if (!sourceCode) return [];
+  const lines = sourceCode.split('\n');
+  const prints: number[] = [], figs: number[] = [], plots: number[] = [];
+  lines.forEach((line, i) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('%')) return;
+    if (/\bprintPmtkFigure\b/.test(line)) prints.push(i + 1);
+    if (/\bfigure\b\s*(\(|;|%|$)/.test(line)) figs.push(i + 1);
+    if (ML_PLOT_CALLS.test(line)) plots.push(i + 1);
+  });
+  if (prints.length) return prints;
+  if (figs.length) return figs;
+  return plots;
+}
+
 function tags(entry: PublicDemo) {
   return `<span class="badge ${entry.kind}">${kindLabel(entry)}</span>${entry.chapters.map(key =>
     `<a class="chapter-tag" href="${chapterUrl(key)}">第 ${key} 章 · ${escape(chapterLabel(key))}</a>`).join('')}`;
 }
 
 function renderSidebarChapters() {
+  const total = catalog.chapters.length;
+  const doneCount = progress.completed.size;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  let bar = document.querySelector<HTMLElement>('#sidebar-progress');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'sidebar-progress';
+    bar.className = 'sidebar-progress';
+    document.querySelector('#chapters')!.before(bar);
+  }
+  bar.innerHTML = `<div class="sp-row"><span>学习进度</span><strong>${doneCount} / ${total} 章</strong></div>
+    <div class="sp-track" role="progressbar" aria-valuenow="${doneCount}" aria-valuemin="0" aria-valuemax="${total}" aria-label="章节学习进度"><i style="width:${pct}%"></i></div>`;
+
   document.querySelector('#chapters')!.innerHTML = catalog.chapters.map(chapter => {
     const done = progress.completed.has(chapter.key);
     const hasLab = chapter.key in chapterInteractiveLab;
@@ -359,14 +390,16 @@ function hero(key: string) {
   }
   if (key === 'unmapped') return `<header class="chapter-hero"><p class="section-tag">补充归档</p><h1>未归类实验</h1><p class="lead">以下 ${catalog.stats.unmapped} 份源文件在原项目 bookDemos 目录中没有对应章节记录。详情页附带的主题说明仅供阅读参考，不代表教材章节归属。</p></header>`;
   const spotlight = catalog.entries.find(entry => entry.id === 'mixGaussVbDemoFaithful' && entry.thumbnail) ?? catalog.entries.find(entry => entry.thumbnail)!;
+  const resumeCh = progress.lastChapter && catalog.chapters.some(c => c.key === progress.lastChapter) ? progress.lastChapter : '';
   return `<section class="hero"><div class="hero-copy"><p class="section-tag">MLAPP · PMTK3 可视化教学图谱</p><h1>概率机器学习<br><span>PMTK3 实验与图示</span></h1>
-    <p class="lead">围绕《Machine Learning: A Probabilistic Perspective》全书 28 章体系，整理 ${catalog.stats.runnable} 个实跑实验（${catalog.stats.originalSuccesses} 原版 Octave + ${catalog.stats.reproductions} 独立复现）、6 个实时调参模型与源码对照视图。</p>
+    <p class="lead">围绕《Machine Learning: A Probabilistic Perspective》全书 28 章体系，整理 ${catalog.stats.runnable} 个实跑实验（${catalog.stats.originalSuccesses} 原版 Octave + ${catalog.stats.reproductions} 独立复现）、${interactiveLabs.length} 个实时调参模型与源码对照视图。</p>
     <div class="hero-actions"><a class="button primary" href="#/roadmap">查看学习路径 →</a><a class="button light" href="#/lab">动手交互实验 ⚡</a><a class="button light" href="#experiments" id="explore">浏览全部实验</a></div>
+    ${resumeCh ? `<a class="resume-pill" href="${chapterUrl(resumeCh)}"><span>继续上次学习</span><strong>第 ${resumeCh} 章 · ${escape(chapterLabel(resumeCh))} →</strong></a>` : ''}
     <dl class="stats-inline" aria-label="图谱统计">
       <div><dt>实跑实验</dt><dd><strong>${catalog.stats.runnable}</strong><span>图码对照</span></dd></div>
       <div><dt>教材章节</dt><dd><strong>${catalog.stats.chapterCount}</strong><span>对应 5 大阶段</span></dd></div>
       <div><dt>去重图表</dt><dd><strong>${catalog.stats.uniqueImages.toLocaleString()}</strong><span>本机计算生成</span></dd></div>
-      <div><dt>交互模型</dt><dd><strong>6</strong><span>浏览器实时调参</span></dd></div>
+      <div><dt>交互模型</dt><dd><strong>${interactiveLabs.length}</strong><span>浏览器实时调参</span></dd></div>
     </dl></div>
     <a class="hero-visual" href="${demoUrl(spotlight.id)}">
       <div class="visual-top"><span>${escape(spotlight.id)}</span><span>第 21 章 · 变分推断</span></div>
@@ -396,16 +429,64 @@ function renderCards() {
   document.querySelector('#reset')?.addEventListener('click', () => { query = ''; mode = 'all'; renderCatalog(); });
 }
 
+function relatedUnmappedMarkup(chapterKey: string) {
+  if (!chapterKey || chapterKey === 'unmapped') return '';
+  const related = catalog.entries
+    .filter(e => !e.chapters.length && e.guide === chapterKey && e.imageCount > 0 && e.runnable)
+    .sort((a, b) => Number(b.kind === 'reproduction') - Number(a.kind === 'reproduction') || b.imageCount - a.imageCount || a.id.localeCompare(b.id))
+    .slice(0, 6);
+  if (!related.length) return '';
+  const officialVisual = catalog.entries.filter(e => e.chapters.includes(chapterKey) && e.imageCount > 0).length;
+  const openByDefault = officialVisual <= 3;
+  const grid = related.map(entry => {
+    const title = entry.kind === 'reproduction' ? entry.title : humanize(entry.id);
+    return `<article class="related-card">
+      <a class="related-media" href="${demoUrl(entry.id)}" aria-label="打开延伸实验 ${escape(entry.id)}">${cover(entry)}<span class="image-count">${entry.imageCount} 张图</span></a>
+      <div class="related-body">
+        <span class="badge ${entry.kind}">${kindLabel(entry)}</span>
+        <h3><a href="${demoUrl(entry.id)}">${escape(title)}</a></h3>
+        <code>${escape(entry.id)}</code>
+        <p>${escape(entry.description || '编辑推荐的同主题可视化实验')}</p>
+      </div>
+    </article>`;
+  }).join('');
+  return `<section class="related-section" aria-label="延伸视觉实验对照">
+    <details${openByDefault ? ' open' : ''}>
+      <summary>
+        <span class="related-sum-left"><strong>延伸视觉实验（来自未归类源码 · 编辑推荐对照）</strong><small>不计入官方 bookDemos 章节统计，便于直观理解本章概念</small></span>
+        <span class="related-count">${related.length} 个推荐</span>
+      </summary>
+      <div class="related-grid">${grid}</div>
+    </details>
+  </section>`;
+}
+
+function chapterPagerMarkup(chapterKey: string) {
+  if (!chapterKey || chapterKey === 'unmapped') return '';
+  const idx = catalog.chapters.findIndex(c => c.key === chapterKey);
+  if (idx < 0) return '';
+  const prev = idx > 0 ? catalog.chapters[idx - 1] : null;
+  const next = idx < catalog.chapters.length - 1 ? catalog.chapters[idx + 1] : null;
+  return `<nav class="chapter-pager" aria-label="章节前后翻页">
+    ${prev ? `<a class="pager-link" href="${chapterUrl(prev.key)}"><span>← 上一章</span><strong>第 ${prev.key} 章 · ${escape(prev.title)}</strong></a>` : '<span></span>'}
+    <a class="pager-center" href="#/roadmap">返回学习路径</a>
+    ${next ? `<a class="pager-link is-next" href="${chapterUrl(next.key)}"><span>下一章 →</span><strong>第 ${next.key} 章 · ${escape(next.title)}</strong></a>` : '<span></span>'}
+  </nav>`;
+}
+
 function renderCatalog() {
   if (current && current !== 'unmapped') {
     progress.visited.add(current);
+    progress.lastChapter = current;
     saveProgress();
   }
-  const heading = current === 'unmapped' ? '未归类实验列表' : current ? '本章全部实验' : '全部实验';
+  const heading = current === 'unmapped' ? '未归类实验列表' : current ? '本章官方目录实验' : '全部实验';
   main.innerHTML = `${hero(current)}<section id="experiments" class="experiments"><div class="section-title"><h2>${heading}</h2><span id="result-count" aria-live="polite"></span></div>
     <div class="filters"><label class="search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" aria-label="搜索实验" placeholder="按名称、中文主题、方法或章节搜索…" value="${escape(query)}"><kbd>/</kbd></label>
     <label class="type-filter"><span>类型</span><select id="mode" aria-label="筛选内容类型"><option value="all">全部独立案例</option><option value="original">原版 · Octave</option><option value="reproduction">独立复现 · TypeScript</option><option value="helper">辅助函数</option></select></label></div>
-    <div class="cards" id="cards"></div><nav id="pagination" class="pagination" aria-label="实验列表翻页"></nav></section>`;
+    <div class="cards" id="cards"></div><nav id="pagination" class="pagination" aria-label="实验列表翻页"></nav></section>
+    ${relatedUnmappedMarkup(current)}
+    ${chapterPagerMarkup(current)}`;
   (document.querySelector('#mode') as HTMLSelectElement).value = mode;
   document.querySelector('#search')!.addEventListener('input', event => { query = (event.target as HTMLInputElement).value; page = 0; renderCards(); });
   document.querySelector('#mode')!.addEventListener('change', event => { mode = (event.target as HTMLSelectElement).value; page = 0; renderCards(); });
@@ -497,12 +578,19 @@ function renderLabPage() {
   main.innerHTML = `<header class="chapter-hero">
       <p class="section-tag">BROWSER INTERACTIVE LAB</p>
       <h1>交互式概率模型实验</h1>
-      <p class="lead">6 个经典模型均采用双精度 TypeScript 在浏览器内实时计算（无需后端或外部依赖），拖动滑块即可验证对应章节的核心数学直觉。</p>
+      <p class="lead">${interactiveLabs.length} 个经典模型均采用双精度 TypeScript 在浏览器内实时计算（无需后端或外部依赖），拖动滑块或点击画布即可验证对应章节的核心数学直觉。</p>
     </header>
     <div class="lab-toc">${interactiveLabs.map(item =>
-      `<a class="lab-toc-chip" href="${chapterUrl(item.chapter)}"><span>Ch ${item.chapter}</span><strong>${escape(item.title)}</strong></a>`
+      `<button type="button" class="lab-toc-chip" data-jump-lab="${item.id}"><span>Ch ${item.chapter}</span><strong>${escape(item.title)}</strong></button>`
     ).join('')}</div>
-    <div class="ilab-stack">${interactiveLabs.map(item => renderInteractiveBox(item.id)).join('')}</div>`;
+    <div class="ilab-stack">${interactiveLabs.map(item =>
+      `<div id="lab-${item.id}">${renderInteractiveBox(item.id)}<div class="ilab-chapter-link"><a href="${chapterUrl(item.chapter)}">进入第 ${item.chapter} 章完整导读与原版实验 →</a></div></div>`
+    ).join('')}</div>`;
+  main.querySelectorAll<HTMLButtonElement>('[data-jump-lab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(`lab-${btn.dataset.jumpLab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   mountInteractiveBoxes(main);
 }
 
@@ -581,14 +669,16 @@ async function renderDetail(id: string, token: number) {
 
   const figuresEl = document.querySelector<HTMLElement>('#figures')!;
   const workbenchEl = document.querySelector<HTMLElement>('#detail-workbench')!;
+  const anchors = figureCodeAnchors(detail.sourceCode);
   let shown = 0;
   const appendImages = () => {
     const next = detail.images.slice(shown, shown + 12);
     figuresEl.insertAdjacentHTML('beforeend', next.map((image, index) => {
       const idx = shown + index;
+      const targetLine = anchors.length ? anchors[Math.min(anchors.length - 1, Math.floor((idx * anchors.length) / Math.max(1, detail.images.length)))] : 0;
       return `<figure>
         <a href="${image.url}" data-index="${idx}" target="_blank" rel="noreferrer"><img src="${image.url}" loading="lazy" decoding="async" alt="${escape(image.title)}"></a>
-        <figcaption><span class="fig-num">图 ${String(idx + 1).padStart(2, '0')}</span><strong>${escape(image.title)}</strong><small>${image.kind === 'original' ? 'Octave 实际输出' : 'TypeScript 复现计算'}</small></figcaption></figure>`;
+        <figcaption><span class="fig-num">图 ${String(idx + 1).padStart(2, '0')}</span><strong>${escape(image.title)}</strong><small>${image.kind === 'original' ? 'Octave 实际输出' : 'TypeScript 复现计算'}</small>${targetLine ? `<button type="button" class="fig-code-jump" data-jump-line="${targetLine}" title="在右侧源码定位相关绘图行">定位第 ${targetLine} 行 →</button>` : ''}</figcaption></figure>`;
     }).join(''));
     shown += next.length;
     (document.querySelector('#more-images') as HTMLButtonElement).hidden = shown >= detail.images.length;
@@ -596,11 +686,38 @@ async function renderDetail(id: string, token: number) {
   appendImages();
   document.querySelector('#more-images')!.addEventListener('click', appendImages);
   figuresEl.addEventListener('click', event => {
+    const jumpBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-jump-line]');
+    if (jumpBtn) {
+      const lineNo = jumpBtn.dataset.jumpLine!;
+      const codeBody = document.querySelector<HTMLElement>('#source-code-body');
+      const filterBtn = document.querySelector<HTMLButtonElement>('#filter-plot-lines');
+      if (codeBody?.classList.contains('only-plot') && filterBtn) {
+        codeBody.classList.remove('only-plot');
+        filterBtn.setAttribute('aria-pressed', 'false');
+        filterBtn.classList.remove('active');
+      }
+      const lineEl = codeBody?.querySelector<HTMLElement>(`.code-line[data-line="${lineNo}"]`);
+      if (lineEl && codeBody) {
+        codeBody.querySelectorAll('.is-jump-flash').forEach(el => el.classList.remove('is-jump-flash'));
+        lineEl.classList.add('is-jump-flash');
+        codeBody.scrollTo({ top: Math.max(0, lineEl.offsetTop - codeBody.clientHeight / 3), behavior: 'smooth' });
+        if (window.innerWidth <= 1180) document.querySelector('.code-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('figure a[data-index]');
     if (!link) return;
     event.preventDefault();
     openLightbox(detail.images, Number(link.dataset.index), link);
+  });
+
+  document.querySelector<HTMLElement>('#source-code-body')?.addEventListener('click', event => {
+    const row = (event.target as HTMLElement).closest<HTMLElement>('.code-line');
+    if (!row) return;
+    const active = row.classList.contains('is-jump-flash');
+    document.querySelectorAll('#source-code-body .is-jump-flash').forEach(el => el.classList.remove('is-jump-flash'));
+    if (!active) row.classList.add('is-jump-flash');
   });
 
   main.querySelectorAll<HTMLButtonElement>('button[data-split]').forEach(btn => {

@@ -1770,10 +1770,186 @@ details li { margin: 7px 0; font-size: 15px; line-height: 1.7; }
 .cmp-link { color: var(--teal); font-weight: 600; white-space: nowrap; }
 .cmp-link:hover { text-decoration: underline; }
 
+/* Sidebar progress bar & resume pill */
+.sidebar-progress {
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.sp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.sp-row strong { font: 600 12.5px var(--mono); color: var(--green); }
+.sp-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #e7eae1;
+  overflow: hidden;
+}
+.sp-track i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 99px;
+  transition: width 0.25s ease;
+}
+
+.resume-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: -10px 0 22px;
+  padding: 7px 14px;
+  border: 1px solid #c7d9cc;
+  border-radius: 99px;
+  background: var(--surface-tint);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.resume-pill span { color: var(--muted); font-size: 12.5px; }
+.resume-pill strong { color: var(--green); font-weight: 600; }
+.resume-pill:hover { border-color: var(--teal); background: #e3eee5; }
+
+.ilab-preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ilab-chapter-link { margin-top: 8px; text-align: right; font-size: 14px; font-weight: 500; }
+.ilab-chapter-link a { color: var(--teal); }
+.ilab-chapter-link a:hover { text-decoration: underline; }
+
+/* Figure-to-code jump button & line flash */
+.fig-code-jump {
+  border: 1px solid #c8d6cc;
+  background: var(--surface-tint);
+  color: var(--green);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font: 500 12.5px var(--mono);
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.fig-code-jump:hover { background: #ddeae1; border-color: var(--teal); }
+.code-line { cursor: pointer; transition: background 0.15s ease; }
+.code-line.is-jump-flash {
+  background: #fde8c8 !important;
+  box-shadow: inset 3px 0 0 #c2632b;
+}
+.code-line.is-jump-flash .ln { color: #8c4412; font-weight: 700; }
+
+/* Extended unmapped visual demos drawer on chapters */
+.related-section {
+  margin: 40px 0 0;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: #fcfbf8;
+  padding: 18px 22px;
+}
+.related-section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 2px 0;
+}
+.related-section summary::-webkit-details-marker { display: none; }
+.related-sum-left { display: flex; flex-direction: column; gap: 2px; }
+.related-sum-left strong { font-size: 16px; color: var(--ink); }
+.related-sum-left small { font-size: 13px; color: var(--muted); font-weight: 400; }
+.related-count {
+  font: 600 13px var(--mono);
+  color: var(--teal);
+  background: var(--surface-tint);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.related-card:hover { border-color: #b4c6b9; transform: translateY(-2px); }
+.related-media {
+  position: relative;
+  display: block;
+  height: 196px;
+  padding: 8px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.related-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.related-body { padding: 14px 16px; }
+.related-body h3 { font-size: 16px; font-weight: 600; margin: 8px 0 3px; line-height: 1.4; }
+.related-body h3 a:hover { color: var(--teal); }
+.related-body code { display: block; font: 12.5px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.related-body p {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin: 8px 0 0;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Chapter prev / next navigation bar */
+.chapter-pager {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pager-link.is-next { text-align: right; }
+.pager-link span { font-size: 12.5px; color: var(--muted); }
+.pager-link strong { font-size: 15px; color: var(--ink); font-weight: 600; }
+.pager-link:hover { border-color: var(--teal); background: #f3f7f4; }
+.pager-center {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal);
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--surface-tint);
+  white-space: nowrap;
+}
+.pager-center:hover { background: #ddeae1; }
+
 /* Responsive Breakpoints */
 @media (max-width: 1380px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .syllabus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1180px) {
   .layout { grid-template-columns: 256px minmax(0, 1fr); }
@@ -1838,6 +2014,10 @@ details li { margin: 7px 0; font-size: 15px; line-height: 1.7; }
   .roadmap-shell { padding: 18px 16px; margin: 24px 0 32px; }
   .roadmap-inspector { padding: 12px 14px; }
   .syllabus-grid { grid-template-columns: 1fr; }
+  .related-grid { grid-template-columns: 1fr; }
+  .chapter-pager { grid-template-columns: 1fr; }
+  .pager-link.is-next { text-align: left; }
+  .pager-center { justify-self: start; }
   .stage-block { padding: 18px 16px; }
   .ilab-card { padding: 18px 16px; }
   .ilab-stats { grid-template-columns: 1fr; }

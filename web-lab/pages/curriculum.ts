@@ -76,13 +76,19 @@ export const bridgeChapters: Record<string, BridgeChapter> = {
   },
 };
 
-export const chapterInteractiveLab: Record<string, { id: 'beta' | 'regression' | 'sprinkler' | 'em' | 'pca' | 'hmm'; label: string }> = {
+export type InteractiveLabId = 'beta' | 'gaussian' | 'regression' | 'logistic' | 'sprinkler' | 'em' | 'pca' | 'gp' | 'hmm' | 'mcmc';
+
+export const chapterInteractiveLab: Record<string, { id: InteractiveLabId; label: string }> = {
   '3': { id: 'beta', label: '动手调参：Beta–二项共轭更新' },
+  '4': { id: 'gaussian', label: '动手切片：二维高斯条件分布' },
   '7': { id: 'regression', label: '动手调参：多项式与岭回归 λ' },
+  '8': { id: 'logistic', label: '动手调参：逻辑回归边界与 L2 置信度' },
   '10': { id: 'sprinkler', label: '动手推理：Sprinkler 贝叶斯网络' },
   '11': { id: 'em', label: '动手步进：高斯混合 EM 迭代' },
   '12': { id: 'pca', label: '动手旋转：2D PCA 主成分降维' },
+  '15': { id: 'gp', label: '点击加点：高斯过程后验与函数采样' },
   '17': { id: 'hmm', label: '动手解码：HMM 平滑与 Viterbi' },
+  '24': { id: 'mcmc', label: '动手诊断：MCMC 步长与混合速度' },
 };
 
 export const learningStages: LearningStage[] = [
@@ -180,7 +186,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '如果把 MNIST 手写数字的所有图片按同一套固定规则打乱像素位置，kNN 分类器的准确率会大幅下降吗？',
       a: '不会。像素重排只是交换特征向量中的列顺序，欧氏距离保持完全不变，所以 kNN 等不利用空间邻域结构的通用分类器表现不受影响。',
     },
-    formulaHtml: '<var>ŷ</var> = <span class="m-fn">f</span><sub><var>θ</var></sub>(<var>x</var>)<span class="m-sep">,</span><span class="m-fn">p</span>(<var>y</var> | <var>x</var>, <var>θ</var>)',
+    formulaHtml: '<span class="m-sym" data-sym="yhat"><var>ŷ</var></span> = <span class="m-sym" data-sym="fn"><span class="m-fn">f</span><sub><var>θ</var></sub>(<var>x</var>)</span><span class="m-sep">,</span><span class="m-sym" data-sym="prob"><span class="m-fn">p</span>(<var>y</var> | <var>x</var>, <var>θ</var>)</span>',
   },
   '2': {
     key: '2', stage: 'foundation', shortTitle: '概率基础', prereqs: ['1'],
@@ -200,7 +206,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在词袋文本分类中，如果某个词在训练集的某一类里从未出现，直接用最大似然估计会造成什么后果？',
       a: '该词条件概率会变成 0，连乘后把整篇含该词文档的后验概率直接清零；引入 Beta/Dirichlet 先验（拉普拉斯平滑）即可避免零概率陷阱。',
     },
-    formulaHtml: '<span class="m-fn">p</span>(<var>y</var> | <var>x</var>) &propto; <span class="m-fn">p</span>(<var>y</var>) <span class="m-op">&prod;<sub><var>j</var></sub></span> <span class="m-fn">p</span>(<var>x</var><sub><var>j</var></sub> | <var>y</var>)',
+    formulaHtml: '<span class="m-fn">p</span>(<var>y</var> | <var>x</var>) &propto; <span class="m-sym" data-sym="prior"><span class="m-fn">p</span>(<var>y</var>)</span> <span class="m-sym" data-sym="indep"><span class="m-op">&prod;<sub><var>j</var></sub></span> <span class="m-fn">p</span>(<var>x</var><sub><var>j</var></sub> | <var>y</var>)</span>',
   },
   '4': {
     key: '4', stage: 'foundation', shortTitle: '高斯模型', prereqs: ['2'],
@@ -250,7 +256,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '与生成式分类（如 LDA）相比，逻辑回归放弃了建模 p(x|y)，这带来什么好处？',
       a: '不必对输入特征分布做强假设（例如各特征服从高斯或条件独立），可直接把模型容量集中在学习类别分界附近。',
     },
-    formulaHtml: '<span class="m-fn">p</span>(<var>y</var>=1 | <var>x</var>) = <span class="m-fn">&sigma;</span>(<var>w</var><sup>T</sup><var>x</var>)<span class="m-sep">,</span><span class="m-fn">&sigma;</span>(<var>a</var>) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">1 + <span class="m-fn">e</span><sup>&minus;<var>a</var></sup></span></span>',
+    formulaHtml: '<span class="m-fn">p</span>(<var>y</var>=1 | <var>x</var>) = <span class="m-sym" data-sym="sig"><span class="m-fn">&sigma;</span></span>(<span class="m-sym" data-sym="score"><var>w</var><sup>T</sup><var>x</var></span>)<span class="m-sep">,</span><span class="m-sym" data-sym="sig"><span class="m-fn">&sigma;</span>(<var>a</var>) = <span class="m-frac"><span class="m-num">1</span><span class="m-den">1 + <span class="m-fn">e</span><sup>&minus;<var>a</var></sup></span></span></span>',
   },
   '10': {
     key: '10', stage: 'graphical', shortTitle: '有向图模型', prereqs: ['2', '3'],
@@ -260,7 +266,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在 Alarm 这类多节点贝叶斯网络里，为什么增加图的稀疏性（减少父节点数）能大幅降低参数规模？',
       a: '每个离散节点的条件概率表规模随其父节点数呈指数增长；限制入度后，联合分布只需存储局部小表，总参数从指数级降为线性级。',
     },
-    formulaHtml: '<span class="m-fn">p</span>(<var>x</var><sub>1</sub>, &hellip;, <var>x</var><sub><var>n</var></sub>) = <span class="m-op">&prod;<sub><var>i</var></sub></span> <span class="m-fn">p</span>(<var>x</var><sub><var>i</var></sub> | <span class="m-fn">pa</span>(<var>x</var><sub><var>i</var></sub>))',
+    formulaHtml: '<span class="m-sym" data-sym="joint"><span class="m-fn">p</span>(<var>x</var><sub>1</sub>, &hellip;, <var>x</var><sub><var>n</var></sub>)</span> = <span class="m-op">&prod;<sub><var>i</var></sub></span> <span class="m-sym" data-sym="cpd"><span class="m-fn">p</span>(<var>x</var><sub><var>i</var></sub> | <span class="m-fn">pa</span>(<var>x</var><sub><var>i</var></sub>))</span>',
   },
   '11': {
     key: '11', stage: 'latent', shortTitle: '混合模型与 EM', prereqs: ['4', '5'],
@@ -280,7 +286,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '当把图像矩阵的像素行随机打乱后，截断 SVD 的前几个奇异值能量占比会发生什么变化？',
       a: '像素空间相关性被破坏后，能量不再集中在少数主成分，奇异值衰减显著变平缓，用同样低秩重建时的均方误差会大幅上升。',
     },
-    formulaHtml: '<var>X</var> &approx; <var>U</var>ᵣ <var>S</var>ᵣ <var>V</var>ᵣ<sup>T</sup><span class="m-sep">,</span><var>x</var> = <var>W</var><var>z</var> + <var>&mu;</var> + <var>&epsilon;</var>',
+    formulaHtml: '<var>X</var> &approx; <span class="m-sym" data-sym="svd"><var>U</var>ᵣ <var>S</var>ᵣ <var>V</var>ᵣ<sup>T</sup></span><span class="m-sep">,</span><var>x</var> = <span class="m-sym" data-sym="load"><var>W</var><var>z</var></span> + <var>&mu;</var> + <span class="m-sym" data-sym="noise"><var>&epsilon;</var></span>',
   },
   '13': {
     key: '13', stage: 'supervised', shortTitle: '稀疏线性模型', prereqs: ['6', '7'],
@@ -290,7 +296,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '对比岭回归（L2）和 Lasso（L1）的正则化路径图，曲线在接近横轴零线时有什么肉眼可见的差异？',
       a: 'L2 路径光滑渐近趋零，几乎所有特征长期非零；L1 路径呈分段折线，系数会在有限惩罚强度处被精确截断为零，实现稀疏选择。',
     },
-    formulaHtml: '<var>w&#770;</var> = <span class="m-fn">argmin</span><sub><var>w</var></sub> <span class="m-frac sm"><span class="m-num">1</span><span class="m-den">2</span></span>&#8214;<var>y</var> &minus; <var>Xw</var>&#8214;<sub>2</sub><sup>2</sup> + <var>&lambda;</var>&#8214;<var>w</var>&#8214;<sub>1</sub>',
+    formulaHtml: '<var>w&#770;</var> = <span class="m-fn">argmin</span><sub><var>w</var></sub> <span class="m-sym" data-sym="rss"><span class="m-frac sm"><span class="m-num">1</span><span class="m-den">2</span></span>&#8214;<var>y</var> &minus; <var>Xw</var>&#8214;<sub>2</sub><sup>2</sup></span> + <span class="m-sym" data-sym="l1"><var>&lambda;</var>&#8214;<var>w</var>&#8214;<sub>1</sub></span>',
   },
   '14': {
     key: '14', stage: 'supervised', shortTitle: '核方法', prereqs: ['7', '8'],
@@ -300,7 +306,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在 RBF-SVM 的交叉验证热力图里，如果把带宽 γ 调得非常大，决策边界会呈现什么形状？',
       a: '核响应高度局部化，决策边界会紧贴每个训练点缩成零散小圈，呈现典型的严重过拟合形态。',
     },
-    formulaHtml: '<span class="m-fn">k</span>(<var>x</var>, <var>x</var>&prime;) = <span class="m-fn">exp</span><span class="m-br">[</span>&minus;<span class="m-frac"><span class="m-num">&#8214;<var>x</var> &minus; <var>x</var>&prime;&#8214;<sup>2</sup></span><span class="m-den">2<var>&ell;</var><sup>2</sup></span></span><span class="m-br">]</span>',
+    formulaHtml: '<span class="m-fn">k</span>(<var>x</var>, <var>x</var>&prime;) = <span class="m-fn">exp</span><span class="m-br">[</span>&minus;<span class="m-frac"><span class="m-num"><span class="m-sym" data-sym="dist">&#8214;<var>x</var> &minus; <var>x</var>&prime;&#8214;<sup>2</sup></span></span><span class="m-den">2<span class="m-sym" data-sym="ell"><var>&ell;</var><sup>2</sup></span></span></span><span class="m-br">]</span>',
   },
   '15': {
     key: '15', stage: 'supervised', shortTitle: '高斯过程', prereqs: ['4', '5', '14'],
@@ -310,7 +316,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在高斯过程回归中，将核函数的长度尺度 ℓ 调小，同时保持训练点不变，后验样本函数和空白区置信带会怎么变？',
       a: '长度尺度越小，函数随输入变化越快、波动越剧烈；空白区很快脱离附近观测点的相关范围，因此均值迅速回落先验且置信带更早扩张。',
     },
-    formulaHtml: '<var>&mu;</var><sub>*</sub> = <var>K</var><sub>*<var>X</var></sub>(<var>K</var><sub><var>XX</var></sub> + <var>&sigma;</var><sup>2</sup><var>I</var>)<sup>&minus;1</sup><var>y</var>',
+    formulaHtml: '<var>&mu;</var><sub>*</sub> = <span class="m-sym" data-sym="kcross"><var>K</var><sub>*<var>X</var></sub></span>(<span class="m-sym" data-sym="kmat"><var>K</var><sub><var>XX</var></sub></span> + <span class="m-sym" data-sym="noise"><var>&sigma;</var><sup>2</sup><var>I</var></span>)<sup>&minus;1</sup><var>y</var>',
   },
   '16': {
     key: '16', stage: 'supervised', shortTitle: '自适应基函数', prereqs: ['7', '8', '14'],
@@ -320,7 +326,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '对比决策树和 RBF 核分类器在二维平面上的决策边界，几何形态有什么根本区别？',
       a: '标准决策树每次按单一坐标轴阈值切分，决策边界由水平和垂直线段拼成矩形块；RBF 核方法则产生平滑弯曲的等高线边界。',
     },
-    formulaHtml: '<span class="m-fn">f</span>(<var>x</var>) = <span class="m-op">&sum;<sub><var>k</var></sub></span> <var>w</var><sub><var>k</var></sub> <span class="m-fn">&phi;</span><sub><var>k</var></sub>(<var>x</var>; <var>&theta;</var><sub><var>k</var></sub>)',
+    formulaHtml: '<span class="m-fn">f</span>(<var>x</var>) = <span class="m-op">&sum;<sub><var>k</var></sub></span> <span class="m-sym" data-sym="weight"><var>w</var><sub><var>k</var></sub></span> <span class="m-sym" data-sym="basis"><span class="m-fn">&phi;</span><sub><var>k</var></sub>(<var>x</var>; <var>&theta;</var><sub><var>k</var></sub>)</span>',
   },
   '17': {
     key: '17', stage: 'graphical', shortTitle: '马尔可夫与 HMM', prereqs: ['2', '10', '11'],
@@ -340,7 +346,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在二维卡尔曼目标追踪图中，滤波轨迹与带噪观测点相比有哪些直观改进？',
       a: '滤波利用恒速/平滑运动模型抑住了单步测量抖动，使估计轨迹更接近真实路径；引入未来观测做平滑后，转折处的误差会进一步缩小。',
     },
-    formulaHtml: '<var>x</var><sub><var>t</var></sub> = <var>A</var><var>x</var><sub><var>t</var>&minus;1</sub> + <var>&epsilon;</var><sub><var>t</var></sub><span class="m-sep">,</span><var>y</var><sub><var>t</var></sub> = <var>C</var><var>x</var><sub><var>t</var></sub> + <var>&eta;</var><sub><var>t</var></sub>',
+    formulaHtml: '<var>x</var><sub><var>t</var></sub> = <span class="m-sym" data-sym="dyn"><var>A</var><var>x</var><sub><var>t</var>&minus;1</sub> + <var>&epsilon;</var><sub><var>t</var></sub></span><span class="m-sep">,</span><var>y</var><sub><var>t</var></sub> = <span class="m-sym" data-sym="obs"><var>C</var><var>x</var><sub><var>t</var></sub> + <var>&eta;</var><sub><var>t</var></sub></span>',
   },
   '19': {
     key: '19', stage: 'graphical', shortTitle: '无向图模型', prereqs: ['10'],
@@ -350,7 +356,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在二维 Ising 模型的吉布斯采样图里，增大相邻像素耦合强度 J 会让采样出的黑白图案发生什么变化？',
       a: '相邻像素趋向保持同号，黑白杂点迅速融合成大块连通区域；当 J 超过相变临界值后，整张图会趋向被单一颜色主导。',
     },
-    formulaHtml: '<span class="m-fn">p</span>(<var>x</var>) = <span class="m-frac"><span class="m-num"><span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))</span><span class="m-den"><var>Z</var></span></span><span class="m-sep">,</span><var>Z</var> = <span class="m-op">&sum;<sub><var>x</var></sub></span> <span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))',
+    formulaHtml: '<span class="m-fn">p</span>(<var>x</var>) = <span class="m-frac"><span class="m-num"><span class="m-sym" data-sym="energy"><span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))</span></span><span class="m-den"><span class="m-sym" data-sym="part"><var>Z</var></span></span></span><span class="m-sep">,</span><span class="m-sym" data-sym="part"><var>Z</var> = <span class="m-op">&sum;<sub><var>x</var></sub></span> <span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))</span>',
   },
   '21': {
     key: '21', stage: 'inference', shortTitle: '变分推断', prereqs: ['5', '11', '19'],
@@ -370,7 +376,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在蒙特卡洛精度实验中，如果想把均值估计的标准误差缩小到原来的 1/10，需要把独立样本量扩大多少倍？',
       a: '100 倍。因为独立同分布蒙特卡洛标准误差按 σ / √N 下降，误差缩为 1/10 对应样本量扩大 10² = 100 倍。',
     },
-    formulaHtml: '<span class="m-fn">E</span>[<span class="m-fn">f</span>(<var>X</var>)] &approx; <span class="m-frac"><span class="m-num">1</span><span class="m-den"><var>N</var></span></span> <span class="m-op">&sum;<sub><var>i</var>=1</sub><sup><var>N</var></sup></span> <span class="m-fn">f</span>(<var>x</var><sub><var>i</var></sub>)',
+    formulaHtml: '<span class="m-fn">E</span>[<span class="m-fn">f</span>(<var>X</var>)] &approx; <span class="m-sym" data-sym="avg"><span class="m-frac"><span class="m-num">1</span><span class="m-den"><var>N</var></span></span> <span class="m-op">&sum;<sub><var>i</var>=1</sub><sup><var>N</var></sup></span></span> <span class="m-sym" data-sym="sample"><span class="m-fn">f</span>(<var>x</var><sub><var>i</var></sub>)</span>',
   },
   '24': {
     key: '24', stage: 'inference', shortTitle: 'MCMC 采样', prereqs: ['17', '23'],
@@ -390,7 +396,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '面对两个套在一起的同心圆簇，k-means 和谱聚类分别会产生怎样的切分结果？',
       a: 'k-means 只能画直线（Voronoi）切分，会把内外两环拦腰劈开；谱聚类先用相似度图拉普拉斯做特征嵌入，能准确按连通流形把内外环分开。',
     },
-    formulaHtml: '<span class="m-fn">min</span><sub><var>c</var>,<var>&mu;</var></sub> <span class="m-op">&sum;<sub><var>i</var></sub></span> &#8214;<var>x</var><sub><var>i</var></sub> &minus; <var>&mu;</var><sub><var>c</var><sub><var>i</var></sub></sub>&#8214;<sup>2</sup>',
+    formulaHtml: '<span class="m-fn">min</span><sub><span class="m-sym" data-sym="assign"><var>c</var></span>,<span class="m-sym" data-sym="center"><var>&mu;</var></span></sub> <span class="m-op">&sum;<sub><var>i</var></sub></span> &#8214;<var>x</var><sub><var>i</var></sub> &minus; <span class="m-sym" data-sym="center"><var>&mu;</var><sub><span class="m-sym" data-sym="assign"><var>c</var><sub><var>i</var></sub></span></sub></span>&#8214;<sup>2</sup>',
   },
   '26': {
     key: '26', stage: 'graphical', shortTitle: '图结构学习', prereqs: ['10', '13', '19'],
@@ -400,7 +406,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在 Graphical Lasso 精度矩阵估计中，提高 L1 惩罚参数 λ 会如何改变学出来的无向图？',
       a: '越来越多精度矩阵非对角元素被压缩为精确的 0，图上的连边数量单调减少，只保留条件相关性最强的骨架连接。',
     },
-    formulaHtml: '<var>&theta;&#770;</var> = <span class="m-fn">argmin</span><sub><var>&theta;</var></sub> <span class="m-br">{</span>&minus;<var>&#8467;</var>(<var>&theta;</var>; <var>D</var>) + <var>&lambda;</var>&#8214;<var>&theta;</var><sub>edges</sub>&#8214;<sub>1</sub><span class="m-br">}</span>',
+    formulaHtml: '<var>&theta;&#770;</var> = <span class="m-fn">argmin</span><sub><var>&theta;</var></sub> <span class="m-br">{</span><span class="m-sym" data-sym="nll">&minus;<var>&#8467;</var>(<var>&theta;</var>; <var>D</var>)</span> + <span class="m-sym" data-sym="sparse"><var>&lambda;</var>&#8214;<var>&theta;</var><sub>edges</sub>&#8214;<sub>1</sub></span><span class="m-br">}</span>',
   },
   '27': {
     key: '27', stage: 'latent', shortTitle: '离散潜变量模型', prereqs: ['3', '11', '12'],
@@ -410,17 +416,17 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
       q: '在 LDA 主题模型中，为什么单篇文档可以同时属于多个主题，而朴素混合模型不行？',
       a: '朴素混合模型为整篇文档只分配一个隐类别；LDA 允许文档先采样一个主题比例向量，再为文档中的每个词单独采样所属主题。',
     },
-    formulaHtml: '<span class="m-fn">p</span>(<var>x</var>) = <span class="m-op">&sum;<sub><var>z</var></sub></span> <span class="m-fn">p</span>(<var>z</var>) <span class="m-fn">p</span>(<var>x</var> | <var>z</var>)',
+    formulaHtml: '<span class="m-fn">p</span>(<var>x</var>) = <span class="m-op">&sum;<sub><var>z</var></sub></span> <span class="m-sym" data-sym="zprior"><span class="m-fn">p</span>(<var>z</var>)</span> <span class="m-sym" data-sym="zemit"><span class="m-fn">p</span>(<var>x</var> | <var>z</var>)</span>',
   },
   '28': {
     key: '28', stage: 'inference', shortTitle: '深度学习', prereqs: ['8', '16', '19'],
     why: '手工设计特征与浅层核方法在图像、语音等高维感知任务上遇到瓶颈；多层非线性网络逐级组合出层次表示，将全书的优化、正则化与能量模型汇合在一起。',
-    pitfall: '官方 bookDemos 第 28 章目录仅收录了 1 个非图形基线（MNIST 1NN）；本仓库的 RBM / 深度信念网络 / 卷积可视化案例保存在「未归类实验」中便于对照。',
+    pitfall: '官方 bookDemos 第 28 章目录仅收录了 1 个非图形基线（MNIST 1NN）；本页下方「延伸视觉实验」已汇总仓库中 RBM、深度信念网络与多层感知机的实际可视化实验供对照。',
     checkpoint: {
       q: '为什么多层网络逐层提取特征比直接在原始像素上做 1-近邻（1NN）泛化能力更强？',
       a: '原始像素空间的欧氏距离对轻微平移、缩放和形变高度敏感；多层表示通过共享局部权重和逐级抽象，学出对形变更稳健的语义空间。',
     },
-    formulaHtml: '<var>h</var><sup>(<var>l</var>)</sup> = <span class="m-fn">&phi;</span>(<var>W</var><sup>(<var>l</var>)</sup> <var>h</var><sup>(<var>l</var>&minus;1)</sup> + <var>b</var><sup>(<var>l</var>)</sup>)',
+    formulaHtml: '<span class="m-sym" data-sym="hid"><var>h</var><sup>(<var>l</var>)</sup></span> = <span class="m-sym" data-sym="act"><span class="m-fn">&phi;</span></span>(<span class="m-sym" data-sym="lin"><var>W</var><sup>(<var>l</var>)</sup> <var>h</var><sup>(<var>l</var>&minus;1)</sup> + <var>b</var><sup>(<var>l</var>)</sup></span>)',
   },
 };
 
@@ -431,11 +437,20 @@ export interface SymbolGloss {
 }
 
 export const chapterSymbols: Record<string, SymbolGloss[]> = {
+  '1': [
+    { id: 'yhat', token: 'ŷ', meaning: '点预测输出：回归连续值或分类类别标签' },
+    { id: 'fn', token: 'f_θ(x)', meaning: '带参数 θ 的预测函数，从输入特征 x 映射到输出' },
+    { id: 'prob', token: 'p(y | x, θ)', meaning: '概率预测分布：同时表达预测结果与不确定性' },
+  ],
   '2': [
     { id: 'post', token: 'p(x | y)', meaning: '后验概率：观测证据 y 后对假设 x 的更新判断' },
     { id: 'lik', token: 'p(y | x)', meaning: '似然：假设 x 成立时生成观测 y 的概率' },
     { id: 'prior', token: 'p(x)', meaning: '先验概率：看到数据前对 x 的初始信念' },
     { id: 'ev', token: 'p(y)', meaning: '证据 / 归一化常数（须大于 0）' },
+  ],
+  '3': [
+    { id: 'prior', token: 'p(y)', meaning: '类别先验概率：各类在总体中的基础占比' },
+    { id: 'indep', token: '∏ⱼ p(xⱼ | y)', meaning: '条件独立连乘：朴素贝叶斯假定给定类别时各特征互不影响' },
   ],
   '4': [
     { id: 'mu', token: 'μ', meaning: '均值向量：决定分布椭圆的中心位置' },
@@ -453,21 +468,80 @@ export const chapterSymbols: Record<string, SymbolGloss[]> = {
     { id: 'fit', token: '‖y − Xw‖₂²', meaning: '残差平方和：衡量模型对训练观测的拟合程度' },
     { id: 'reg', token: 'λ‖w‖₂²', meaning: 'L2 正则项：λ 越大权重收缩越强，通常不惩罚截距' },
   ],
+  '8': [
+    { id: 'score', token: 'wᵀx', meaning: '线性判别得分：等于 0 时对应 0.5 决策超平面' },
+    { id: 'sig', token: 'σ(a)', meaning: 'Sigmoid 函数：把任意实数单调压缩进 (0, 1) 概率区间' },
+  ],
+  '10': [
+    { id: 'joint', token: 'p(x₁, …, xₙ)', meaning: '高维联合概率分布：直接枚举会呈指数爆炸' },
+    { id: 'cpd', token: 'p(xᵢ | pa(xᵢ))', meaning: '局部条件概率表：每个节点仅依赖其直接父节点集合' },
+  ],
   '11': [
     { id: 'pi', token: 'πₖ', meaning: '第 k 个潜分量的先验混合权重' },
     { id: 'comp', token: 'p(xᵢ | θₖ)', meaning: '样本 i 在第 k 个分量下的似然密度' },
+  ],
+  '12': [
+    { id: 'svd', token: 'Uᵣ Sᵣ Vᵣᵀ', meaning: '截断奇异值分解：仅保留前 r 个最大奇异值主方向' },
+    { id: 'load', token: 'Wz', meaning: '载荷矩阵 W 将低维连续潜变量 z 线性映射到观测空间' },
+    { id: 'noise', token: 'ε', meaning: '观测噪声：PPCA 设各向同性，因子分析允许按维不同方差' },
+  ],
+  '13': [
+    { id: 'rss', token: '½‖y − Xw‖₂²', meaning: '数据拟合项：衡量线性模型对观测响应的残差' },
+    { id: 'l1', token: 'λ‖w‖₁', meaning: 'L1 稀疏惩罚：原点不可微，可将冗余特征权重精确压成 0' },
+  ],
+  '14': [
+    { id: 'dist', token: '‖x − x′‖²', meaning: '两样本的平方欧氏距离：越近则核相似度越高' },
+    { id: 'ell', token: 'ℓ', meaning: '长度尺度（带宽）：越小边界越局部曲折，越大越平滑' },
+  ],
+  '15': [
+    { id: 'kcross', token: 'K_*X', meaning: '测试点与训练点之间的核相似度矩阵' },
+    { id: 'kmat', token: 'K_XX', meaning: '训练点之间的 N×N 核协方差矩阵' },
+    { id: 'noise', token: 'σ²I', meaning: '观测噪声方差对角项：决定曲线不必死穿每个噪声点' },
+  ],
+  '16': [
+    { id: 'weight', token: 'wₖ', meaning: '输出层线性组合权重' },
+    { id: 'basis', token: 'φₖ(x; θₖ)', meaning: '自适应基函数：由数据学习的决策树区域或神经网络隐单元' },
   ],
   '17': [
     { id: 'emit', token: 'p(yₜ | zₜ = j)', meaning: '发射概率：隐藏状态 j 生成当前观测 yₜ 的概率' },
     { id: 'trans', token: 'Aᵢⱼ', meaning: '状态转移概率：从上一时刻状态 i 跳到状态 j' },
   ],
+  '18': [
+    { id: 'dyn', token: 'Axₜ₋₁ + εₜ', meaning: '状态转移方程：描述连续隐状态随时间演化的动力学与过程噪声' },
+    { id: 'obs', token: 'Cxₜ + ηₜ', meaning: '观测方程：将隐状态投影到带噪传感器测量值 yₜ' },
+  ],
+  '19': [
+    { id: 'energy', token: 'exp(−E(x))', meaning: '玻尔兹曼未归一化权重：能量 E(x) 越低，构型越受偏好' },
+    { id: 'part', token: 'Z', meaning: '配分函数（归一化常数）：对全部构型求和，大网格下难精确算' },
+  ],
   '21': [
     { id: 'joint', token: 'E_q[log p(x, z)]', meaning: '期望完整对数似然：鼓励 q 贴合高概率联合区域' },
     { id: 'ent', token: '−E_q[log q(z)]', meaning: '近似分布 q 的熵：防止 q 过度坍缩为单点' },
   ],
+  '23': [
+    { id: 'avg', token: '(1/N) ∑', meaning: '样本平均算子：独立样本下标准误差按 σ / √N 下降' },
+    { id: 'sample', token: 'f(xᵢ)', meaning: '从目标分布采出的第 i 个随机样本上的被积函数值' },
+  ],
   '24': [
     { id: 'target', token: 'π(x′) / π(x)', meaning: '目标未归一化密度之比：无需计算难算的归一化常数 Z' },
     { id: 'prop', token: 'q(x | x′) / q(x′ | x)', meaning: 'Hastings 校正项：补偿非对称提议分布的偏向' },
+  ],
+  '25': [
+    { id: 'assign', token: 'cᵢ', meaning: '样本 i 被分配到的离散簇编号' },
+    { id: 'center', token: 'μₖ', meaning: '第 k 个簇的中心向量（质心）' },
+  ],
+  '26': [
+    { id: 'nll', token: '−ℓ(θ; D)', meaning: '负对数似然（或伪似然）：衡量图模型对数据的拟合度' },
+    { id: 'sparse', token: 'λ‖θ_edges‖₁', meaning: '边参数 L1 稀疏惩罚：压零弱依赖边以恢复稀疏图骨架' },
+  ],
+  '27': [
+    { id: 'zprior', token: 'p(z)', meaning: '离散潜类别或主题比例先验分布' },
+    { id: 'zemit', token: 'p(x | z)', meaning: '给定潜状态 z 时离散观测（词袋/二值特征）的生成分布' },
+  ],
+  '28': [
+    { id: 'hid', token: 'h⁽ˡ⁾', meaning: '第 l 层学到的抽象隐层表示向量' },
+    { id: 'act', token: 'φ', meaning: '逐元素非线性激活函数（如 ReLU / tanh / sigmoid）' },
+    { id: 'lin', token: 'W⁽ˡ⁾h⁽ˡ⁻¹⁾ + b⁽ˡ⁾', meaning: '对上一层特征施加的仿射线性变换' },
   ],
 };
 
