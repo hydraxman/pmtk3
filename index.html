@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#143832">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23143832' width='40' height='40' rx='9'/%3E%3Ctext x='12' y='27' font-family='serif' font-size='28' font-style='italic' fill='white'%3Ep%3C/text%3E%3C/svg%3E">
   <meta name="description" content="按章节浏览 PMTK3 概率机器学习实验：Octave 实际运行结果、独立 TypeScript 复现与简明公式笔记。">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
   <title>PMTK3 · 概率机器学习实验图谱</title>
-  <script type="module" crossorigin src="./assets/index-oguTWt5h.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D5nieSa_.css">
+  <script type="module" crossorigin src="./assets/index-DoySEoth.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CgOifxNJ.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -19,12 +20,12 @@
       <span class="brand-text"><strong>PMTK3</strong><small>概率机器学习实验图谱</small></span>
     </a>
     <nav aria-label="主导航">
-      <a href="#/">首页</a>
-      <a href="#/highschool">高中数学</a>
-      <a href="#/seminars">深度精讲</a>
       <a href="#/roadmap">学习路径</a>
       <a href="#/lab">交互实验</a>
-      <a href="#/symbols">数学符号</a>
+      <a href="#/distributions">分布图谱</a>
+      <a class="nav-extra" href="#/seminars">深度精讲</a>
+      <a class="nav-extra" href="#/symbols">数学符号</a>
+      <a class="nav-extra" href="#/highschool">高中数学</a>
       <button type="button" id="fx-toggle" class="fx-toggle" aria-pressed="true" title="开关背景微动效">✦ 动效</button>
       <a class="nav-external" href="https://github.com/hydraxman/pmtk3" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
@@ -34,13 +35,13 @@
       <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav"><span>章节目录</span><span class="menu-icon" aria-hidden="true">☰</span></button>
       <div id="chapter-nav">
         <p class="sidebar-heading">课程入口</p>
-        <a class="all-link" href="#/"><span>全部实验</span><span id="total-badge">…</span></a>
+        <a class="all-link" href="#/"><span>首页与实验索引</span><span id="total-badge">…</span></a>
         <a class="symbols-link is-hs" href="#/highschool"><span class="chapter-number">HS</span><span>高中数学先修课</span><small>8章</small></a>
-        <a class="symbols-link is-sem" href="#/seminars"><span class="chapter-number">研</span><span>研究生交互精讲</span><small>6讲</small></a>
+        <a class="symbols-link is-sem" href="#/seminars"><span class="chapter-number">研</span><span>研究生交互精讲</span><small id="seminar-count"></small></a>
         <a class="symbols-link" href="#/symbols"><span class="chapter-number">00</span><span>数学符号与读法</span><small>速查</small></a>
         <nav id="chapters" aria-label="书籍章节"></nav>
         <a href="#/chapter/unmapped" class="unmapped-link"><span>未归类实验</span><span class="unmapped-arrow" aria-hidden="true">→</span></a>
-        <p class="sidebar-note">章节划分对应 PMTK3 原项目发布目录，中文导读为独立整理。</p>
+        <p class="sidebar-note">数字为原项目各章的案例数。第 9、20、22 章是本站补写的理论课，配有交互实验。</p>
       </div>
     </aside>
     <main id="main" tabindex="-1"><p class="loading" role="status">正在加载实验目录…</p></main>
