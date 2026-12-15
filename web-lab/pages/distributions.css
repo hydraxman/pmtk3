@@ -1,0 +1,336 @@
+.df-page {
+  --df-paper: #f6f8f3;
+  --df-rust: #a34b30;
+  container: distributions / inline-size;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.df-page .chapter-hero { max-width: 48em; }
+.df-page .chapter-hero h1 { text-wrap: balance; }
+.df-page :where(ul, figure, h3) { margin: 0; padding: 0; }
+.df-page ul { list-style: none; }
+.df-page button { background: none; border: 0; padding: 0; }
+.df-page .df-index {
+  color: var(--teal);
+  font: 600 13px/1.5 var(--sans);
+  letter-spacing: .06em;
+}
+.df-board, .df-bench {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 38%, 430px);
+}
+.df-board { grid-template-rows: auto 1fr; }
+.df-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.df-bar h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 21px; }
+.df-bar .df-index { padding-right: 14px; border-right: 1px solid var(--line-strong); }
+.df-bar ul, .df-bar li { display: flex; align-items: center; }
+.df-bar ul { gap: 8px 22px; font-size: 14px; flex-wrap: wrap; }
+.df-bar li { gap: 7px; white-space: nowrap; }
+
+/* Map coordinates: a 496-unit sheet, with 68-unit nodes and 48-unit gutters. */
+.df-sheet {
+  container: sheet / inline-size;
+  display: grid;
+  align-content: start;
+  gap: 15px;
+  min-width: 0;
+  background: radial-gradient(#dce4da .85px, transparent 1px) center / 16px 16px var(--df-paper);
+  border-radius: 0 0 0 var(--radius-lg);
+  padding: 22px clamp(16px, 2.6cqi, 36px) 16px;
+}
+.df-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 28%);
+  grid-template-rows: 36fr 68fr 48fr 68fr 48fr 68fr 48fr 68fr 44fr;
+  justify-content: space-between;
+  height: 31rem;
+}
+.df-map [data-node]:nth-of-type(-n+3) { grid-row: 2; }
+.df-map [data-node]:nth-of-type(n+4):nth-of-type(-n+6) { grid-row: 4; }
+.df-map [data-node]:nth-of-type(n+7):nth-of-type(-n+9) { grid-row: 6; }
+.df-map [data-node]:nth-of-type(n+10) { grid-row: 8; }
+.df-drawing, .df-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.df-pair { color: var(--teal); }
+.df-special { color: #916217; }
+.df-limit { color: #485e93; }
+.df-predict { color: var(--df-rust); }
+.df-wires marker { fill: currentColor; }
+.df-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+}
+.df-line.df-special { stroke-dasharray: 6 4; }
+.df-line.df-limit { stroke-dasharray: 1 4; stroke-linecap: round; }
+.df-faint { opacity: .64; }
+.df-lit .df-line { stroke-width: 2.85; }
+.df-wires text {
+  font: 600 13px var(--serif);
+  text-anchor: middle;
+  fill: currentColor;
+  stroke: var(--df-paper);
+  stroke-width: 5px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.df-map button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.8cqi, 14px);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  min-width: 0;
+  min-height: 0;
+}
+.df-map button svg { width: clamp(27px, 6cqi, 42px); fill: currentColor; color: var(--teal); }
+.df-map button svg path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.df-map small { display: block; margin-top: 3px; color: var(--muted); font: 14px/1.1 var(--serif); }
+.df-map [data-state="near"] {
+  border-color: var(--teal);
+  background: var(--surface-tint);
+  color: var(--green);
+}
+.df-map button:hover, .df-map button:focus-visible { box-shadow: 0 0 0 2px var(--teal); }
+.df-map [data-state="active"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+.df-map [data-state="active"] :is(svg, small) { color: #d4eee1; }
+.df-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.df-read { display: none; }
+.df-guide button, .df-controls button, .df-results button {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 40px;
+}
+.df-guide button { flex-shrink: 0; }
+.df-guide button:hover, .df-controls button:hover,
+.df-results button:not([aria-disabled="true"]):hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* The selected entry stays separate from the diagram, including on small screens. */
+.df-entry {
+  min-width: 0;
+  padding: clamp(20px, 2.4cqi, 32px);
+  border-left: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.df-entry:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.df-entry p { margin: 0; }
+.df-role { color: var(--teal); font-size: 13px; font-weight: 600; }
+.df-entry h3 {
+  font: 650 25px/1.35 var(--serif);
+  color: var(--ink);
+  margin: 5px 0 12px;
+}
+.df-entry h3 span { color: var(--muted); font-size: 18px; font-weight: 400; }
+.df-math {
+  padding: 10px 13px;
+  margin: 14px 0;
+  border-left: 3px solid var(--teal);
+  background: var(--surface-tint);
+  font: 17px/1.8 var(--serif);
+  color: var(--green);
+}
+.df-math :is(sup, sub) { font-size: .76em; line-height: 0; }
+.df-entry ul {
+  display: grid;
+  gap: 9px;
+  padding: 16px 0;
+  margin: 17px 0 10px;
+  border-block: 1px solid var(--line);
+}
+.df-entry li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.df-entry li b { white-space: nowrap; font-size: 13px; }
+.df-entry nav { display: grid; }
+.df-entry nav a {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 4em 1fr auto;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--teal);
+  font-weight: 600;
+}
+.df-entry nav a span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.df-entry nav a::after { content: "→"; padding-left: 6px; }
+.df-entry nav a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Worked example */
+.df-lab { margin-top: 42px; }
+.df-lab .df-index { margin: 0 0 10px; }
+.df-index span { letter-spacing: normal; margin-left: 12px; font-weight: 400; color: var(--muted); }
+.df-lab h2 { margin-bottom: 9px; }
+.df-lab > p:not(.df-index) { margin: 0 0 20px; max-width: 52em; }
+.df-bench {
+  grid-template-columns: minmax(235px, 32%) minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+}
+.df-controls, .df-results { padding: clamp(18px, 2.8cqi, 36px); }
+.df-controls {
+  display: grid;
+  gap: 14px;
+  align-content: space-between;
+  background: var(--df-paper);
+  border-right: 1px solid var(--line);
+  border-radius: var(--radius-lg) 0 0 0;
+}
+.df-controls label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; font-size: 14px; }
+.df-controls label span { color: var(--green); font-weight: 650; }
+.df-controls input { display: block; height: 34px; width: 100%; margin: 0; accent-color: var(--teal); cursor: pointer; }
+.df-controls button { justify-self: start; }
+.df-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12%;
+  font-size: 14px;
+  color: var(--muted);
+}
+.df-summary strong {
+  display: block;
+  color: var(--green);
+  font: 600 clamp(26px, 3.2cqi, 36px)/1.3 var(--serif);
+}
+.df-summary small { font: 15px var(--sans); }
+.df-summary div:last-child strong { color: var(--df-rust); }
+.df-results figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin-top: 18px;
+  font-size: 14px;
+}
+.df-results figcaption span { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.df-results figcaption span:first-child { margin-left: auto; }
+.df-results figcaption span::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+.df-results figcaption span:last-child::before { background: var(--df-rust); }
+.df-chart { margin: 22px 11px 33px 38px; }
+.df-plot { display: block; width: 100%; height: 165px; overflow: visible; }
+.df-plot text { fill: var(--muted); font: 12px var(--sans); }
+.df-plot line { stroke: var(--line-strong); }
+.df-plot .df-cut { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.df-enough { fill: var(--teal); }
+.df-short { fill: var(--df-rust); }
+.df-results figure p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+.df-results button { margin-top: 9px; text-align: left; }
+.df-results button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.df-steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding: 22px clamp(18px, 2.8cqi, 36px);
+  border-top: 1px solid var(--line);
+}
+.df-steps p { margin: 0; font-size: 14px; }
+.df-steps b { margin-right: 8px; color: var(--teal); }
+.df-steps span { display: block; font: 17px/1.6 var(--serif); color: var(--ink); margin-top: 4px; }
+
+@container distributions (max-width: 830px) {
+  .df-board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .df-bar { padding: 14px 18px; }
+  .df-bar ul { gap: 8px 15px; }
+  .df-sheet { border-radius: 0; }
+  .df-entry { border: 0; border-top: 1px solid var(--line); }
+  .df-read { display: block; }
+}
+@container distributions (max-width: 680px) {
+  .df-bench { grid-template-columns: minmax(0, 1fr); }
+  .df-controls {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+  }
+  .df-steps { grid-template-columns: 1fr; }
+  .df-controls button { grid-column: 1 / -1; }
+}
+@container distributions (max-width: 440px) {
+  .df-page .chapter-hero h1 { font-size: clamp(22px, 8.5cqi, 29px); }
+  .df-page .chapter-hero { padding-bottom: 20px; }
+  .df-bar ul { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 24px; }
+  .df-sheet { padding: 14px 11px 10px; gap: 8px; }
+  .df-guide { font-size: 12px; }
+  .df-entry, .df-controls, .df-results, .df-steps { padding: 16px; }
+  .df-controls { gap: 8px 18px; }
+  .df-controls label { display: block; }
+  .df-controls label span { display: block; }
+  .df-summary { gap: 8px 6%; font-size: 13px; }
+  .df-results figcaption { justify-content: flex-start; gap: 6px 10px; }
+  .df-results figcaption span:first-child { margin: 0; }
+}
+@container sheet (max-width: 490px) {
+  .df-map { height: 28rem; }
+  .df-map button svg { display: none; }
+  .df-map button { font-size: 15px; }
+  .df-map small { font-size: 13px; }
+}
+@container sheet (max-width: 332px) {
+  .df-map { height: 26rem; }
+  .df-map button { font-size: 14px; }
+  .df-map small { font-size: 12px; }
+  .df-wires text { font-size: 12px; }
+}
+@media (forced-colors: active) {
+  .df-map [data-state="active"] { outline: 3px double Highlight; outline-offset: -5px; }
+  .df-map [data-state="near"] { border: 2px dashed ButtonText; }
+  .df-line, .df-plot .df-cut { stroke: CanvasText; }
+  .df-wires text { stroke: Canvas; }
+  .df-wires marker, .df-plot rect { fill: CanvasText; }
+}

@@ -61,6 +61,22 @@ editorial learning-topic suggestions are not asserted to be official chapter
 memberships. Nonvisual successes remain nonvisual, and alternative methods,
 synthetic data and old-framework failures remain explicit.
 
+The [course](https://hydraxman.github.io/pmtk3/#/roadmap) follows all 28 MLAPP
+chapters. Chapters 9, 20 and 22 are editorial lessons on GLMs, elimination
+and EP; their linked examples do not alter the archive. Section and script
+references use the author's [2012 contents](https://www.cs.ubc.ca/~murphyk/MLbook/pml-toc-22may12.pdf)
+and [first-print figure index](https://www.cs.ubc.ca/~murphyk/MLbook/figReport-16-Aug-2012/pmlFigureCodeTable.html).
+Each lesson pairs an opening prediction with a transfer question. Passing
+both is recorded locally, separately from the manual reading bookmark.
+
+Open [the distribution atlas](https://hydraxman.github.io/pmtk3/#/distributions)
+or deep-link to a lab (e.g. `#/lab/kalman-rts`) or seminar
+(`#/seminars/kernel-duality`). The course has 20 live labs and 11 seminars.
+143 mapped experiments have Chinese reading notes. For 30 original scripts
+the walkthrough verifies the source blocks before offering navigation.
+Figure-caption jumps are plotting-line estimates, not execution traces.
+Reproduction pages show the original `.m` file for reference only.
+
 ```powershell
 cd web-lab
 npm run pages:build

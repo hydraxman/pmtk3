@@ -57,22 +57,22 @@ export interface BridgeChapter {
 
 export const bridgeChapters: Record<string, BridgeChapter> = {
   '9': {
-    key: '9', stage: 'supervised', shortTitle: '广义线性与指数族',
-    english: 'Generalized linear models & exponential family',
+    key: '9', stage: 'supervised', shortTitle: '广义线性模型',
+    english: 'Generalized linear models and the exponential family',
     prereqs: ['7', '8'],
-    note: '原书第 9 章将线性回归、逻辑回归与常见分布统一到指数族与 GLM 框架（原 PMTK3 bookDemos 未设独立第 9 章目录）。',
+    note: '一条直线如何同时描述气温、下雨的概率与茶馆的客流量？',
   },
   '20': {
     key: '20', stage: 'inference', shortTitle: '图模型精确推断',
     english: 'Exact inference for graphical models',
     prereqs: ['10', '17', '19'],
-    note: '原书第 20 章系统阐述变量消元、信念传播与联合树精确推断，是从图模型过渡到近似推断的关键桥梁（原 bookDemos 无独立目录）。',
+    note: '把沿途的历史合并成一条消息，哪些信息可以放心丢掉？',
   },
   '22': {
     key: '22', stage: 'inference', shortTitle: '进阶变分推断',
     english: 'More variational inference',
     prereqs: ['21'],
-    note: '原书第 22 章扩展循环信念传播、期望传播（EP）与变分下界技巧（原 bookDemos 无独立目录）。',
+    note: '有环图里，怎样避免把自己传出去的消息又当作新证据？',
   },
 };
 
@@ -145,9 +145,9 @@ export const learningTracks: LearningTrack[] = [
   {
     id: 'all',
     name: '全景体系',
-    audience: '系统查阅全书 25 章结构',
-    goal: '按 5 个知识阶段纵览整套概率机器学习体系与章节先修关系。',
-    chapters: ['1', '2', '3', '4', '5', '6', '7', '8', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '21', '23', '24', '25', '26', '27', '28'],
+    audience: '按原书顺序读完 28 章',
+    goal: '下图按主题分组。选中一章看它的先修课，进入正文后可以按章号往下读。',
+    chapters: learningStages.flatMap(stage => stage.chapters).sort((a, b) => Number(a) - Number(b)),
   },
   {
     id: 'starter',
@@ -166,9 +166,9 @@ export const learningTracks: LearningTrack[] = [
   {
     id: 'graphical',
     name: '图模型与序列主线',
-    audience: '关注结构化建模、时间序列与空间场（8 章）',
+    audience: '关注结构化建模、时间序列与空间场（10 章）',
     goal: '理解有向/无向图因子分解，串联 HMM、卡尔曼滤波、图像去噪 MRF 与图结构学习。',
-    chapters: ['2', '4', '10', '17', '18', '19', '21', '26'],
+    chapters: ['2', '4', '10', '17', '18', '19', '20', '21', '22', '26'],
   },
   {
     id: 'nonlinear',
@@ -180,13 +180,43 @@ export const learningTracks: LearningTrack[] = [
 ];
 
 export const chapterCurriculum: Record<string, ChapterCurriculum> = {
+  '9': {
+    ...bridgeChapters['9'],
+    why: '第 7、8 章都先算一个线性得分 η。差别在于：得分如何变成均值？给定这个均值，观测又怎样波动？这两步分别由链接函数和条件分布回答。',
+    pitfall: '泊松模型要求条件方差等于条件均值。如果同一时段的客流常常成团到达，先检查过度离散，不要只调整回归系数。',
+    checkpoint: {
+      q: '泊松回归里，营业半小时与两小时能直接比较人数吗？',
+      a: '若单位时间到店率为 exp(xᵀβ)，时长 t 内的均值就是 t exp(xᵀβ)。取对数后多出 log t 这个偏移量，系数固定为 1。',
+    },
+    formulaHtml: '<span class="m-sym" data-sym="link">g(μ)</span> = <span class="m-sym" data-sym="eta">η = xᵀβ</span><span class="m-sep">,</span><span class="m-sym" data-sym="mu">μ = E[Y | x]</span>',
+  },
+  '20': {
+    ...bridgeChapters['20'],
+    why: '给定乙站状态，丙站就无须知道信是怎样到乙站的。把只依赖甲、乙的因子先相乘，对甲求和，得到只含乙的消息。这样改变运算顺序，不改变结果。',
+    pitfall: '树上沿每条边来回传一次消息便可求出各节点的边缘分布。有环图仍可精确消元，但新因子的大小可能随诱导宽度指数增长。',
+    checkpoint: {
+      q: '四个二值叶节点连着一个中心。先消哪个变量更省空间？',
+      a: '若只求某个叶子的边缘，先消其他叶子。消去叶子只给中心留一张两项表；先消中心则会把四个叶子连起来，产生 2⁴ 项的中间表。',
+    },
+    formulaHtml: '<span class="m-sym" data-sym="out">p(c)</span> = ∑<sub>b</sub> p(c | b) <span class="m-sym" data-sym="msg">[∑<sub>a</sub> p(b | a) p(a)]</span>',
+  },
+  '22': {
+    ...bridgeChapters['22'],
+    why: '树上的消息来自互不重叠的子树。在有环图中，照搬这套传法未必收敛。期望传播（EP）另问一个问题：若某个因子太难处理，能否保留它对均值和方差的影响？',
+    pitfall: '矩匹配只保留指定统计量。高斯近似即使均值、方差都对，也可能给不可能发生的事件分配概率。EP 迭代不保证全局收敛。',
+    checkpoint: {
+      q: '把局部更新后的分布压成高斯，要怎样写回这个因子？',
+      a: '用新高斯 q新 除以腔分布 q∖i 得到新近似因子（忽略常数）。所除的是其余因子已有的信息。高斯情形可直接相减自然参数。',
+    },
+    formulaHtml: '<span class="m-sym" data-sym="cavity">q<sub>∖i</sub> ∝ q / f̃<sub>i</sub></span><span class="m-sep">,</span><span class="m-sym" data-sym="tilt">p̂<sub>i</sub> ∝ f<sub>i</sub> q<sub>∖i</sub></span>',
+  },
   '1': {
     key: '1', stage: 'foundation', shortTitle: '从数据到模型', prereqs: [],
     why: '先用真实案例建立机器学习的基本坐标系：区分监督与无监督任务、看懂特征维度与过拟合现象，再展开后续概率工具。',
     pitfall: '容易把训练集上的高准确率误认为模型已经学会规律；也常忽略高维空间中“距离失效”（维数灾难）对近邻方法的冲击。',
     checkpoint: {
       q: '如果把 MNIST 手写数字的所有图片按同一套固定规则打乱像素位置，kNN 分类器的准确率会大幅下降吗？',
-      a: '不会。像素重排只是交换特征向量中的列顺序，欧氏距离保持完全不变，所以 kNN 等不利用空间邻域结构的通用分类器表现不受影响。',
+      a: '若训练和测试共用一种排列，展平向量的欧氏距离不变。使用欧氏距离、同样预处理和并列处理规则的 kNN 会给出相同预测。局部卷积不具备这一保证。',
     },
     formulaHtml: '<span class="m-sym" data-sym="yhat"><var>ŷ</var></span> = <span class="m-sym" data-sym="fn"><span class="m-fn">f</span><sub><var>θ</var></sub>(<var>x</var>)</span><span class="m-sep">,</span><span class="m-sym" data-sym="prob"><span class="m-fn">p</span>(<var>y</var> | <var>x</var>, <var>θ</var>)</span>',
   },
@@ -233,7 +263,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
   '6': {
     key: '6', stage: 'foundation', shortTitle: '频率学派统计', prereqs: ['2', '5'],
     why: '不设先验分布时，如何评估一个估计量好不好？频率学派从重复抽样视角给出偏差-方差分解、Bootstrap 误差评估与交叉验证选参原则。',
-    pitfall: '95% 置信区间并不意味着“真参数落在该固定区间内的概率是 95%”，而是“重复抽样构造区间时，有 95% 的区间会覆盖固定真值”。',
+    pitfall: '95% 指在模型假设成立时，这种构造区间的方法具有 95% 的长期覆盖率。它不是看到本次区间后，给固定参数分配的后验概率。',
     checkpoint: {
       q: '随着岭回归正则化强度 λ 逐渐增大，估计量的偏差和方差分别朝哪个方向变化？',
       a: '权重被压向零，模型灵活性下降，因此偏差单调上升、方差单调下降；验证误差的最低点通常落在二者折中的中间区域。',
@@ -285,8 +315,8 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
     why: '离散潜变量把样本分进几个簇，而连续潜变量把高维数据投影到低维子空间——从经典 PCA/SVD 过渡到概率 PCA、因子分析与独立成分分析（ICA）。',
     pitfall: '普通 PCA 只保证重建方差最大，对特征尺度敏感且无法分辨非高斯独立源；因子分析与 PPCA 的关键差别在于噪声协方差是各向同性还是按维独立。',
     checkpoint: {
-      q: '当把图像矩阵的像素行随机打乱后，截断 SVD 的前几个奇异值能量占比会发生什么变化？',
-      a: '像素空间相关性被破坏后，能量不再集中在少数主成分，奇异值衰减显著变平缓，用同样低秩重建时的均方误差会大幅上升。',
+      q: '把一张自然图像的像素逐个随机打散，再按原尺寸排回去，为什么低秩压缩通常更难？',
+      a: '原来相近的行列可能共享轮廓，打散后这类冗余往往减少。比较前 r 个奇异值的平方和占比，比例越低，同秩重建丢失的能量越多。',
     },
     formulaHtml: '<var>X</var> &approx; <span class="m-sym" data-sym="svd"><var>U</var>ᵣ <var>S</var>ᵣ <var>V</var>ᵣ<sup>T</sup></span><span class="m-sep">,</span><var>x</var> = <span class="m-sym" data-sym="load"><var>W</var><var>z</var></span> + <var>&mu;</var> + <span class="m-sym" data-sym="noise"><var>&epsilon;</var></span>',
   },
@@ -301,7 +331,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
     formulaHtml: '<var>w&#770;</var> = <span class="m-fn">argmin</span><sub><var>w</var></sub> <span class="m-sym" data-sym="rss"><span class="m-frac sm"><span class="m-num">1</span><span class="m-den">2</span></span>&#8214;<var>y</var> &minus; <var>Xw</var>&#8214;<sub>2</sub><sup>2</sup></span> + <span class="m-sym" data-sym="l1"><var>&lambda;</var>&#8214;<var>w</var>&#8214;<sub>1</sub></span>',
   },
   '14': {
-    key: '14', stage: 'supervised', shortTitle: '核方法', prereqs: ['7', '8'],
+    key: '14', stage: 'supervised', shortTitle: '核方法', prereqs: ['7', '8', '9'],
     why: '线性边界分不开异或（XOR）或同心环这类非线性数据；核技巧用样本间相似度内积隐式进入高维甚至无穷维特征空间，驱动 SVM 与核岭回归。',
     pitfall: 'RBF 核的带宽 γ（或 1/ℓ²）与正则化 C 强烈耦合：γ 过大时每个样本都像孤岛，训练误差为零但测试泛化急剧崩溃。',
     checkpoint: {
@@ -361,7 +391,7 @@ export const chapterCurriculum: Record<string, ChapterCurriculum> = {
     formulaHtml: '<span class="m-fn">p</span>(<var>x</var>) = <span class="m-frac"><span class="m-num"><span class="m-sym" data-sym="energy"><span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))</span></span><span class="m-den"><span class="m-sym" data-sym="part"><var>Z</var></span></span></span><span class="m-sep">,</span><span class="m-sym" data-sym="part"><var>Z</var> = <span class="m-op">&sum;<sub><var>x</var></sub></span> <span class="m-fn">exp</span>(&minus;<span class="m-fn">E</span>(<var>x</var>))</span>',
   },
   '21': {
-    key: '21', stage: 'inference', shortTitle: '变分推断', prereqs: ['5', '11', '19'],
+    key: '21', stage: 'inference', shortTitle: '变分推断', prereqs: ['5', '11', '20'],
     why: '复杂潜变量模型与大网格 MRF 的精确后验积分算不动；变分推断把“求积分”转化为“在易处理分布族 q 里最大化证据下界 ELBO 的优化问题”。',
     pitfall: '平均场变分最小化反向 KL(q‖p)，倾向于锁定真实后验的单个峰（mode-seeking），因此通常会系统性低估后验方差和变量间相关性。',
     checkpoint: {
@@ -439,6 +469,19 @@ export interface SymbolGloss {
 }
 
 export const chapterSymbols: Record<string, SymbolGloss[]> = {
+  '9': [
+    { id: 'link', token: 'g', meaning: '链接函数，把均值映到线性得分' },
+    { id: 'eta', token: 'η', meaning: '线性预测子，特征与系数的内积' },
+    { id: 'mu', token: 'μ', meaning: '固定输入时观测的期望' },
+  ],
+  '20': [
+    { id: 'out', token: 'p(c)', meaning: '丙站所求状态的边缘概率' },
+    { id: 'msg', token: 'm(b)', meaning: '括号内对甲求和，给每个乙站状态留一个数' },
+  ],
+  '22': [
+    { id: 'cavity', token: 'q∖i', meaning: '腔分布，去掉第 i 个旧近似因子' },
+    { id: 'tilt', token: 'p̂ᵢ', meaning: '倾斜分布，乘回真实因子并归一化' },
+  ],
   '1': [
     { id: 'yhat', token: 'ŷ', meaning: '点预测输出：回归连续值或分类类别标签' },
     { id: 'fn', token: 'f_θ(x)', meaning: '带参数 θ 的预测函数，从输入特征 x 映射到输出' },
@@ -557,7 +600,7 @@ export const featuredDemos: FeaturedDemoNote[] = [
   { id: 'shuffledDigitsDemo', chapter: '1', zhTitle: '打乱像素的 MNIST 数字',
     focus: '对比同一组 9 张手写数字在“正常像素排列”与“全局固定随机打乱像素”下的图像。',
     observe: '图 1 变成人眼完全无法辨认的雪花噪点，但标签与图 2 的清晰数字一一对应。',
-    takeaway: '通用向量分类器（如 kNN）只看特征列，不依赖像素空间位置，因此准确率不受打乱影响。' },
+    takeaway: '若训练和测试共用同一个置换，展平向量的欧氏距离保持不变。欧氏 kNN 的邻居也不变。' },
   { id: 'knnClassifyDemo', chapter: '1', zhTitle: 'k 近邻决策边界随 K 的变化',
     focus: '在二维多类散点上对比不同近邻数 K 对分类边界平滑度的影响。',
     observe: 'K 很小时边界锯齿状紧贴单个样本，容易形成孤岛；K 增大后边界显著平滑但可能误吞局部少数点。',
@@ -664,10 +707,10 @@ export const featuredDemos: FeaturedDemoNote[] = [
   { id: 'lassoPathProstate', chapter: '13', zhTitle: '前列腺癌数据的 Lasso 正则化路径',
     focus: '横轴从零开始增大约束半径，追踪 8 个临床特征系数依次从零“启动”进入模型的顺序。',
     observe: '各特征按解释力强弱分批离开零线，形成清晰的分段线性折线路径。',
-    takeaway: '正则化路径不仅能选出稀疏子集，还能直观排定特征的重要性次序。' },
+    takeaway: '入选顺序与特征尺度、相关性和样本有关，不能直接当作重要性排名。' },
   { id: 'ridgePathProstate', chapter: '13', zhTitle: '对比 L2 岭回归的平滑收缩路径',
     focus: '在完全相同的前列腺癌数据上把 L1 换成 L2 惩罚，对照系数收缩形态。',
-    observe: '所有系数同时平滑地向零收缩，直到极限处才一起归零，不会产生稀疏零项。',
+    observe: '随着惩罚增强，系数整体向零收缩；单条曲线也可能穿过零或暂时反向。',
     takeaway: '和 Lasso 路径并排对照，能最直观地理解 L1 与 L2 几何约束的本质差异。' },
 
   { id: 'kernelBinaryClassifDemo', chapter: '14', zhTitle: '同心环上的非线性核分类（复现）',
@@ -708,7 +751,7 @@ export const featuredDemos: FeaturedDemoNote[] = [
 
   { id: 'kalmanTrackingDemo', chapter: '18', zhTitle: '二维目标运动卡尔曼滤波与平滑',
     focus: '对比真实运动轨迹、带噪观测散点、卡尔曼滤波估计以及 RTS 平滑轨迹。',
-    observe: '带噪观测剧烈偏离真值，滤波轨迹显著拉平误差，RTS 平滑进一步修正了拐弯时的滞后。',
+    observe: '对照绿圈和红叉，找一处被后续观测修正的位置。原脚本绘图时把位置协方差乘了 0.1，蓝色椭圆不是原尺度的可信区域。',
     takeaway: '连续线性高斯动态系统中，卡尔曼方程给出均值与不确定性椭圆的精确解析递推。' },
 
   { id: 'gibbsDemoIsing', chapter: '19', zhTitle: 'Ising 网格场的耦合强度与相变',
@@ -720,10 +763,10 @@ export const featuredDemos: FeaturedDemoNote[] = [
     focus: '用单高斯 q 分别按 KL(p‖q)（覆盖均值）和 KL(q‖p)（锁定单峰）去逼近双峰分布 p。',
     observe: '正向 KL 把椭圆拉长横跨两峰，反向 KL 则精准收缩到其中一个峰上。',
     takeaway: '理解两种 KL 散度的不对称性，就懂了为什么平均场变分推断会低估方差且偏好单峰。' },
-  { id: 'mixGaussVbDemoFaithful', chapter: '21', zhTitle: '变分贝叶斯混合高斯自动裁剪多余分量',
-    focus: '在 Old Faithful 数据上给足较多初始分量，观察变分贝叶斯（VB）迭代中多余分量如何权重归零。',
-    observe: '与容易过拟合的 MLE 不同，VB 自动把多余高斯分量压灭，最终只保留匹配数据结构的两个有效簇。',
-    takeaway: '变分贝叶斯通过整合参数不确定性，同时解决了奇异性与自动选择分量数的问题。' },
+  { id: 'mixGaussVbDemoFaithful', chapter: '21', zhTitle: '间歇泉的六个候选分量，后来去了哪里？',
+    focus: '在 Old Faithful 数据上对比变分迭代前后的高斯椭圆和柱状图。',
+    observe: '柱高画的是 αₖ。把它除以所有柱高之和，才是该分量的平均混合权重。',
+    takeaway: '权重低于 0.001 时脚本跳过椭圆。图上看不见，不代表模型删掉了这个分量。' },
   { id: 'isingImageDenoiseDemo', chapter: '21', zhTitle: '平均场变分 vs 吉布斯采样图像去噪',
     focus: '从强高斯噪声污染的字母 A 图像中，分别用平均场变分推断和吉布斯采样恢复原图。',
     observe: '两种推断都能在数轮迭代内迅速擦除背景雪花，清晰还原字母 A 的轮廓。',

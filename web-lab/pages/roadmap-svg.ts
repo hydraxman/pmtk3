@@ -1,4 +1,5 @@
-import { bridgeChapters, chapterCurriculum, chapterInteractiveLab, learningStages, learningTracks } from './curriculum';
+import { bridgeChapters, chapterCurriculum, learningStages, learningTracks } from './curriculum';
+import { labs } from './course';
 import type { PublicCatalog } from './types';
 
 interface NodePos {
@@ -119,13 +120,13 @@ export function renderRoadmapWidget({ catalog, visited, completed, compact = fal
   ).join('');
 
   const svgLanes = lanes.map(({ stage, x, y, w, h }) => {
-    const activeCount = stage.chapters.filter(k => !(k in bridgeChapters)).length;
+    const activeCount = stage.chapters.length;
     return `<g class="rm-lane" data-stage="${stage.id}">
       <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="rm-lane-bg"/>
       <line x1="${x + LABEL_W}" y1="${y + 12}" x2="${x + LABEL_W}" y2="${y + h - 12}" class="rm-lane-div"/>
       <text x="${x + 16}" y="${y + 34}" class="rm-lane-num">STAGE 0${stage.order}</text>
       <text x="${x + 16}" y="${y + 58}" class="rm-lane-title">${escape(stage.title)}</text>
-      <text x="${x + 16}" y="${y + 80}" class="rm-lane-sub">${activeCount} 个实验章</text>
+      <text x="${x + 16}" y="${y + 80}" class="rm-lane-sub">${activeCount} 章</text>
     </g>`;
   }).join('');
 
@@ -137,16 +138,16 @@ export function renderRoadmapWidget({ catalog, visited, completed, compact = fal
     const isBridge = node.bridge;
     const title = nodeTitle(node.key);
     const count = countMap.get(node.key) ?? 0;
-    const isDone = !isBridge && completed.has(node.key);
-    const isSeen = !isBridge && visited.has(node.key);
-    const hasLab = !isBridge && node.key in chapterInteractiveLab;
-    const stateCls = isBridge ? ' is-bridge' : isDone ? ' is-done' : isSeen ? ' is-seen' : '';
+    const isDone = completed.has(node.key);
+    const isSeen = visited.has(node.key);
+    const hasLab = labs.some(l => l.chapter === node.key);
+    const stateCls = (isBridge ? ' is-bridge' : '') + (isDone ? ' is-done' : isSeen ? ' is-seen' : '');
     const chNum = `CH ${String(node.key).padStart(2, '0')}`;
-    const rightMeta = isBridge ? '教材衔接' : `${isDone ? '✓ ' : ''}${hasLab ? '⚡ ' : ''}${count}例`;
+    const rightMeta = `${isDone ? '✓ ' : hasLab ? '⚡ ' : ''}${isBridge ? '理论' : `${count}例`}`;
     const aria = isBridge
       ? `原书第 ${node.key} 章 ${escape(title)}（教材理论衔接，原目录无独立演示）`
       : `第 ${node.key} 章 ${escape(title)}，${count} 个实验${hasLab ? '，含交互调参' : ''}`;
-    return `<g class="rm-node${stateCls}" data-key="${node.key}"${isBridge ? ' data-bridge="true"' : ''} tabindex="0" role="${isBridge ? 'button' : 'link'}" aria-label="${aria}">
+    return `<g class="rm-node${stateCls}" data-key="${node.key}"${isBridge ? ' data-bridge="true"' : ''} tabindex="0" role="link" aria-label="${aria}${isDone ? '，自测通过' : ''}">
       <rect x="${node.x}" y="${node.y}" width="${node.w}" height="${node.h}" rx="8" class="rm-node-box"/>
       <text x="${node.x + 10}" y="${node.y + 21}" class="rm-node-code">${chNum}</text>
       <text x="${node.x + node.w - 10}" y="${node.y + 21}" text-anchor="end" class="rm-node-count">${rightMeta}</text>
@@ -162,7 +163,7 @@ export function renderRoadmapWidget({ catalog, visited, completed, compact = fal
         <h2>5 个阶段，串起全书 28 章的知识脉络</h2>
       </div>
       <div class="roadmap-top-right">
-        ${compact ? '<a class="text-link" href="#/roadmap">查看完整课程大纲与方法对比 →</a>' : `<span class="progress-chip">已学进度 <strong>${completed.size}</strong> / ${catalog.chapters.length} 章</span>`}
+        ${compact ? '<a class="text-link" href="#/roadmap">查看完整课程大纲与方法对比 →</a>' : `<span class="progress-chip">自测通过 <strong>${completed.size}</strong> / ${nodes.size} 章</span>`}
       </div>
     </div>
     <div class="track-bar" role="group" aria-label="选择推荐学习路线">
@@ -173,7 +174,7 @@ export function renderRoadmapWidget({ catalog, visited, completed, compact = fal
       <a class="track-start" id="rm-track-start" href="#/chapter/${defaultTrack.chapters[0]}">从第 ${defaultTrack.chapters[0]} 章开始 →</a>
     </div>
     <div class="roadmap-canvas-wrap">
-      <svg class="roadmap-svg" viewBox="0 0 ${VIEW_W} ${viewH}" width="${VIEW_W}" height="${viewH}" role="img" aria-label="MLAPP 28章知识依赖图">
+      <svg class="roadmap-svg" viewBox="0 0 ${VIEW_W} ${viewH}" width="${VIEW_W}" height="${viewH}" role="group" aria-label="MLAPP 28章知识依赖图">
         <defs>
           <marker id="rm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M1 1.2 L7 4 L1 6.8 z" fill="currentColor"/>
@@ -187,13 +188,13 @@ export function renderRoadmapWidget({ catalog, visited, completed, compact = fal
     <div class="roadmap-inspector" id="rm-inspector" aria-live="polite">
       <div class="rm-insp-main">
         <span class="rm-insp-badge">交互提示</span>
-        <p>悬停或聚焦任意章节节点，查看<strong>先修依赖、下游延伸与核心问题</strong>；虚线框（第 9、20、22 章）标示原书理论衔接位，带 ⚡ 标记的章节内置可调参交互实验。</p>
+        <p>点击章名进入正文。虚线框是原项目没有单列实验目录的三章，本站补了交互课。</p>
       </div>
       <div class="rm-insp-legend">
         <span><i class="lg-dot is-active"></i>当前 / 路线</span>
         <span><i class="lg-dot is-pre"></i>先修</span>
         <span><i class="lg-dot is-next"></i>下游</span>
-        <span><i class="lg-dot is-done"></i>已学</span>
+        <span><i class="lg-dot is-done"></i>自测通过</span>
         <span><i class="lg-dot is-bridge"></i>教材衔接</span>
       </div>
     </div>
@@ -236,7 +237,7 @@ export function bindRoadmapEvents(root: HTMLElement, catalog: PublicCatalog) {
   const nodeEls = [...shell.querySelectorAll<SVGGElement>('.rm-node')];
   const edgeEls = [...shell.querySelectorAll<SVGPathElement>('.rm-edge')];
 
-  const allKeys = [...Object.keys(chapterCurriculum), ...Object.keys(bridgeChapters)];
+  const allKeys = Object.keys(chapterCurriculum);
   const downstream = new Map<string, string[]>();
   for (const key of allKeys) {
     for (const pre of nodePrereqs(key)) {
@@ -298,13 +299,13 @@ export function bindRoadmapEvents(root: HTMLElement, catalog: PublicCatalog) {
             <span><strong>延伸：</strong>${escape(nextText)}</span>
           </div>
         </div>
-        <a class="button light sm" href="#/about">查看章节映射说明 →</a>`;
+        <a class="button primary sm" href="#/chapter/${focusedKey}">进入第 ${focusedKey} 章 →</a>`;
         return;
       }
 
       const meta = chapterCurriculum[focusedKey];
       const ch = guideMap.get(focusedKey);
-      const lab = chapterInteractiveLab[focusedKey];
+      const lab = labs.some(l => l.chapter === focusedKey);
       if (meta && ch) {
         inspector.innerHTML = `<div class="rm-insp-detail">
           <div class="rm-insp-head">
@@ -338,13 +339,13 @@ export function bindRoadmapEvents(root: HTMLElement, catalog: PublicCatalog) {
 
     inspector.innerHTML = `<div class="rm-insp-main">
       <span class="rm-insp-badge">交互提示</span>
-      <p>悬停或聚焦任意章节节点，查看<strong>先修依赖、下游延伸与核心问题</strong>；虚线框（第 9、20、22 章）标示原书理论衔接位，带 ⚡ 标记的章节内置可调参交互实验。</p>
+      <p>点击章名进入正文。虚线框是原项目没有单列实验目录的三章，本站补了交互课。</p>
     </div>
     <div class="rm-insp-legend">
       <span><i class="lg-dot is-active"></i>当前 / 路线</span>
       <span><i class="lg-dot is-pre"></i>先修</span>
       <span><i class="lg-dot is-next"></i>下游</span>
-      <span><i class="lg-dot is-done"></i>已学</span>
+      <span><i class="lg-dot is-done"></i>自测通过</span>
       <span><i class="lg-dot is-bridge"></i>教材衔接</span>
     </div>`;
   }
@@ -367,18 +368,15 @@ export function bindRoadmapEvents(root: HTMLElement, catalog: PublicCatalog) {
 
   for (const el of nodeEls) {
     const key = el.dataset.key!;
-    const isBridge = el.dataset.bridge === 'true';
     el.addEventListener('mouseenter', () => { focusedKey = key; applyState(); });
     el.addEventListener('focus', () => { focusedKey = key; applyState(); });
     el.addEventListener('click', () => {
-      if (isBridge) { focusedKey = key; applyState(); }
-      else location.hash = `#/chapter/${encodeURIComponent(key)}`;
+      location.hash = `#/chapter/${encodeURIComponent(key)}`;
     });
     el.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        if (isBridge) { focusedKey = key; applyState(); }
-        else location.hash = `#/chapter/${encodeURIComponent(key)}`;
+        location.hash = `#/chapter/${encodeURIComponent(key)}`;
       }
     });
   }

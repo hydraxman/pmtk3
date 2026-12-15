@@ -626,6 +626,6 @@ export function renderMathBoardSvg(ops: DrawOp[], cfg: BoardConfig): string {
     <g pointer-events="none">${grid.join('')}${layers.join('')}</g>
     <text class="ilab-legend">${legend}</text>
     <g class="dsl-hover" pointer-events="none"></g>
-    <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="transparent" class="dsl-hit" style="cursor:crosshair"/>
+    <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="transparent" class="dsl-hit"/>
   </svg>`;
 }

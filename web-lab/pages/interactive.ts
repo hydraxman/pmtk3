@@ -34,7 +34,7 @@ export const interactiveLabs: InteractiveLabMeta[] = [
   { id: 'pca', chapter: '12', title: '二维 PCA 主成分旋转与降维', subtitle: '改变点云倾角与次轴展宽，观察第一主轴、方差占比与一维投影重建',
     prompt: '增大“次轴展宽”直到接近主轴，观察 PC1 解释方差比例下降至 50% 附近。',
     formulaHtml: '<var>S</var><var>v</var><sub><var>k</var></sub> = <var>&lambda;</var><sub><var>k</var></sub><var>v</var><sub><var>k</var></sub><span class="m-sep">,</span><var>x&#770;</var> = <var>&mu;</var> + (<var>x</var> &minus; <var>&mu;</var>)<sup>T</sup><var>v</var><sub>1</sub><var>v</var><sub>1</sub>' },
-  { id: 'kernel3d', chapter: '14', title: '核技巧 2D → 3D 升维切分', subtitle: '拖动“升维进度”把二维线性不可分的同心环抬升到三维 RBF 特征空间，拖拽旋转看平坦超平面一刀切开',
+  { id: 'kernel3d', chapter: '14', title: '径向特征：从两个圆环到一个切面', subtitle: '在原坐标上加一列以圆心为中心的径向特征。拖动图形，看水平面怎样分开两圈点。这不是高斯核的完整特征映射。',
     prompt: '点击「播放升维动画 ▶」或把升维进度从 0% 拖到 100%，再用鼠标拖拽旋转 3D 视角观察水平切面如何完美分离两类样本。',
     formulaHtml: '<span class="m-fn">&phi;</span>(<var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>) = <span class="m-br">(</span><var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>, <span class="m-fn">exp</span>(&minus;<span class="m-frac sm"><span class="m-num"><var>x</var><sub>1</sub><sup>2</sup> + <var>x</var><sub>2</sub><sup>2</sup></span><span class="m-den">2<var>&ell;</var><sup>2</sup></span></span>)<span class="m-br">)</span>', is3D: true },
   { id: 'gp', chapter: '15', title: '高斯过程后验与函数采样', subtitle: '直接点击画布添加/移除观测点，调节核长度尺度 ℓ 与观测噪声 σ_n',
@@ -619,7 +619,7 @@ function renderGaussian(root: HTMLElement) {
         colorFn: editorialRamp,
         sliceY: { yNorm: sliceNorm, zCurve },
       });
-      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" rx="6" fill="#ffffff" stroke="#d8ded4" class="gauss-drag" style="cursor:grab"/>
+      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" rx="6" fill="#ffffff" stroke="#d8ded4" class="gauss-drag"/>
         ${mesh}
         <text x="${L1 + 8}" y="20" class="ilab-legend" fill="#182620">3D 联合高斯曲面 + 切片（拖拽旋转）</text>`;
     } else {
@@ -641,7 +641,7 @@ function renderGaussian(root: HTMLElement) {
       const sliceY = sy(x2);
       const bandL = sx(Math.max(-3.9, condMean - condStd));
       const bandR = sx(Math.min(3.9, condMean + condStd));
-      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" fill="#ffffff" stroke="#d8ded4" class="gauss-hit" style="cursor:ns-resize"/>
+      leftPanel = `<rect x="${L1}" y="${T1}" width="${R1 - L1}" height="${B1 - T1}" fill="#ffffff" stroke="#d8ded4" class="gauss-hit"/>
         <g pointer-events="none">
           <line x1="${L1}" y1="${cy}" x2="${R1}" y2="${cy}" stroke="#ecefe8"/>
           <line x1="${cx}" y1="${T1}" x2="${cx}" y2="${B1}" stroke="#ecefe8"/>
@@ -945,7 +945,7 @@ function renderGp(root: HTMLElement) {
 
     plotEl.innerHTML = svgFrame(W, H, `
       <defs><clipPath id="gp-clip"><rect x="${L}" y="${T}" width="${R - L}" height="${B - T}"/></clipPath></defs>
-      <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" class="gp-hit" style="cursor:crosshair"/>
+      <rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#ffffff" class="gp-hit"/>
       <g pointer-events="none">
         ${gridLines}
         <path d="M${L},${T} V${B} H${R}" fill="none" stroke="#9aa69e" stroke-width="1"/>
@@ -1089,7 +1089,7 @@ function renderMcmc(root: HTMLElement) {
     metricsEl.innerHTML = statsHtml([
       ['提议接受率', `${(acceptRate * 100).toFixed(1)}% · ${diagnosis}`],
       ['滞后 1 阶自相关 ACF(1)', fmt(acf1, 3)],
-      ['估算有效样本量 ESS', `≈ ${ess} / ${state.n}`],
+      ['ESS · 一阶自相关粗估', `≈ ${ess} / ${state.n}`],
     ]);
   };
 
@@ -1200,7 +1200,7 @@ function renderKernel3D(root: HTMLElement) {
       <text x="${(L1 + R1) / 2}" y="30" text-anchor="middle" class="ilab-legend" fill="#182620">原始 2D 输入空间</text>
       <text x="${(L1 + R1) / 2}" y="${B1 + 22}" text-anchor="middle" class="ilab-axis">虚线圆 = 3D 平面投回 2D 边界</text>
 
-      <rect x="242" y="28" width="382" height="284" rx="8" fill="#ffffff" stroke="#d8ded4" class="k3d-drag" style="cursor:grab"/>
+      <rect x="242" y="28" width="382" height="284" rx="8" fill="#ffffff" stroke="#d8ded4" class="k3d-drag"/>
       ${scene3d}
       <text x="256" y="48" class="ilab-legend"><tspan fill="#1f6b56">● 内环 y=1</tspan><tspan dx="12" fill="#c2632b">● 外环 y=0</tspan><tspan dx="12" fill="#48574f">（拖拽旋转 3D）</tspan></text>`, '核技巧2D到3D升维线性可分交互演示');
 
@@ -1528,7 +1528,7 @@ function renderDeepLearning(root: HTMLElement) {
       });
 
       plotEl.innerHTML = svgFrame(W, H, `
-        <rect x="16" y="28" width="396" height="292" rx="8" fill="#ffffff" stroke="#d8ded4" class="dl3d-drag" style="cursor:grab"/>
+        <rect x="16" y="28" width="396" height="292" rx="8" fill="#ffffff" stroke="#d8ded4" class="dl3d-drag"/>
         ${mesh}
         <text x="26" y="18" class="ilab-legend" fill="#182620">3D 输出概率曲面 p(y=1 | x₁, x₂)（拖拽旋转）</text>
         ${renderNetworkGraph(424, 28, 202, 198)}

@@ -1,13 +1,23 @@
 import './style.css';
+import './methods.css';
+import './distributions.css';
+import './walkthrough.css';
+import './course.css';
+import { bridgeExamples, bridgeGuide } from './bridge-labs';
+import { closeLesson, labs, mountLabs, mountLesson, mountRiver, openLesson, quizState, riverScene, type Responses } from './course';
+import { contentsUrl, fieldNotes, figuresUrl } from './field-notes';
+import { mountDistributionsPage, renderDistributionsPage } from './distributions';
+import { mountWalkthrough, renderWalkthrough } from './walkthrough';
+import { readingNotes } from './reading-notes';
+import { mountMethodLabs } from './methods';
 import { isBackdropEnabled, setBackdropEnabled, SpectralTilesBackdrop } from './backdrop';
 import type { ChapterGuide } from './content';
 import {
-  bridgeChapters, chapterCurriculum, chapterInteractiveLab, chapterSymbols,
-  extraFormulaHtml, featuredByChapter, featuredById, learningStages, methodComparisons,
+  bridgeChapters, chapterCurriculum, chapterSymbols,
+  extraFormulaHtml, featuredByChapter, featuredDemos, learningStages, methodComparisons,
 } from './curriculum';
 import { mountHighSchoolPage, renderHighSchoolPage } from './highschool';
 import { graduateSeminars, mountSeminarWidgets, renderSeminarsPage, renderSeminarWidget, seminarForChapter } from './guided-lessons';
-import { interactiveLabs, mountInteractiveBoxes, renderInteractiveBox } from './interactive';
 import { bindRoadmapEvents, renderChapterFlowMini, renderRoadmapWidget } from './roadmap-svg';
 import { mountSymbolsPage, renderSymbolsPage } from './symbols';
 import type { PublicCatalog, PublicDemo, PublicDetail, PublicImage } from './types';
@@ -23,6 +33,8 @@ const lbNext = document.querySelector<HTMLButtonElement>('#lb-next')!;
 const lbClose = document.querySelector<HTMLButtonElement>('#lb-close')!;
 
 let catalog: PublicCatalog, current = '', query = '', mode = 'all', page = 0, generation = 0;
+let chapters: PublicCatalog['chapters'];
+const notes = new Map([...featuredDemos, ...readingNotes].map(note => [note.id, note]));
 let figureLayout: 'grid' | 'single' = 'grid';
 let detailSplit = true;
 let lbImages: PublicImage[] = [], lbPos = 0, lbTrigger: HTMLElement | null = null;
@@ -31,11 +43,21 @@ const pageSize = 24;
 // Local-only reading progress (no network requests).
 const STORAGE_KEY = 'pmtk3-atlas-progress-v1';
 const progress = { visited: new Set<string>(), completed: new Set<string>(), lastChapter: '' };
+const answers: Responses = {};
+const passed = () => new Set(chapters.map(ch => ch.key).filter(k => quizState(k, answers).passed));
+const pending = () => chapters.filter(ch => quizState(ch.key, answers).missed);
 function loadProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
-    const parsed = JSON.parse(raw) as { visited?: string[]; completed?: string[]; lastChapter?: string };
+    const parsed = JSON.parse(raw) as { visited?: string[]; completed?: string[]; lastChapter?: string; answers?: Responses };
+    for (const [k, scene] of Object.entries(fieldNotes)) {
+      for (const step of ['predict', 'transfer'] as const) {
+        const id = `${k}:${step}`;
+        const n = parsed.answers?.[id];
+        if (n !== undefined && Number.isInteger(n) && scene[step].choices[n]) answers[id] = n;
+      }
+    }
     parsed.visited?.forEach(k => progress.visited.add(String(k)));
     parsed.completed?.forEach(k => progress.completed.add(String(k)));
     if (parsed.lastChapter) progress.lastChapter = String(parsed.lastChapter);
@@ -47,6 +69,7 @@ function saveProgress() {
       visited: [...progress.visited],
       completed: [...progress.completed],
       lastChapter: progress.lastChapter,
+      answers,
     }));
   } catch { /* ignore storage unavailable */ }
 }
@@ -67,7 +90,7 @@ const acronyms = new Set([
 ]);
 
 function chapterLabel(key: string) {
-  return catalog.chapters.find(chapter => chapter.key === key)?.title ?? bridgeChapters[key]?.shortTitle ?? key;
+  return chapters.find(chapter => chapter.key === key)?.title ?? key;
 }
 
 function humanize(id: string) {
@@ -197,9 +220,8 @@ function tags(entry: PublicDemo) {
 }
 
 function renderSidebarChapters() {
-  const total = catalog.chapters.length;
-  const doneCount = progress.completed.size;
-  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  const total = chapters.length;
+  const doneCount = passed().size;
   let bar = document.querySelector<HTMLElement>('#sidebar-progress');
   if (!bar) {
     bar = document.createElement('div');
@@ -207,16 +229,18 @@ function renderSidebarChapters() {
     bar.className = 'sidebar-progress';
     document.querySelector('#chapters')!.before(bar);
   }
-  bar.innerHTML = `<div class="sp-row"><span>学习进度</span><strong>${doneCount} / ${total} 章</strong></div>
-    <div class="sp-track" role="progressbar" aria-valuenow="${doneCount}" aria-valuemin="0" aria-valuemax="${total}" aria-label="章节学习进度"><i style="width:${pct}%"></i></div>`;
+  bar.innerHTML = `<div class="sp-row"><span>自测通过</span><strong>${doneCount} / ${total} 章</strong></div>
+    <progress class="sp-track" value="${doneCount}" max="${total}" aria-label="自测通过章节"></progress>
+    <div class="sp-row"><span>已读 ${progress.completed.size} 章</span><a href="#/roadmap">待订正 ${pending().length} 章 →</a></div>`;
 
-  document.querySelector('#chapters')!.innerHTML = catalog.chapters.map(chapter => {
-    const done = progress.completed.has(chapter.key);
-    const hasLab = chapter.key in chapterInteractiveLab;
-    return `<a href="${chapterUrl(chapter.key)}" class="${done ? 'is-done' : ''}">
+  document.querySelector('#chapters')!.innerHTML = chapters.map(chapter => {
+    const { passed: done, missed, solved } = quizState(chapter.key, answers);
+    const hasLab = labs.some(l => l.chapter === chapter.key);
+    const status = done ? '✓' : missed ? '订正' : solved ? '1/2' : progress.completed.has(chapter.key) ? '已读' : progress.visited.has(chapter.key) ? '·' : '';
+    return `<a href="${chapterUrl(chapter.key)}" class="${done ? 'is-done' : missed ? 'needs-work' : ''}">
       <span class="chapter-number">${String(chapter.number).padStart(2, '0')}</span>
-      <span class="chapter-title">${escape(chapter.title)}${hasLab ? '<i class="lab-pip" title="含交互调参">⚡</i>' : ''}</span>
-      <small>${done ? '✓ ' : ''}${chapter.count}</small></a>`;
+      <span class="chapter-title">${escape(bridgeChapters[chapter.key]?.shortTitle ?? chapter.title)}${hasLab ? '<i class="lab-pip" title="含交互调参">⚡</i>' : ''}</span>
+      <small>${status} ${chapter.count || '理论'}</small></a>`;
   }).join('');
 }
 
@@ -280,7 +304,7 @@ function cover(entry: PublicDemo) {
 }
 
 function card(entry: PublicDemo) {
-  const featured = featuredById(entry.id);
+  const featured = notes.get(entry.id);
   const title = featured?.zhTitle ?? (entry.kind === 'reproduction' ? entry.title : humanize(entry.id));
   const desc = featured?.takeaway ?? (entry.description || (entry.chapters.length ? `第 ${entry.chapters[0]} 章 · ${chapterLabel(entry.chapters[0])}` : '源码与运行记录'));
   return `<article class="demo-card"><a class="card-image${entry.thumbnail ? '' : ' is-empty'}" href="${demoUrl(entry.id)}" aria-label="打开 ${escape(entry.id)}">${cover(entry)}
@@ -289,7 +313,7 @@ function card(entry: PublicDemo) {
     <h3><a href="${demoUrl(entry.id)}">${escape(title)}</a></h3>
     <code>${escape(entry.id)}</code>
     <p>${escape(desc)}</p>
-    <div class="card-bottom">${featured ? '<span class="featured-pill">核心精选</span>' : '<span></span>'}<a href="${demoUrl(entry.id)}" aria-label="查看 ${escape(entry.id)}">图码对照 →</a></div></div></article>`;
+    <div class="card-bottom">${featured ? '<span class="featured-pill">读图指南</span>' : '<span></span>'}<a href="${demoUrl(entry.id)}" aria-label="查看 ${escape(entry.id)}">图码对照 →</a></div></div></article>`;
 }
 
 function bindSymbolHighlights(container: HTMLElement) {
@@ -303,6 +327,7 @@ function bindSymbolHighlights(container: HTMLElement) {
     el.addEventListener('mouseleave', () => setSym(null));
     el.addEventListener('focus', () => setSym(el.dataset.sym ?? null));
     el.addEventListener('blur', () => setSym(null));
+    el.addEventListener('click', () => setSym(el.dataset.sym ?? null));
   });
 }
 
@@ -311,7 +336,7 @@ function guideMarkup(guide: ChapterGuide, context: 'chapter' | 'detail' | 'recom
   const symbols = chapterSymbols[guide.key];
   const formulaMarkup = meta?.formulaHtml ?? extraFormulaHtml[guide.key] ?? escape(guide.formula);
   const tag = context === 'recommended' ? '相关主题参考' : context === 'detail' ? '所属章节要点' : '本章要点';
-  const heading = context === 'chapter' ? '为什么学这一章' : guide.number ? `第 ${guide.number} 章 · ${guide.title}` : guide.title;
+  const heading = context === 'chapter' ? guide.subtitle : guide.number ? `第 ${guide.number} 章 · ${guide.title}` : guide.title;
 
   const symbolChips = symbols
     ? `<div class="symbol-chips" aria-label="公式符号联动解释">${symbols.map(s =>
@@ -329,7 +354,7 @@ function guideMarkup(guide: ChapterGuide, context: 'chapter' | 'detail' | 'recom
     </div>
     <div class="formula-box">
       <div class="formula-box-head">
-        <span class="formula-label">代表公式${symbols ? ' · 悬停高亮符号释义' : ''}</span>
+        <span class="formula-label">代表公式${symbols ? ' · 点按符号看释义' : ''}</span>
         <a class="formula-sym-link" href="#/symbols">不认识符号？查读法 ↗</a>
       </div>
       <div class="formula" role="math" aria-label="${escape(guide.formula)}">${formulaMarkup}</div>
@@ -369,61 +394,79 @@ function featuredSectionMarkup(chapterKey: string) {
   }).filter(Boolean).join('');
   if (!cards) return '';
   return `<section class="featured-section" aria-label="本章核心精选实验">
-    <div class="section-title"><h2>本章必看精选</h2><span>建议先从这 ${notes.length} 个核心案例切入</span></div>
+    <div class="section-title"><h2>一起读图</h2><span>打开图片，对照实验源码</span></div>
     <div class="featured-list">${cards}</div>
   </section>`;
 }
 
+function reviewList() {
+  const list = pending();
+  return list.length ? `<nav class="review-list" aria-label="待订正的题目"><strong>再想一遍</strong>${list.map(({ key }) =>
+    `<a href="${chapterUrl(key)}/${quizState(key, answers).missed}">第 ${key} 章 · ${escape(fieldNotes[key].title)} →</a>`).join('')}</nav>` : '';
+}
+
 function hero(key: string) {
-  const guide = catalog.chapters.find(chapter => chapter.key === key);
+  const guide = chapters.find(chapter => chapter.key === key);
   if (guide) {
     const meta = chapterCurriculum[key];
     const stage = meta ? learningStages.find(s => s.id === meta.stage) : undefined;
     const isDone = progress.completed.has(key);
-    const lab = chapterInteractiveLab[key];
+    const live = labs.filter(l => l.chapter === key);
+    const scene = fieldNotes[key];
+    const bridge = bridgeChapters[key];
     const seminar = graduateSeminars.find(s => s.primaryChapter === key);
     const relatedSem = !seminar ? seminarForChapter(key) : undefined;
     return `<header class="chapter-hero">
       <div class="chapter-hero-top">
         <p class="section-tag">${stage ? `${escape(stage.shortTitle)} · ` : ''}第 ${String(guide.number).padStart(2, '0')} 章 · ${escape(guide.english)}</p>
-        <button type="button" id="toggle-complete" class="done-toggle${isDone ? ' is-done' : ''}" aria-pressed="${isDone}">${isDone ? '✓ 已完成本章' : '标记本章已学'}</button>
+        <button type="button" id="toggle-complete" class="done-toggle${isDone ? ' is-done' : ''}" aria-pressed="${isDone}">${isDone ? '✓ 已读' : '标记已读'}</button>
       </div>
       <h1>${escape(guide.title)}</h1>
-      <p class="lead">${escape(guide.subtitle)}</p>
-      <div class="hero-meta"><span>${guide.count} 个官方目录案例</span>${lab ? `<span>·</span><a href="#chapter-ilab">含浏览器交互调参 ⚡</a>` : ''}${seminar ? `<span>·</span><a href="#chapter-seminar">含研究生步进精讲 ✦</a>` : relatedSem ? `<span>·</span><a href="#/seminars">相关精讲：${escape(relatedSem.title)} →</a>` : ''}</div>
+      <nav class="course-links" aria-label="本章内容">
+        ${live.length ? '<button data-scroll="chapter-ilab">动手实验 ↓</button>' : ''}
+        <button data-scroll="chapter-formula">公式与读图</button>
+        ${seminar ? '<button data-scroll="chapter-seminar">分步推导</button>' : ''}
+        <button data-scroll="chapter-test">章末自测</button>
+        <button data-scroll="experiments">${bridge ? '延伸案例' : `${guide.count} 个目录实验`}</button>
+        <a href="${contentsUrl}#page=${scene.toc}" target="_blank" rel="noreferrer">原书目录 §${scene.section} ↗</a>
+      </nav>
     </header>
-    ${renderChapterFlowMini(key)}
-    ${guideMarkup(guide, 'chapter')}
+    ${openLesson(key)}
+    ${live.length ? `<div id="chapter-ilab">${live.map(l => l.render()).join('')}</div>` : ''}
+    <div id="chapter-formula">${guideMarkup(guide, 'chapter')}</div>
+    <nav class="course-links cross-links" aria-label="对照阅读">
+      ${scene.figure ? `<a href="${demoUrl(scene.figure[1])}">初版图 ${scene.figure[0]} 对应脚本 · ${scene.figure[1]} →</a>` : ''}
+      ${['2', '3', '4', '5', '9', '27'].includes(key) ? '<a href="#/distributions">分布与共轭关系 →</a>' : ''}
+      ${relatedSem ? `<a href="#/seminars/${relatedSem.id}">精讲 · ${escape(relatedSem.title)} →</a>` : ''}
+      ${key === '28' ? '<a href="#/demo/shuffledDigitsDemo">回看第 1 章 · 重排像素 →</a>' : ''}
+      ${live.map(l => `<a href="#/lab/${l.id}">${escape(l.title)} ↗</a>`).join('')}
+    </nav>
     ${seminar ? `<div id="chapter-seminar">${renderSeminarWidget(seminar, false)}</div>` : ''}
-    ${lab ? `<div id="chapter-ilab">${renderInteractiveBox(lab.id)}</div>` : ''}
-    ${featuredSectionMarkup(key)}`;
+    ${featuredSectionMarkup(key)}
+    ${closeLesson(key)}
+    ${renderChapterFlowMini(key)}`;
   }
   if (key === 'unmapped') return `<header class="chapter-hero"><p class="section-tag">补充归档</p><h1>未归类实验</h1><p class="lead">以下 ${catalog.stats.unmapped} 份源文件在原项目 bookDemos 目录中没有对应章节记录。详情页附带的主题说明仅供阅读参考，不代表教材章节归属。</p></header>`;
-  const spotlight = catalog.entries.find(entry => entry.id === 'mixGaussVbDemoFaithful' && entry.thumbnail) ?? catalog.entries.find(entry => entry.thumbnail)!;
-  const resumeCh = progress.lastChapter && catalog.chapters.some(c => c.key === progress.lastChapter) ? progress.lastChapter : '';
-  return `<section class="hero"><div class="hero-copy"><p class="section-tag">MLAPP · PMTK3 可视化教学图谱</p><h1>概率机器学习<br><span>PMTK3 实验与图示</span></h1>
-    <p class="lead">围绕《Machine Learning: A Probabilistic Perspective》全书 28 章体系，整理 ${catalog.stats.runnable} 个实跑实验（${catalog.stats.originalSuccesses} 原版 Octave + ${catalog.stats.reproductions} 独立复现）、${interactiveLabs.length} 个实时调参模型与源码对照视图。</p>
-    <div class="hero-actions"><a class="button primary" href="#/seminars">研究生交互精讲 →</a><a class="button light" href="#/highschool">高中数学先修课</a><a class="button light" href="#/lab">交互实验 ⚡</a></div>
-    ${resumeCh ? `<a class="resume-pill" href="${chapterUrl(resumeCh)}"><span>继续上次学习</span><strong>第 ${resumeCh} 章 · ${escape(chapterLabel(resumeCh))} →</strong></a>` : ''}
+  const resumeCh = chapters.find(c => c.key === progress.lastChapter);
+  return `<section class="hero course-cover"><div class="hero-copy"><p class="section-tag">Kevin P. Murphy　·　MLAPP 中文学习笔记</p><h1>概率机器学习<br><span>PMTK3 实验与图示</span></h1>
+    <p class="lead">清晨山上起了雾，今天下雨的可能性有多大？多一条线索，该把原来的判断改多少？从这些问题出发，读到贝叶斯推断、图模型和深度学习。</p>
+    <div class="hero-actions"><a class="button primary" href="${chapterUrl(resumeCh?.key ?? '1')}">${resumeCh ? `继续第 ${resumeCh.key} 章 · ${escape(resumeCh.title)}` : '从第 1 章读起'} →</a><a class="button light" href="#/distributions">查分布图谱</a><button type="button" class="button light" data-scroll="experiments">找实验</button></div>
     <dl class="stats-inline" aria-label="图谱统计">
-      <div><dt>实跑实验</dt><dd><strong>${catalog.stats.runnable}</strong><span>图码对照</span></dd></div>
-      <div><dt>教材章节</dt><dd><strong>${catalog.stats.chapterCount}</strong><span>对应 5 大阶段</span></dd></div>
-      <div><dt>去重图表</dt><dd><strong>${catalog.stats.uniqueImages.toLocaleString()}</strong><span>本机计算生成</span></dd></div>
-      <div><dt>交互模型</dt><dd><strong>${interactiveLabs.length}</strong><span>浏览器实时调参</span></dd></div>
+      <div><dt>主线课程</dt><dd><strong>${chapters.length}</strong><span>章</span></dd></div>
+      <div><dt>交互实验</dt><dd><strong>${labs.length}</strong><span>个</span></dd></div>
+      <div><dt>读图笔记</dt><dd><strong>${notes.size}</strong><span>篇</span></dd></div>
+      <div><dt>实验图表</dt><dd><strong>${catalog.stats.uniqueImages.toLocaleString()}</strong><span>张</span></dd></div>
     </dl></div>
-    <a class="hero-visual" href="${demoUrl(spotlight.id)}">
-      <div class="visual-top"><span>${escape(spotlight.id)}</span><span>第 21 章 · 变分推断</span></div>
-      <div class="visual-frame">${cover(spotlight)}</div>
-      <div class="visual-caption"><span>变分贝叶斯混合高斯自动裁剪多余分量</span><span>图码对照 →</span></div>
-    </a></section>
-    ${renderRoadmapWidget({ catalog, visited: progress.visited, completed: progress.completed, compact: true })}`;
+    ${riverScene()}</section>
+    ${reviewList()}
+    ${renderRoadmapWidget({ catalog, visited: progress.visited, completed: passed(), compact: true })}`;
 }
 
 function filtered() {
   const search = query.trim().toLocaleLowerCase();
   const list = catalog.entries.filter(entry => (current === 'unmapped' ? !entry.chapters.length : !current || entry.chapters.includes(current)) &&
     (mode === 'all' ? entry.runnable : mode === 'helper' ? !entry.runnable : entry.kind === mode) &&
-    (!search || `${entry.id} ${entry.title} ${humanize(entry.id)} ${featuredById(entry.id)?.zhTitle ?? ''} ${entry.description} ${entry.chapters.map(chapterLabel).join(' ')} ${catalog.guides.find(guide => guide.key === entry.guide)?.title}`.toLocaleLowerCase().includes(search)));
+    (!search || `${entry.id} ${entry.title} ${humanize(entry.id)} ${notes.get(entry.id)?.zhTitle ?? ''} ${entry.description} ${entry.chapters.map(chapterLabel).join(' ')} ${catalog.guides.find(guide => guide.key === entry.guide)?.title}`.toLocaleLowerCase().includes(search)));
   return list.sort((a, b) => Number(b.imageCount > 0) - Number(a.imageCount > 0) || a.id.localeCompare(b.id));
 }
 
@@ -473,10 +516,10 @@ function relatedUnmappedMarkup(chapterKey: string) {
 
 function chapterPagerMarkup(chapterKey: string) {
   if (!chapterKey || chapterKey === 'unmapped') return '';
-  const idx = catalog.chapters.findIndex(c => c.key === chapterKey);
+  const idx = chapters.findIndex(c => c.key === chapterKey);
   if (idx < 0) return '';
-  const prev = idx > 0 ? catalog.chapters[idx - 1] : null;
-  const next = idx < catalog.chapters.length - 1 ? catalog.chapters[idx + 1] : null;
+  const prev = chapters[idx - 1];
+  const next = chapters[idx + 1];
   return `<nav class="chapter-pager" aria-label="章节前后翻页">
     ${prev ? `<a class="pager-link" href="${chapterUrl(prev.key)}"><span>← 上一章</span><strong>第 ${prev.key} 章 · ${escape(prev.title)}</strong></a>` : '<span></span>'}
     <a class="pager-center" href="#/roadmap">返回学习路径</a>
@@ -485,40 +528,52 @@ function chapterPagerMarkup(chapterKey: string) {
 }
 
 function renderCatalog() {
+  const refreshProgress = () => {
+    saveProgress();
+    renderSidebarChapters();
+    updateActive(chapterUrl(current));
+  };
   if (current && current !== 'unmapped') {
     progress.visited.add(current);
     progress.lastChapter = current;
-    saveProgress();
+    document.title = `第 ${current} 章 · ${chapterLabel(current)} · MLAPP`;
+    refreshProgress();
   }
   const heading = current === 'unmapped' ? '未归类实验列表' : current ? '本章官方目录实验' : '全部实验';
-  main.innerHTML = `${hero(current)}<section id="experiments" class="experiments"><div class="section-title"><h2>${heading}</h2><span id="result-count" aria-live="polite"></span></div>
+  const extras = bridgeExamples[current];
+  const index = extras ? `<section id="experiments" class="experiments">
+    <h2>延伸案例</h2><p>原项目 bookDemos 没有第 ${current} 章的独立目录。下面是对照阅读的脚本，不计入本章实验数。</p>
+    <div class="cards">${extras.map(([id, label]) => `<div><h3>${label}</h3>${card(catalog.entries.find(e => e.id === id)!)}</div>`).join('')}</div></section>`
+    : `<section id="experiments" class="experiments"><div class="section-title"><h2>${heading}</h2><span id="result-count" aria-live="polite"></span></div>
+    ${!current ? `<p class="collection-note">${catalog.stats.originalSuccesses} 个原版 Octave 实验，${catalog.stats.reproductions} 个独立 TypeScript 复现。图号见<a href="${figuresUrl}" target="_blank" rel="noreferrer">原书初版索引 ↗</a>。</p>` : ''}
     <div class="filters"><label class="search"><span class="search-icon" aria-hidden="true">⌕</span><input type="search" id="search" aria-label="搜索实验" placeholder="按名称、中文主题、方法或章节搜索…" value="${escape(query)}"><kbd>/</kbd></label>
     <label class="type-filter"><span>类型</span><select id="mode" aria-label="筛选内容类型"><option value="all">全部独立案例</option><option value="original">原版 · Octave</option><option value="reproduction">独立复现 · TypeScript</option><option value="helper">辅助函数</option></select></label></div>
     <div class="cards" id="cards"></div><nav id="pagination" class="pagination" aria-label="实验列表翻页"></nav></section>
-    ${relatedUnmappedMarkup(current)}
-    ${chapterPagerMarkup(current)}`;
-  (document.querySelector('#mode') as HTMLSelectElement).value = mode;
-  document.querySelector('#search')!.addEventListener('input', event => { query = (event.target as HTMLInputElement).value; page = 0; renderCards(); });
-  document.querySelector('#mode')!.addEventListener('change', event => { mode = (event.target as HTMLSelectElement).value; page = 0; renderCards(); });
-  document.querySelector('#explore')?.addEventListener('click', event => { event.preventDefault(); document.querySelector('#experiments')?.scrollIntoView({ behavior: 'smooth' }); });
+    ${relatedUnmappedMarkup(current)}`;
+  main.innerHTML = `${hero(current)}${index}${chapterPagerMarkup(current)}`;
+  if (!extras) {
+    main.querySelector<HTMLSelectElement>('#mode')!.value = mode;
+    main.querySelector('#search')!.addEventListener('input', event => { query = (event.target as HTMLInputElement).value; page = 0; renderCards(); });
+    main.querySelector('#mode')!.addEventListener('change', event => { mode = (event.target as HTMLSelectElement).value; page = 0; renderCards(); });
+    renderCards();
+  }
+  if (!current) mountRiver(main);
+  else if (current !== 'unmapped') mountLesson(main, current, answers, refreshProgress);
   document.querySelector('#toggle-complete')?.addEventListener('click', () => {
     if (!current || current === 'unmapped') return;
     if (progress.completed.has(current)) progress.completed.delete(current);
     else progress.completed.add(current);
-    saveProgress();
-    renderSidebarChapters();
-    updateActive(chapterUrl(current));
+    refreshProgress();
     const btn = document.querySelector<HTMLButtonElement>('#toggle-complete')!;
     const done = progress.completed.has(current);
     btn.classList.toggle('is-done', done);
     btn.setAttribute('aria-pressed', String(done));
-    btn.textContent = done ? '✓ 已完成本章' : '标记本章已学';
+    btn.textContent = done ? '✓ 已读' : '标记已读';
   });
   bindRoadmapEvents(main, catalog);
   bindSymbolHighlights(main);
   mountSeminarWidgets(main);
-  mountInteractiveBoxes(main);
-  renderCards();
+  mountLabs(main);
 }
 
 function renderRoadmapPage() {
@@ -527,21 +582,13 @@ function renderRoadmapPage() {
   const stagesHtml = learningStages.map(stage => {
     const chCards = stage.chapters.map(k => {
       const bridge = bridgeChapters[k];
-      if (bridge) {
-        return `<div class="syllabus-item is-bridge">
-          <div class="syl-top"><span class="syl-num">Ch ${k}</span><span class="syl-tag">原书理论衔接</span></div>
-          <strong>${escape(bridge.shortTitle)}</strong>
-          <p>${escape(bridge.note)}</p>
-        </div>`;
-      }
-      const meta = chapterCurriculum[k];
       const count = countMap.get(k) ?? 0;
-      const done = progress.completed.has(k);
-      const lab = chapterInteractiveLab[k];
-      return `<a class="syllabus-item${done ? ' is-done' : ''}" href="${chapterUrl(k)}">
-        <div class="syl-top"><span class="syl-num">Ch ${k}</span><span class="syl-tag">${done ? '✓ 已学 · ' : ''}${lab ? '⚡ 交互 · ' : ''}${count} 例</span></div>
+      const { passed: done, missed } = quizState(k, answers);
+      const lab = labs.some(l => l.chapter === k);
+      return `<a class="syllabus-item${done ? ' is-done' : ''}${bridge ? ' is-bridge' : ''}" href="${chapterUrl(k)}">
+        <div class="syl-top"><span class="syl-num">第 ${k} 章</span><span class="syl-tag">${done ? '✓ 通过 · ' : missed ? '待订正 · ' : ''}${lab ? '交互 · ' : ''}${bridge ? '理论课' : `${count} 例`}</span></div>
         <strong>${escape(chapterLabel(k))}</strong>
-        <p>${escape(meta?.why ?? '')}</p>
+        <p>${escape(fieldNotes[k].title)}</p>
       </a>`;
     }).join('');
     return `<article class="stage-block">
@@ -570,9 +617,10 @@ function renderRoadmapPage() {
   main.innerHTML = `<header class="chapter-hero">
       <p class="section-tag">MLAPP 课程体系总览</p>
       <h1>概率机器学习学习路径</h1>
-      <p class="lead">将《Machine Learning: A Probabilistic Perspective》全书 28 章收敛为 5 个递进阶段，串联概念依赖、6 个浏览器交互模型与跨章方法演进。</p>
+      <p class="lead">全书 28 章，每章两题。两题都答对才计入通过，标记已读只作书签。记录保存在当前浏览器里。</p>
     </header>
-    ${renderRoadmapWidget({ catalog, visited: progress.visited, completed: progress.completed, compact: false })}
+    ${reviewList()}
+    ${renderRoadmapWidget({ catalog, visited: progress.visited, completed: passed(), compact: false })}
     <section class="syllabus-section">
       <div class="section-title"><h2>五阶段课程大纲</h2><span>点击任意章节卡片进入导读与图码对照</span></div>
       <div class="stages-stack">${stagesHtml}</div>
@@ -587,22 +635,22 @@ function renderRoadmapPage() {
 function renderLabPage() {
   document.title = '交互实验 · PMTK3 实验图谱';
   main.innerHTML = `<header class="chapter-hero">
-      <p class="section-tag">BROWSER INTERACTIVE LAB</p>
+      <p class="section-tag">MLAPP · ${labs.length} 个交互实验</p>
       <h1>交互式概率模型实验</h1>
-      <p class="lead">${interactiveLabs.length} 个经典模型均采用双精度 TypeScript 在浏览器内实时计算（无需后端或外部依赖），拖动滑块或点击画布即可验证对应章节的核心数学直觉。</p>
+      <p class="lead">试着每次只改一个条件。先猜曲线会往哪边走，再看计算结果。</p>
     </header>
-    <div class="lab-toc">${interactiveLabs.map(item =>
+    <div class="lab-toc">${labs.map(item =>
       `<button type="button" class="lab-toc-chip" data-jump-lab="${item.id}"><span>Ch ${item.chapter}</span><strong>${escape(item.title)}</strong></button>`
     ).join('')}</div>
-    <div class="ilab-stack">${interactiveLabs.map(item =>
-      `<div id="lab-${item.id}">${renderInteractiveBox(item.id)}<div class="ilab-chapter-link"><a href="${chapterUrl(item.chapter)}">进入第 ${item.chapter} 章完整导读与原版实验 →</a></div></div>`
+    <div class="ilab-stack">${labs.map(item =>
+      `<div id="lab-${item.id}">${item.render()}<div class="ilab-chapter-link"><a href="${chapterUrl(item.chapter)}">回到第 ${item.chapter} 章 →</a></div></div>`
     ).join('')}</div>`;
   main.querySelectorAll<HTMLButtonElement>('[data-jump-lab]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.getElementById(`lab-${btn.dataset.jumpLab}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      jumpTo('lab', btn.dataset.jumpLab!);
     });
   });
-  mountInteractiveBoxes(main);
+  mountLabs(main);
 }
 
 async function renderDetail(id: string, token: number) {
@@ -614,7 +662,7 @@ async function renderDetail(id: string, token: number) {
   const detail: PublicDetail = await response.json();
   if (token !== generation) return;
   const guide = catalog.guides.find(item => item.key === detail.guide)!;
-  const featured = featuredById(detail.id);
+  const featured = notes.get(detail.id);
   const sourceUrl = `${catalog.repository}/blob/${catalog.sourceCommit}/${detail.source.split('/').map(encodeURIComponent).join('/')}`;
   const back = detail.chapters.length ? chapterUrl(detail.chapters[0]) : chapterUrl('unmapped');
   const title = featured?.zhTitle ?? (detail.kind === 'original' ? humanize(detail.id) : detail.title);
@@ -631,7 +679,7 @@ async function renderDetail(id: string, token: number) {
       ${detail.description ? `<p class="lead">${escape(detail.description)}</p>` : ''}
     </header>
     ${featured ? `<section class="detail-reading-guide" aria-label="读图指南">
-      <p class="section-tag">核心实验读图指南</p>
+      <p class="section-tag">读图指南</p>
       <dl class="read-three is-horizontal">
         <div><dt>看什么</dt><dd>${escape(featured.focus)}</dd></div>
         <div><dt>盯哪里</dt><dd>${escape(featured.observe)}</dd></div>
@@ -654,7 +702,8 @@ async function renderDetail(id: string, token: number) {
           </div>` : ''}
         </div>
       </div>
-      ${detail.images.length ? '<p class="collection-note">点击任意图片可进入全屏灯箱放大并左右切换；右侧源码标亮绘图相关语句便于逐行对照。</p>' : ''}
+      ${detail.kind === 'reproduction' ? '<p class="notice">图表由独立 TypeScript 复现生成。旁边的 .m 文件是原版参考代码，并非这些图的生成代码。</p>' : detail.images.length ? '<p class="collection-note">点图可放大。图下的行号仅按绘图语句顺序估算，不是逐图执行记录。</p>' : ''}
+      ${renderWalkthrough(detail)}
       <div class="detail-workbench${splitActive ? ' is-split' : ''}" id="detail-workbench">
         <div class="workbench-figures">
           <div id="figures" class="figure-grid${effectiveSingle ? ' is-single' : ''}"></div>
@@ -680,7 +729,7 @@ async function renderDetail(id: string, token: number) {
 
   const figuresEl = document.querySelector<HTMLElement>('#figures')!;
   const workbenchEl = document.querySelector<HTMLElement>('#detail-workbench')!;
-  const anchors = figureCodeAnchors(detail.sourceCode);
+  const anchors = detail.kind === 'original' ? figureCodeAnchors(detail.sourceCode) : [];
   let shown = 0;
   const appendImages = () => {
     const next = detail.images.slice(shown, shown + 12);
@@ -689,7 +738,7 @@ async function renderDetail(id: string, token: number) {
       const targetLine = anchors.length ? anchors[Math.min(anchors.length - 1, Math.floor((idx * anchors.length) / Math.max(1, detail.images.length)))] : 0;
       return `<figure>
         <a href="${image.url}" data-index="${idx}" target="_blank" rel="noreferrer"><img src="${image.url}" loading="lazy" decoding="async" alt="${escape(image.title)}"></a>
-        <figcaption><span class="fig-num">图 ${String(idx + 1).padStart(2, '0')}</span><strong>${escape(image.title)}</strong><small>${image.kind === 'original' ? 'Octave 实际输出' : 'TypeScript 复现计算'}</small>${targetLine ? `<button type="button" class="fig-code-jump" data-jump-line="${targetLine}" title="在右侧源码定位相关绘图行">定位第 ${targetLine} 行 →</button>` : ''}</figcaption></figure>`;
+        <figcaption><span class="fig-num">图 ${String(idx + 1).padStart(2, '0')}</span><strong>${escape(image.title)}</strong><small>${image.kind === 'original' ? 'Octave 实际输出' : 'TypeScript 复现计算'}</small>${targetLine ? `<button type="button" class="fig-code-jump" data-jump-line="${targetLine}" title="按绘图调用次序估算，仅供参考">绘图参考 · ${targetLine} 行 →</button>` : ''}</figcaption></figure>`;
     }).join(''));
     shown += next.length;
     (document.querySelector('#more-images') as HTMLButtonElement).hidden = shown >= detail.images.length;
@@ -776,13 +825,14 @@ async function renderDetail(id: string, token: number) {
     document.querySelector('#source-code-body')?.classList.toggle('only-plot', onlyPlot);
   });
 
+  mountWalkthrough(main);
   bindSymbolHighlights(main);
 }
 
 function renderAbout() {
   main.innerHTML = `<header class="chapter-hero"><p class="section-tag">项目说明</p><h1>关于本站</h1><p class="lead">本站是《Machine Learning: A Probabilistic Perspective》配套代码库 PMTK3 的静态可视化学习站，整理了各章节实验输出、源码对照与独立学习笔记，不是该书的电子版。</p></header>
     <section class="about-grid">
-      <article><h2>章节划分依据</h2><p>${catalog.stats.mapped} 个案例的章节归属直接取自原项目 <code>docs/demoOutput/bookDemos</code> 目录，共 ${catalog.stats.chapterCount} 个章节组。原发布目录未收录第 9、20、22 章的示例分区；路径图中以虚线标示这三章的教材衔接位，保持归档计数透明。</p><p>其余 ${catalog.stats.unmapped} 份源文件单独归入“未归类实验”。详情页中给出的主题导读仅为编辑整理，不代表教材章节归属。</p></article>
+      <article><h2>章节划分依据</h2><p>${catalog.stats.mapped} 个案例的章节归属取自原项目 <code>docs/demoOutput/bookDemos</code> 目录，共 ${catalog.stats.chapterCount} 个章节组。第 9、20、22 章没有独立目录，本站为这三章补写了理论课和交互实验。其余 ${catalog.stats.unmapped} 份源文件列在“未归类实验”。</p><p>章节主题按作者的<a href="${contentsUrl}">公开目录</a>核对。初版图号对应的脚本名取自<a href="${figuresUrl}">作者图表索引</a>，不代表本站输出与书中图片完全一致，也不改变项目的目录归属。</p></article>
       <article><h2>中文导读与公式说明</h2><p>各章节的中文要点、代表公式、符号解释、思考题与读图提示均为独立整理的学习笔记，不复制或翻译书中段落、页图或正文内容。</p><p><a href="https://probml.github.io/pml-book/book0.html" target="_blank" rel="noreferrer">前往作者主页查看原书信息 ↗</a></p></article>
       <article><h2>图表来源与复现范围</h2><p>${catalog.stats.originalSuccesses} 个案例为源码哈希匹配的 Octave 实际运行截图；${catalog.stats.reproductions} 个运行失败、超时或受限的案例由独立 TypeScript 实现替代生成，并在对应详情页列出数据与方法差异。所有图片按 SHA-256 去重。</p><p>不使用历史旧图充当当前运行结果；无图脚本与原版运行状态均如实保留。交互实验采用双精度 TypeScript 在本地浏览器运行。</p></article>
       <article><h2>许可与致谢</h2><p>PMTK3 原项目由 Kevin Murphy、Matt Dunham 及贡献者共同开发，采用 <a href="./license.txt">MIT 许可</a>，第三方依赖保留各自原始许可。本站仅发布静态图表、源码对照与精简元数据，不含原始数据集或本地运行库。</p><p><a href="https://github.com/probml/pmtk3" target="_blank" rel="noreferrer">上游 PMTK3 仓库 ↗</a> · <a href="${catalog.repository}" target="_blank" rel="noreferrer">本仓库与复现源码 ↗</a></p></article>
@@ -790,10 +840,25 @@ function renderAbout() {
     <section class="publication-note"><h2>当前构建信息</h2><p>构建时间：${escape(catalog.generatedAt)}<br>源码提交：<a href="${catalog.repository}/commit/${catalog.sourceCommit}" target="_blank" rel="noreferrer">${catalog.sourceCommit.slice(0, 12)}</a><br>收录范围：${catalog.stats.sources} 份源文件 · ${catalog.stats.runnable} 个独立实验 · ${catalog.stats.uniqueImages} 张去重图表</p><p><a href="./publication.json" target="_blank" rel="noreferrer">查看构建清单（publication.json）↗</a></p><p>本站为只读静态页面；如需在本地重跑 Octave 脚本或自定义实验，请克隆仓库使用本地实验室。</p></section>`;
 }
 
+function jumpTo(kind: 'lab' | 'seminars', id: string) {
+  history.replaceState(null, '', `#/${kind}/${id}`);
+  document.getElementById(`${kind === 'lab' ? 'lab' : 'sem'}-${id}`)?.scrollIntoView();
+}
+
+main.addEventListener('click', event => {
+  const target = (event.target as Element).closest<HTMLElement>('[data-scroll]')?.dataset.scroll;
+  const section = target && document.getElementById(target);
+  if (section) {
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView();
+  }
+});
+
 async function route() {
   closeLightbox();
   const token = ++generation;
-  const [kind, encoded] = location.hash.replace(/^#\/?/, '').split('/');
+  const [kind, encoded, step] = location.hash.replace(/^#\/?/, '').split('/');
   query = ''; mode = 'all'; page = 0;
   document.querySelector('#chapter-nav')!.classList.remove('open');
   document.querySelector('#menu-toggle')!.setAttribute('aria-expanded', 'false');
@@ -806,25 +871,33 @@ async function route() {
       current = ''; updateActive('#/seminars'); document.title = '研究生交互式深度精讲 · PMTK3 实验图谱';
       main.innerHTML = renderSeminarsPage();
       mountSeminarWidgets(main);
+      mountMethodLabs(main);
       main.querySelectorAll<HTMLButtonElement>('[data-jump-sem]').forEach(btn => {
-        btn.addEventListener('click', () => document.getElementById(`sem-${btn.dataset.jumpSem}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+        btn.addEventListener('click', () => jumpTo('seminars', btn.dataset.jumpSem!));
       });
     }
     else if (kind === 'roadmap') { current = ''; updateActive('#/roadmap'); renderRoadmapPage(); }
     else if (kind === 'lab') { current = ''; updateActive('#/lab'); renderLabPage(); }
+    else if (kind === 'distributions') { current = ''; updateActive('#/distributions'); document.title = '概率分布与共轭关系 · MLAPP'; main.innerHTML = renderDistributionsPage(); mountDistributionsPage(main); }
     else if (kind === 'symbols') { current = ''; updateActive('#/symbols'); document.title = '数学符号与读法指南 · PMTK3 实验图谱'; main.innerHTML = renderSymbolsPage(); mountSymbolsPage(main); }
     else if (kind === 'about') { current = ''; updateActive('#/about'); renderAbout(); }
     else {
       if (kind && kind !== 'chapter') throw new Error('没有找到这个页面。');
       current = kind === 'chapter' ? id : '';
-      if (current && current !== 'unmapped' && !catalog.chapters.some(chapter => chapter.key === current)) throw new Error('没有找到这个章节。');
+      if (current && current !== 'unmapped' && !chapters.some(chapter => chapter.key === current)) throw new Error('没有找到这个章节。');
       updateActive(current ? chapterUrl(current) : '#/');
       renderCatalog();
     }
   } catch (error) {
     if (token === generation) main.innerHTML = `<div class="empty" role="alert"><h1>页面无法加载</h1><p>${escape(error instanceof Error ? error.message : '读取失败')}</p><a class="button primary" href="#/">返回首页</a></div>`;
   }
-  if (token === generation) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  if (token === generation) {
+    const target = kind === 'lab' ? `lab-${encoded}` : kind === 'seminars' ? `sem-${encoded}` : kind === 'chapter' && step ? `question-${step}` : '';
+    const el = target ? document.getElementById(target) : null;
+    main.focus({ preventScroll: true });
+    if (el) el.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 async function start() {
@@ -833,6 +906,8 @@ async function start() {
   if (!response.ok) throw new Error(`目录读取失败（HTTP ${response.status}），请刷新重试。`);
   catalog = await response.json();
   if (catalog.schema !== 1 || !Array.isArray(catalog.entries)) throw new Error('目录数据格式不兼容。');
+  chapters = [...catalog.chapters, ...Object.keys(bridgeChapters).map(bridgeGuide)].sort((a, b) => Number(a.key) - Number(b.key));
+  document.querySelector('#seminar-count')!.textContent = `${graduateSeminars.length}讲`;
   document.querySelector('#total-badge')!.textContent = String(catalog.stats.runnable);
   renderSidebarChapters();
   window.addEventListener('hashchange', () => void route());

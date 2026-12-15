@@ -54,8 +54,9 @@ try {
     & robocopy $output $checkout /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /MT:16 /NFL /NDL /NJH /NJS /NP
     if ($LASTEXITCODE -ge 8) { throw "Static gallery copy failed (robocopy exit $LASTEXITCODE)." }
     Invoke-Checked git @('-C', $checkout, 'add', '--all')
+    $trailers = (Invoke-Checked git @('log', '-1', '--format=%(trailers:key=Co-authored-by,key=Copilot-Session)', $source)) -join "`n"
     Invoke-Checked git @('-C', $checkout, 'commit', '--quiet', '-m', "Publish chapter gallery from $source", '-m',
-        "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`nCopilot-Session: f12e2020-1371-416c-8456-143583b68cfc")
+        $trailers.Trim())
     Write-Host 'Pushing the dedicated gh-pages branch.'
     Invoke-Checked git @('-C', $checkout, 'push', '--quiet', 'origin', 'HEAD:gh-pages')
     $hasPages = (Invoke-Checked gh @('api', "repos/$repository", '--jq', '.has_pages')).Trim()

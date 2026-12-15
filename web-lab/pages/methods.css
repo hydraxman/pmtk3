@@ -1,0 +1,158 @@
+.method-lab {
+  --ml-rust: #a04b21;
+  --ml-blue: #365d91;
+  container: method / inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font: 15px/1.7 var(--sans);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.method-lab .ml-head {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.method-lab .ml-head > span {
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  color: var(--teal);
+  background: var(--surface-tint);
+  font-size: 13px;
+  font-weight: 650;
+}
+.method-lab .ml-head h3 { margin: 0; font: 700 22px/1.45 var(--serif); color: var(--ink); }
+.method-lab .ml-intro { margin: 9px 0 13px; color: var(--ink-2); }
+.method-lab .ml-prompt {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--amber-bg);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.method-lab .ml-prompt strong { color: var(--ml-rust); margin-right: 10px; }
+
+.method-lab .ml-controls, .method-lab .ml-stats, .method-lab .ml-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 12px 22px;
+}
+.method-lab .ml-control {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.method-lab .ml-control > span { display: flex; justify-content: space-between; gap: 4px; }
+.method-lab .ml-control b { color: var(--teal); font: 600 14px/1.7 var(--mono); }
+.method-lab .ml-control input {
+  width: 100%;
+  margin: 0;
+  height: 36px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.method-lab .ml-toolbar, .method-lab .ml-transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.method-lab .ml-toolbar { margin: 12px 0 16px; justify-content: flex-end; }
+.method-lab .ml-transport { margin-right: auto; }
+.method-lab .ml-seed { font-size: 13px; color: var(--muted); }
+.method-lab button, .method-lab select {
+  appearance: auto;
+  min-height: 36px;
+  padding: 5px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: 550 14px/1.5 var(--sans);
+}
+.method-lab button:hover:enabled, .method-lab select:hover { color: var(--teal); border-color: var(--teal); }
+.method-lab button[data-action="play"] { min-width: 72px; background: var(--green); color: var(--surface); }
+.method-lab button[data-action="play"]:hover { background: var(--green-hover); color: var(--surface); }
+.method-lab button:disabled { opacity: 0.5; cursor: default; }
+.method-lab :is(input, select, button, summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.method-lab .ml-stats, .method-lab .ml-chain {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  gap: 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+}
+.method-lab .ml-stats dt { color: var(--muted); font-size: 13px; }
+.method-lab .ml-stats dd { margin: 3px 0 0; font: 650 15px/1.5 var(--mono); color: var(--green); }
+.method-lab .ml-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.method-lab .ml-chart {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.method-lab .ml-chart h4 { font: 650 15px/1.5 var(--sans); margin: 0; color: var(--ink); }
+.method-lab .ml-chart figcaption { font-size: 13px; color: var(--muted); }
+.method-lab .ml-key { font-weight: 600; display: inline-block; margin-right: 4px; }
+.method-lab .ml-svg { display: block; width: 100%; max-width: 485px; margin: 10px auto; overflow: visible; }
+.method-lab .ml-svg text { font: 14px var(--sans); fill: var(--ink-2); }
+.method-lab .ml-rust { color: var(--ml-rust); }
+.method-lab .ml-blue { color: var(--ml-blue); }
+.method-lab .ml-green { color: var(--teal); }
+.method-lab .ml-ink { color: var(--ink); }
+.method-lab .ml-line { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
+.method-lab .ml-dash { stroke-dasharray: 7 4; }
+.method-lab .ml-dots { stroke-dasharray: 2 4; }
+.method-lab .ml-gridline { stroke: var(--line); stroke-width: 1; }
+.method-lab .ml-cursor { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
+.method-lab .ml-point, .method-lab .ml-bar { fill: currentColor; }
+.method-lab .ml-hollow { fill: var(--surface); stroke: var(--muted); stroke-width: 1.6; }
+.method-lab .ml-band { fill: currentColor; fill-opacity: 0.14; stroke: none; }
+.method-lab .ml-contour { fill: currentColor; fill-opacity: 0.12; stroke-width: 1.7; }
+.method-lab .ml-thick { stroke-width: 4; }
+.method-lab .ml-track { fill: var(--surface-soft); }
+.method-lab .ml-sample { fill: #78887e; }
+
+.method-lab .ml-chain, .method-lab .ml-tokens { display: flex; flex-wrap: wrap; align-items: center; }
+.method-lab .ml-chain { justify-content: center; }
+.method-lab .ml-chain span { font: 600 14px var(--mono); color: var(--muted); }
+.method-lab .ml-tokens { gap: 5px; margin-top: 14px; }
+.method-lab .ml-tokens > span {
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 550;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.method-lab .ml-tokens sub { margin-left: 3px; }
+.method-lab .ml-tokens > span:last-child { border-color: currentColor; background: var(--surface-soft); }
+.method-lab .ml-note, .method-lab .ml-details p { margin: 12px 0; color: var(--ink-2); font-size: 14px; }
+.method-lab .ml-details { border-top: 1px solid var(--line); margin-top: 14px; }
+.method-lab .ml-details summary { font-size: 14px; color: var(--teal); padding: 10px 0 0; }
+
+@container method (max-width: 710px) {
+  .method-lab .ml-controls, .method-lab .ml-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-lab .ml-panels { grid-template-columns: minmax(0, 1fr); }
+  .method-lab .ml-transport { gap: 4px; }
+}
+@container method (max-width: 440px) {
+  .method-lab .ml-head h3 { font-size: 19px; }
+  .method-lab .ml-transport { width: 100%; }
+  .method-lab .ml-transport button { flex: 1; padding-inline: 4px; }
+  .method-lab .ml-controls { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .method-lab .ml-stats { padding: 10px; gap: 8px; }
+  .method-lab .ml-stats dd { font-size: 14px; }
+  .method-lab .ml-chart { padding: 10px 6px; }
+  .method-lab .ml-chain { flex-direction: column; gap: 4px; }
+}
+@container method (max-width: 269px) {
+  .method-lab .ml-stats { grid-template-columns: minmax(0, 1fr); }
+}

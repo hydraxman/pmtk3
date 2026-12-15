@@ -5,6 +5,8 @@ import { bridgeChapters, chapterCurriculum, chapterInteractiveLab, chapterSymbol
 import { hsLessons } from '../pages/highschool.js';
 import { graduateGlossary, graduateSeminars } from '../pages/guided-lessons.js';
 import { executeMathProgram, renderMathBoardSvg } from '../pages/math-dsl.js';
+import { fieldNotes } from '../pages/field-notes.js';
+import { bridgeGuide, relay, winUpdate } from '../pages/bridge-labs.js';
 
 test('chapter notes cover only the 25 official output groups with mathematical context', () => {
   assert.deepEqual(chapterGuides.map(guide => guide.number), [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 23, 24, 25, 26, 27, 28]);
@@ -21,7 +23,12 @@ test('curriculum stages, bridge chapters, symbols, labs, and learning tracks cov
   assert.equal(new Set(stageChapters).size, 28);
   assert.deepEqual(Object.keys(bridgeChapters).sort((a, b) => Number(a) - Number(b)), ['9', '20', '22']);
   assert.equal(Object.keys(chapterInteractiveLab).length, 12);
-  for (const guide of chapterGuides) {
+  for (const guide of [...chapterGuides, ...Object.keys(bridgeChapters).map(bridgeGuide)]) {
+    const lesson = fieldNotes[guide.key];
+    for (const q of [lesson.predict, lesson.transfer]) {
+      assert.ok(q.choices[q.answer] && q.explanation, guide.title);
+      assert.equal(new Set(q.choices).size, q.choices.length);
+    }
     const meta = chapterCurriculum[guide.key];
     assert.ok(meta, `missing curriculum for chapter ${guide.key}`);
     assert.ok(meta.why && meta.pitfall && meta.checkpoint.q && meta.checkpoint.a && meta.formulaHtml);
@@ -58,7 +65,7 @@ test('high school step-by-step math DSL executes all 8 lessons cleanly without e
 });
 
 test('Mathigon-inspired graduate seminars reference valid glossary entries and chapters', () => {
-  assert.equal(graduateSeminars.length, 6);
+  assert.equal(graduateSeminars.length, 11);
   for (const sem of graduateSeminars) {
     assert.ok(sem.primaryChapter in chapterCurriculum, sem.id);
     assert.ok(sem.steps.length >= 2, sem.id);
@@ -72,6 +79,20 @@ test('Mathigon-inspired graduate seminars reference valid glossary entries and c
       }
     }
   }
+});
+
+test('eliminating a station agrees with enumerating paths and EP recovers half-normal moments', () => {
+  for (const a of [0, 0.3, 1]) {
+    for (const b of [0, 0.1, 0.7, 1]) {
+      const { message, direct } = relay(a, b);
+      assert.ok(Math.abs(message - direct) < 1e-12);
+      if (b === 0.1) assert.ok(Math.abs(message - 0.125) < 1e-12);
+    }
+  }
+  const { mean, variance } = winUpdate(0);
+  assert.ok(Math.abs(mean - Math.sqrt(2 / Math.PI)) < 1e-10);
+  assert.ok(Math.abs(variance - (1 - 2 / Math.PI)) < 1e-10);
+  assert.ok(Math.abs(winUpdate(-2).prob - 0.02275013) < 1e-7);
 });
 
 test('official chapter evidence always wins and editorial links do not fabricate memberships', () => {

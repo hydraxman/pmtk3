@@ -53,7 +53,7 @@ export const graduateGlossary: Record<string, GlossaryItem> = {
   },
   vanishing: {
     id: 'vanishing', term: '梯度消失与残差流', en: 'Vanishing gradients & residual flow', chapter: '28',
-    def: '深层网络反向传播需连乘各层雅可比矩阵 ∏ ∂h⁽ᵏ⁾/∂h⁽ᵏ⁻¹⁾；若激活导数上限 < 1（如 σ′ ≤ 0.25），梯度按层数指数衰减。残差连接引入恒等项 I + ∂F/∂h，打通梯度高速通道。',
+    def: '反向传播要连乘各层雅可比矩阵。若每层矩阵的算子范数都不超过某个 c < 1，梯度会随层数指数衰减。仅知道激活函数的导数不够，还要看权重。残差连接给雅可比加上恒等项 I。',
   },
   conjugate: {
     id: 'conjugate', term: '共轭先验', en: 'Conjugate prior', chapter: '3',
@@ -111,6 +111,9 @@ export interface GraduateSeminar {
   steps: SeminarStep[];
 }
 
+import { inferenceSeminars } from './inference-seminars';
+import { renderMethodLab } from './methods';
+
 export const graduateSeminars: GraduateSeminar[] = [
   {
     id: 'bayesian-occam',
@@ -118,16 +121,16 @@ export const graduateSeminars: GraduateSeminar[] = [
     chapters: ['2', '5'],
     primaryChapter: '5',
     title: '贝叶斯模型选择与奥卡姆剃刀',
-    subtitle: '为什么更复杂的模型在训练似然上永远占优，却在边际似然（模型证据）上落败？',
+    subtitle: '把曲线从一次升到九次，训练拟合不变差，为什么模型证据反而可能降低？',
     levelTag: 'Ch 2 & 5 · 贝叶斯统计',
     estMinutes: 6,
     steps: [
       {
         id: 'occ-1',
-        heading: '最大似然的盲区：永远偏爱最复杂的模型',
+        heading: '同一批数据，三条候选曲线',
         body: [
           '设我们观测到一组带噪数据 D，正在比较三个嵌套模型：简单模型 M₁（1 次直线）、适中模型 M₂（3 次曲线）和过复杂模型 M₃（9 次高阶多项式）。',
-          '如果我们只比较最大似然 max_θ p(D | θ, M)，随着自由度增加，训练残差单调下降，因此最大似然必然选出 {{blank:b1}}。',
+          '固定同一个高斯噪声方差，比较三个模型在训练集上的最大似然。即使允许并列，哪一个的最优值不会低于另两个？{{blank:b1}}。',
         ],
         blanks: [
           { id: 'b1', options: ['最复杂的 M₃', '适中的 M₂', '最简单的 M₁'], hint: '嵌套模型族中，高阶模型把低阶模型作为特例包含在内，因此最大似然只会单调不减。' },
@@ -139,11 +142,11 @@ export const graduateSeminars: GraduateSeminar[] = [
         heading: '边际似然：把“整个参数空间”纳入积分',
         body: [
           '贝叶斯模型比较不看单点峰值，而是计算 [[gloss:evidence|边际似然（模型证据）]] p(D | M) = ∫ p(D | θ, M) p(θ | M) dθ。',
-          '把所有可能的数据集 D 排在横轴上（见右侧交互图），因为概率分布必须满足归一化约束 ∑_D p(D | M) = 1，所以一个模型能解释的数据集范围越广，它分配给其中**某一个具体数据集 D₀** 的概率密度就越 {{blank:b2}}。',
+          '下图用三个假想的高斯预测密度表示数据摘要 D，不是对前面三条曲线的实际拟合。高斯分布越宽，峰值就越 {{blank:b2}}。再把竖线移到右尾：峰值低的模型在这里可能反而占优。',
         ],
         formulaHtml: '<span class="m-fn">p</span>(<var>D</var> | <var>M</var>) = <span class="m-op">&int;</span> <span class="m-fn">p</span>(<var>D</var> | <var>&theta;</var>, <var>M</var>) <span class="m-fn">p</span>(<var>&theta;</var> | <var>M</var>) d<var>&theta;</var>',
         blanks: [
-          { id: 'b2', options: ['被稀释变低', '同步升高', '保持不变'], hint: '三条曲线下的总面积都必须严格等于 1（概率守恒定律）。' },
+          { id: 'b2', options: ['低', '高', '不受影响'], hint: '正态密度在均值处达到峰值 1/(σ√(2π))。' },
         ],
         visual: 'occam-evidence',
       },
@@ -151,14 +154,14 @@ export const graduateSeminars: GraduateSeminar[] = [
         id: 'occ-3',
         heading: '拉普拉斯近似看清“奥卡姆因子”的数学分解',
         body: [
-          '在后验众数 θ_MAP 附近对对数证据做二阶泰勒展开，可将 log p(D | M) 拆成两项：第一项是 {{target:fit|最优拟合对数似然}}，第二项称为 {{target:occam|奥卡姆惩罚因子}}，正比于参数后验体积与先验体积之比 log(V_post / V_prior)。',
-          '由于观测数据总是把参数收缩到先验空间的一小块区域内，V_post < V_prior，因此奥卡姆因子恒为 {{blank:b3}}，自动扣减多余参数维度。',
+          '设先验在有限区域里均匀，后验集中在内部一个峰附近。在 θ_MAP 附近对 log p(D,θ | M) 作二阶展开，把峰近似成高斯，再对参数积分。证据约为峰处似然乘以有效后验体积和先验体积的比值。',
+          '如果 V_post 只占 V_prior 的十分之一，取对数后，拟合项旁边多出一个 {{blank:b3}}。',
         ],
         formulaHtml: '<span class="m-fn">log p</span>(<var>D</var>|<var>M</var>) &approx; <span class="m-fn">log p</span>(<var>D</var>|<var>&theta;</var><sub>MAP</sub>) + <span class="m-fn">log</span><span class="m-frac sm"><span class="m-num"><var>V</var><sub>post</sub></span><span class="m-den"><var>V</var><sub>prior</sub></span></span>',
         blanks: [
-          { id: 'b3', options: ['负数（惩罚项）', '正数（奖励项）', '恒等于零'], hint: 'V_post / V_prior < 1，取对数后必为负值；维度 d 越高，每多一维就多乘一个小于 1 的收缩比。' },
+          { id: 'b3', options: ['负数（惩罚项）', '正数（奖励项）', '零'], hint: 'log(1/10) ≈ −2.30。' },
         ],
-        takeaway: '无需划分交叉验证集，贝叶斯边际似然天然在“拟合精度”与“参数空间收缩代价”之间达成平衡。',
+        takeaway: '证据会受到先验宽度的影响。比较前先问：这份先验给了哪些数据较大的预测概率？',
       },
       {
         id: 'occ-4',
@@ -217,7 +220,7 @@ export const graduateSeminars: GraduateSeminar[] = [
       },
       {
         id: 'gau-3',
-        heading: '分块高斯的 Schur 补：观测信息必然压缩不确定性',
+        heading: '分块高斯的 Schur 补：观测能减少多少不确定性？',
         body: [
           '将联合高斯向量拆成未知块 x₁ 与观测块 x₂，利用 [[gloss:schur|Schur 补]] 可得精确条件协方差 Σ₁|₂ = Σ₁₁ − Σ₁₂ Σ₂₂⁻¹ Σ₂₁。',
           '因为 Σ₂₂⁻¹ 正定，二次型 Σ₁₂ Σ₂₂⁻¹ Σ₂₁ 必为半正定矩阵，这意味着：观测到任何相关变量 x₂ 后，对 x₁ 的条件方差 {{blank:g3}}，且该新方差竟然**不依赖于具体观测数值 x₂**！',
@@ -255,7 +258,7 @@ export const graduateSeminars: GraduateSeminar[] = [
         id: 'reg-2',
         heading: '对比 L1 菱形尖角 vs L2 圆形光边界',
         body: [
-          '在右侧交互图中拖动约束半径 t，对比 {{target:l1|L1 菱形可行域（|w₁|+|w₂|≤t）}} 与 {{target:l2|L2 圆形可行域（w₁²+w₂²≤t²）}} 首次撞上蓝色损失椭圆的切点位置。',
+          '这里选 XᵀX = I，橙色的损失等高线就成了圆。拖动半径 t，对比它与 {{target:l1|L1 菱形（|w₁|+|w₂|≤t）}} 和 {{target:l2|L2 圆盘（w₁²+w₂²≤t²）}} 的切点。试试 t 从 1.4 变成 1.5 时，哪个系数刚刚离开零？',
           '由于 L1 菱形的顶点尖锐地突出在坐标轴上，损失椭圆极容易先撞上顶点，使某一维权重恰好变成 {{blank:r2}}；而 L2 圆周处处光滑，切点几乎总落在象限内部。',
         ],
         formulaHtml: '<span class="m-fn">min</span> &#8214;<var>y</var>&minus;<var>Xw</var>&#8214;<sub>2</sub><sup>2</sup> &nbsp;s.t.&nbsp; &#8214;<var>w</var>&#8214;<sub>1</sub> &le; <var>t</var> &nbsp;vs.&nbsp; &#8214;<var>w</var>&#8214;<sub>2</sub><sup>2</sup> &le; <var>t</var><sup>2</sup>',
@@ -320,7 +323,7 @@ export const graduateSeminars: GraduateSeminar[] = [
         heading: 'EM 只是“精确变分推断”的特例',
         body: [
           '在 EM 算法的 E 步中，如果我们允许 q 取遍所有可能分布，把 q 直接设为精确后验 q*(z) = p(z | x, θ_old)，此时 KL 散度降为 {{blank:v2}}，下界 ELBO 在当前参数处与真实对数似然紧紧相切！',
-          '而在复杂模型（如大型 Ising 场或深层 VAE）中精确后验算不动，于是退一步把 q 限制在平均场高斯族里最大化 ELBO——这就是变分推断。',
+          '精确后验太难求时，可以把 q 限制在较简单的分布族中再最大化 ELBO。例如，二值 Ising 模型可用独立伯努利分布的乘积，连续潜变量则常用对角高斯。',
         ],
         blanks: [
           { id: 'v2', options: ['0（下界完全贴紧）', '正无穷', 'log p(x)'], hint: '当 q = p 时，KL(q‖p) = E_q[log(p/p)] = 0。' },
@@ -357,10 +360,10 @@ export const graduateSeminars: GraduateSeminar[] = [
         heading: '有向图的三种基本原子结构（d-分离准则）',
         body: [
           '复杂贝叶斯网络里的任意路径都可以拆解成三种三节点原子结构：链式（A → B → C）、分叉（A ← B → C）和汇合 V 结构（A → B ← C）。',
-          '在右侧交互图中切换结构并点击中间节点 B 设定“已观测 / 未观测”。观察最反直觉的 V 结构（如洒水器 → 草湿 ← 下雨）：未观测草湿时两原因独立，一旦观测到草湿，两原因变得 {{blank:m1}}（解释消除效应）。',
+          '切换到 V 结构（洒水器 → 草湿 ← 下雨）。假设只有这三个节点，观测草湿之前两原因独立。观测草湿后，两原因 {{blank:m1}}。',
         ],
         blanks: [
-          { id: 'm1', options: ['条件相关（路径被打通）', '更加独立（路径被阻断）', '先验概率归零'], hint: '知道草地湿了，再发现洒水器开着，下雨的后验概率立刻下降——说明两原因在给定结果下负相关。' },
+          { id: 'm1', options: ['可能相关（路径被打通）', '必然独立（路径被阻断）', '先验概率归零'], hint: '路径打开只说明图不再保证独立，是否真的相关还取决于条件概率表。' },
         ],
         visual: 'dsep-triads',
       },
@@ -368,8 +371,8 @@ export const graduateSeminars: GraduateSeminar[] = [
         id: 'gm-2',
         heading: '当图模型出现稠密环路：MCMC 的细致平衡构造',
         body: [
-          '当图含大量环路或连续非共轭后验时，精确消元树宽爆炸。Metropolis–Hastings 不直接算难算的配分函数 Z，而是设计转移概率 T(x→x′) 满足 [[gloss:detailed_balance|细致平衡条件]] π(x)T(x→x′) = π(x′)T(x′→x)。',
-          '接受率只涉及密度比值 π(x′)/π(x) = [p̃(x′)/Z] / [p̃(x)/Z]，其中的归一化常数 Z 在分子分母中 {{blank:m2}}！',
+          '如果精确消元的中间表太大，可以改用采样。Metropolis–Hastings 设计转移核 T，使它满足 [[gloss:detailed_balance|细致平衡条件]]。',
+          '接受率包含目标密度比 π(x′)/π(x) = [p̃(x′)/Z] / [p̃(x)/Z]，其中的归一化常数 Z 在分子分母中 {{blank:m2}}。非对称提议还要乘以反向和正向提议密度之比。',
         ],
         formulaHtml: '<var>&pi;</var>(<var>x</var>)<var>T</var>(<var>x</var>&rarr;<var>x</var>&prime;) = <var>&pi;</var>(<var>x</var>&prime;)<var>T</var>(<var>x</var>&prime;&rarr;<var>x</var>)',
         blanks: [
@@ -379,7 +382,7 @@ export const graduateSeminars: GraduateSeminar[] = [
       {
         id: 'gm-3',
         heading: '实战选型：变分推断（VI）vs MCMC 采样',
-        body: ['把下面 6 个工程与统计特征归类到更符合的近似推断家族中：'],
+        body: ['下面的描述更符合哪一类近似方法？'],
         buckets: {
           title: '变分推断 vs MCMC 核心特性对比',
           buckets: ['变分推断（VI）', 'MCMC 采样'],
@@ -399,7 +402,7 @@ export const graduateSeminars: GraduateSeminar[] = [
     chapters: ['16', '28'],
     primaryChapter: '28',
     title: '深度表示、链式法则与梯度消失机制',
-    subtitle: '用交互式深层梯度流实验，从微积分链式法则看透 Sigmoid 梯度消失与 ResNet 残差高速路',
+    subtitle: '先看链式法则，再用残差连接做对照。残差网络是原书出版后的延伸例子。',
     levelTag: 'Ch 28 · 深度学习理论',
     estMinutes: 7,
     steps: [
@@ -408,7 +411,7 @@ export const graduateSeminars: GraduateSeminar[] = [
         heading: '深层网络反向传播的本质：连乘雅可比矩阵',
         body: [
           '对于 L 层前馈网络 h⁽ˡ⁾ = φ(W⁽ˡ⁾h⁽ˡ⁻¹⁾ + b⁽ˡ⁾)，第 1 层的参数梯度需要把从输出层 L 传回来的误差连乘 L−1 次：∂h⁽ᴸ⁾/∂h⁽¹⁾ = ∏ ∂h⁽ᵏ⁾/∂h⁽ᵏ⁻¹⁾。',
-          '标准 Sigmoid 函数导数 σ′(z) = σ(z)(1 − σ(z)) 的全局最大值只有 {{blank:d1}}。哪怕权重尺度为 1，反向传播经过 10 层后，信号也会被乘上 0.25¹⁰ ≈ 10⁻⁶ 而几乎彻底消失！',
+          '标准 sigmoid 的导数 σ′(z) = σ(z)(1 − σ(z))，最大值为 {{blank:d1}}。若每层权重矩阵的谱范数为 1，连过 10 层，传回的梯度范数最多剩原来的 0.25¹⁰ ≈ 10⁻⁶。',
         ],
         formulaHtml: '<span class="m-frac sm"><span class="m-num">&part;<var>L</var></span><span class="m-den">&part;<var>h</var><sup>(1)</sup></span></span> = <span class="m-frac sm"><span class="m-num">&part;<var>L</var></span><span class="m-den">&part;<var>h</var><sup>(<var>L</var>)</sup></span></span> <span class="m-op sm">&prod;<sub><var>k</var>=2</sub><sup><var>L</var></sup></span> <span class="m-fn">&phi;</span>&prime;(<var>z</var><sup>(<var>k</var>)</sup>) <var>W</var><sup>(<var>k</var>)</sup>',
         blanks: [
@@ -419,17 +422,18 @@ export const graduateSeminars: GraduateSeminar[] = [
         id: 'dl-2',
         heading: '实时观察：激活函数与残差连接如何改变深层梯度流',
         body: [
-          '在右侧交互图中增加网络深度 L（从 4 层拉到 24 层），切换激活函数并开启 **残差连接（ResNet）**。',
-          '残差块改为 h⁽ˡ⁾ = h⁽ˡ⁻¹⁾ + F(h⁽ˡ⁻¹⁾) 后，单层导数多出一个恒等项 {{target:id|1 + ∂F/∂h}}；即便深层分支导数很小，梯度仍能沿 {{blank:d2}} 无损直达浅层！',
+          '固定标量路径上每一层的预激活为 1，权重为 1（偏置补齐）。改变深度，比较激活导数 g 连乘的结果。此处是标量例子，第 28 章的分类实验才是训练中的网络。',
+          '若改为 h′ = h + 0.1 F(h)，单层导数是 1 + 0.1g。其中的 1 来自 {{blank:d2}}。它能减轻衰减，却不保证总梯度稳定。',
         ],
         blanks: [
           { id: 'd2', options: ['恒等捷径（Skip Connection）', '更高的学习率', '更小的批量大小'], hint: '展开 ∏(1 + F′) 总包含一个常数项 1，直接把顶层梯度传到底层。' },
         ],
         visual: 'deep-grad-flow',
-        takeaway: '从 Sigmoid → ReLU → He 初始化 → ResNet 残差流，现代深度学习的每一次架构突破，数学上都在守护前向方差与反向梯度范数的尺度稳定。',
+        takeaway: '看一眼带残差的 ReLU：在这个例子里，梯度还能逐层放大。矩阵网络中还要考虑权重尺度和方向。',
       },
     ],
   },
+  ...inferenceSeminars,
 ];
 
 export const seminarForChapter = (chapterKey: string) =>
@@ -503,7 +507,7 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
         <circle cx="${sx(complexity).toFixed(1)}" cy="${sy(p2).toFixed(1)}" r="4.5" fill="#1f6b56"/>
         <circle cx="${sx(complexity).toFixed(1)}" cy="${sy(p3).toFixed(1)}" r="4.5" fill="#c2632b"/>
         <text x="${L + 8}" y="16" class="ilab-legend"><tspan fill="#2b5b8c">━━ M₁ 简单</tspan><tspan dx="12" fill="#1f6b56">━━ M₂ 适中</tspan><tspan dx="12" fill="#c2632b">━━ M₃ 复杂</tspan></text>
-        <text x="${(L + R) / 2}" y="${H - 8}" text-anchor="middle" class="ilab-axis">所有可能数据集空间 D（面积均恒为 1）</text>
+        <text x="${(L + R) / 2}" y="${H - 8}" text-anchor="middle" class="ilab-axis">数据摘要 D（示意密度，图中只显示局部）</text>
       </svg>`;
     };
     container.querySelector<HTMLInputElement>('#occ-sl')!.addEventListener('input', e => {
@@ -563,36 +567,30 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
     const svgBox = container.querySelector('#reg-svg')!;
     const out = container.querySelector('#reg-out')!;
     const draw = () => {
-      const W = 520, H = 230, cx1 = 140, cx2 = 380, cy = 126, sc = 36;
-      const ols = { x: 1.5, y: 2.2 };
+      const W = 520, H = 230, cx1 = 140, cx2 = 380, cy = 138, sc = 23;
+      const ols = { x: 0.75, y: 2.2 };
       const drawPanel = (cx: number, mode: 'l1' | 'l2') => {
         const sx = (v: number) => cx + v * sc, sy = (v: number) => cy - v * sc;
-        // Find numeric optimum on constraint boundary
-        let bestX = 0, bestY = 0, bestLoss = Infinity;
-        for (let i = 0; i <= 180; i++) {
-          const a = (i / 180) * Math.PI * 2;
-          let wx: number, wy: number;
-          if (mode === 'l2') { wx = t * Math.cos(a); wy = t * Math.sin(a); }
-          else { const ca = Math.cos(a), sa = Math.sin(a), denom = Math.abs(ca) + Math.abs(sa); wx = (t * ca) / denom; wy = (t * sa) / denom; }
-          const dx = wx - ols.x, dy = wy - ols.y;
-          const loss = 1.4 * dx * dx - 1.1 * dx * dy + 0.7 * dy * dy;
-          if (loss < bestLoss) { bestLoss = loss; bestX = wx; bestY = wy; }
-        }
+        // Euclidean projection of the same unconstrained solution onto each ball.
+        const ratio = t / Math.hypot(ols.x, ols.y);
+        const bestX = mode === 'l1' ? Math.max(0, (t + ols.x - ols.y) / 2) : ols.x * ratio;
+        const bestY = mode === 'l1' ? t - bestX : ols.y * ratio;
+        const bestLoss = (bestX - ols.x) ** 2 + (bestY - ols.y) ** 2;
         const shape = mode === 'l1'
           ? `<polygon points="${sx(t)},${sy(0)} ${sx(0)},${sy(t)} ${sx(-t)},${sy(0)} ${sx(0)},${sy(-t)}" fill="rgba(31,107,86,0.18)" stroke="#1f6b56" stroke-width="2" data-vis-target="l1"/>`
           : `<circle cx="${cx}" cy="${cy}" r="${(t * sc).toFixed(1)}" fill="rgba(43,91,140,0.16)" stroke="#2b5b8c" stroke-width="2" data-vis-target="l2"/>`;
         const ellipses = [0.45, 1.0, 1.8].map(r => {
-          const scale = Math.sqrt(Math.max(0.08, bestLoss) * r);
+          const scale = Math.sqrt(bestLoss * r);
           const pts: string[] = [];
           for (let i = 0; i <= 48; i++) {
             const a = (i / 48) * Math.PI * 2;
-            const ex = ols.x + scale * (0.95 * Math.cos(a) + 0.42 * Math.sin(a));
-            const ey = ols.y + scale * (0.48 * Math.cos(a) - 1.15 * Math.sin(a));
+            const ex = ols.x + scale * Math.cos(a);
+            const ey = ols.y + scale * Math.sin(a);
             pts.push(`${sx(ex).toFixed(1)},${sy(ey).toFixed(1)}`);
           }
           return `<polygon points="${pts.join(' ')}" fill="none" stroke="#c2632b" stroke-width="${r === 1 ? 1.8 : 1}" opacity="${r === 1 ? 0.9 : 0.4}"/>`;
         }).join('');
-        const zeroTag = Math.abs(bestX) < 0.08 ? 'w₁ = 0（稀疏!）' : `w=(${bestX.toFixed(2)}, ${bestY.toFixed(2)})`;
+        const zeroTag = Math.abs(bestX) < 1e-10 ? 'w₁ = 0' : `w=(${bestX.toFixed(2)}, ${bestY.toFixed(2)})`;
         return `<line x1="${cx - 105}" y1="${cy}" x2="${cx + 105}" y2="${cy}" stroke="#d9dfd5"/><line x1="${cx}" y1="24" x2="${cx}" y2="212" stroke="#d9dfd5"/>
           ${shape}${ellipses}
           <circle cx="${sx(ols.x).toFixed(1)}" cy="${sy(ols.y).toFixed(1)}" r="3.5" fill="#c2632b"/>
@@ -620,15 +618,16 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
     const draw = () => {
       const W = 520, H = 224, L = 34, R = 334, T = 26, B = 190;
       const xs = Array.from({ length: 121 }, (_, i) => -4 + (8 * i) / 120);
-      const dx = 8 / 120;
       const truePost = (x: number) =>
         0.55 * Math.exp(-0.5 * ((x + 1.4) / 0.55) ** 2) / (0.55 * Math.sqrt(2 * Math.PI)) +
         0.45 * Math.exp(-0.5 * ((x - 1.5) / 0.65) ** 2) / (0.65 * Math.sqrt(2 * Math.PI));
       const qPdf = (x: number) => Math.exp(-0.5 * ((x - st.mu) / st.sd) ** 2) / (st.sd * Math.sqrt(2 * Math.PI));
       let kl = 0;
       const pVals = xs.map(truePost), qVals = xs.map(qPdf);
-      for (let i = 0; i < xs.length; i++) {
-        if (qVals[i] > 1e-9) kl += qVals[i] * Math.log(qVals[i] / Math.max(1e-12, pVals[i])) * dx;
+      // Integrate over q's tails as well as the displayed window.
+      for (let i = -400; i <= 400; i++) {
+        const x = st.mu + i * st.sd / 50;
+        kl += qPdf(x) * Math.log(qPdf(x) / truePost(x)) * st.sd / 50;
       }
       kl = Math.max(0, kl);
       const logPx = -1.2;
@@ -694,7 +693,7 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
       const pos = st.mode === 'chain' ? { a: [90, 96], b: [260, 96], c: [430, 96] }
         : st.mode === 'fork' ? { a: [94, 138], b: [260, 68], c: [426, 138] }
         : { a: [94, 58], b: [260, 132], c: [426, 58] };
-      const statusText = open ? '信息通道打通：A 与 C 相关（依赖）' : '信息通道阻断：A ⊥ C（条件独立）';
+      const statusText = open ? '路径打开：图不再保证独立' : st.obsB ? '路径阻断：A ⊥ C | B' : '路径阻断：A ⊥ C';
       svgBox.innerHTML = `<svg class="ilab-svg" viewBox="0 0 520 194" width="520" height="194" role="img" aria-label="d-分离三节点结构演示">
         <defs><marker id="dsep-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7 z" fill="${open ? '#c2632b' : '#8d9b92'}"/></marker></defs>
         ${edges}
@@ -733,8 +732,8 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
     const svgBox = container.querySelector('#dl-svg')!;
     const resBtn = container.querySelector<HTMLButtonElement>('#dl-res')!;
     const draw = () => {
-      const gain = st.act === 'sigmoid' ? 0.24 : st.act === 'tanh' ? 0.62 : 0.94;
-      const factor = st.resnet ? (0.88 + 0.16 * gain) : gain;
+      const gain = st.act === 'sigmoid' ? Math.E / (1 + Math.E) ** 2 : st.act === 'tanh' ? 1 - Math.tanh(1) ** 2 : 1;
+      const factor = st.resnet ? 1 + 0.1 * gain : gain;
       const norms: number[] = [];
       for (let l = 1; l <= st.depth; l++) {
         norms.push(Math.pow(factor, st.depth - l));
@@ -743,7 +742,7 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
       const bw = Math.max(8, ((R - L) / st.depth) * 0.72);
       const bars = norms.map((v, i) => {
         const x = L + ((i + 0.5) / st.depth) * (R - L) - bw / 2;
-        const h = Math.max(2, Math.min(1, v) * (B - T));
+        const h = v / Math.max(1, norms[0]) * (B - T);
         const col = v < 0.05 ? '#c2632b' : '#1f6b56';
         return `<rect x="${x.toFixed(1)}" y="${(B - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${col}" opacity="0.82"/>`;
       }).join('');
@@ -752,7 +751,7 @@ function mountSeminarVisual(container: HTMLElement, kind: SeminarVisualId) {
       svgBox.innerHTML = `<svg class="ilab-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="深层网络各层反向传播梯度范数图">
         <path d="M${L},${T} V${B} H${R}" fill="none" stroke="#9aa69e"/>
         ${bars}
-        <text x="${L + 6}" y="16" class="ilab-legend" fill="#182620">浅层第 1 层剩余梯度比例：${(norms[0] * 100).toExponential(1)}%</text>
+        <text x="${L + 6}" y="16" class="ilab-legend" fill="#182620">每层 × ${factor.toFixed(3)}　第一层 / 输出层：${norms[0].toExponential(2)}</text>
         <text x="${(L + R) / 2}" y="${H - 8}" text-anchor="middle" class="ilab-axis">网络层编号 1（浅层） → ${st.depth}（输出层）</text>
       </svg>`;
     };
@@ -816,7 +815,7 @@ export function renderSeminarWidget(seminar: GraduateSeminar, expandedAll = fals
       </div>
       <button type="button" class="code-btn sem-expand-all" aria-pressed="${expandedAll}">${expandedAll ? '折叠为步进模式' : '展开全部步骤'}</button>
     </div>
-    <div class="sem-progress"><span class="sem-prog-text">进度：第 1 / ${seminar.steps.length} 步</span><div class="sp-track"><i style="width:${Math.round(100 / seminar.steps.length)}%"></i></div></div>
+    <div class="sem-progress"><span class="sem-prog-text"></span><progress aria-label="已展开步骤" class="sp-track" value="1" max="${seminar.steps.length}"></progress></div>
     <div class="sem-steps">${stepsHtml}</div>
     <div class="gloss-popover" id="gloss-pop-${seminar.id}" hidden role="dialog" aria-label="术语释义"></div>
   </section>`;
@@ -829,7 +828,7 @@ export function mountSeminarWidgets(root: HTMLElement) {
 
     const stepEls = [...card.querySelectorAll<HTMLElement>('.sem-step')];
     const progText = card.querySelector<HTMLElement>('.sem-prog-text')!;
-    const progBar = card.querySelector<HTMLElement>('.sem-progress .sp-track i')!;
+    const progBar = card.querySelector<HTMLProgressElement>('progress')!;
     const expandBtn = card.querySelector<HTMLButtonElement>('.sem-expand-all')!;
     const glossPop = card.querySelector<HTMLElement>('.gloss-popover')!;
     let unlockedMax = 0;
@@ -837,7 +836,7 @@ export function mountSeminarWidgets(root: HTMLElement) {
     const syncProgress = () => {
       const openCount = stepEls.filter(el => el.classList.contains('is-open')).length;
       progText.textContent = `进度：已展开 ${openCount} / ${stepEls.length} 步`;
-      progBar.style.width = `${Math.round((openCount / stepEls.length) * 100)}%`;
+      progBar.value = openCount;
     };
 
     // Mount live visuals
@@ -914,8 +913,11 @@ export function mountSeminarWidgets(root: HTMLElement) {
           <p>${esc(g.def)}</p>
           ${g.formula ? `<code class="gp-formula">${esc(g.formula)}</code>` : ''}
           <div class="gp-foot"><a href="#/chapter/${g.chapter}">对应 MLAPP 第 ${g.chapter} 章 →</a></div>`;
+        btn.closest('p')!.after(glossPop);
         glossPop.hidden = false;
-        glossPop.querySelector('.gp-close')!.addEventListener('click', () => { glossPop.hidden = true; });
+        const close = glossPop.querySelector<HTMLButtonElement>('.gp-close')!;
+        close.focus();
+        close.addEventListener('click', () => { glossPop.hidden = true; btn.focus(); });
       });
     });
 
@@ -982,12 +984,12 @@ export function mountSeminarWidgets(root: HTMLElement) {
 
 export function renderSeminarsPage(): string {
   return `<header class="chapter-hero">
-      <p class="section-tag">MATHIGON 渐进式推导 × 研究生概率机器学习</p>
+      <p class="section-tag">MLAPP · ${graduateSeminars.length} 讲</p>
       <h1>研究生交互式深度精讲</h1>
-      <p class="lead">借鉴 Mathigon 的渐进解锁、行内推导填空、术语气泡词典与概念归类交互，将 MLAPP 最核心的 6 个硬核理论模块转化为可一步步亲手推演与验证的互动讲义。</p>
+      <p class="lead">从一次观测能改变多少判断，到一份样本该有多少分量。选一个问题，边算边填，也可以展开整段推导。</p>
     </header>
     <div class="lab-toc">${graduateSeminars.map(s =>
       `<button type="button" class="lab-toc-chip" data-jump-sem="${s.id}"><span>精讲 ${s.order}</span><strong>${esc(s.title)}</strong></button>`
     ).join('')}</div>
-    <div class="seminar-stack">${graduateSeminars.map(s => `<div id="sem-${s.id}">${renderSeminarWidget(s, false)}</div>`).join('')}</div>`;
+    <div class="seminar-stack">${graduateSeminars.map(s => `<div id="sem-${s.id}">${renderSeminarWidget(s, false)}${renderMethodLab(s.primaryChapter)}<a class="text-link" href="#/chapter/${s.primaryChapter}">回到第 ${s.primaryChapter} 章 →</a></div>`).join('')}</div>`;
 }
